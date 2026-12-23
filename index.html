@@ -2292,6 +2292,48 @@ button,.user,.f,.action,.tarot-link,.cal-cell,.tag-pick{
 @media(min-width:1000px){
   .site-notice,.next-banner{max-width:560px}
 }
+
+/* 门店导航底部抽屉（兼容 iOS/安卓/微信，避免 uri.amap.com 白屏） */
+#navModal{z-index:820}
+.nav-shop-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px 14px;
+  margin-bottom:14px;
+  text-align:left;
+}
+.nav-shop-label{
+  font-size:11.5px;
+  color:var(--sub);
+  margin-bottom:3px;
+}
+.nav-shop-name{
+  font-family:var(--font-serif);
+  font-size:16px;
+  font-weight:700;
+  color:var(--text);
+  word-break:break-word;
+}
+.nav-sheet-btns{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.nav-sheet-btns a.btn,.nav-sheet-btns a.btn-o{
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.nav-sheet-tip{
+  font-size:11.5px;
+  color:var(--sub);
+  margin-top:11px;
+  text-align:center;
+  line-height:1.5;
+}
 </style>
 </head>
 <body>
@@ -2392,7 +2434,7 @@ button,.user,.f,.action,.tarot-link,.cal-cell,.tag-pick{
     <button type="button" class="f" onclick="setF('跑团',this)">跑团</button>
   </div>
   <div class="grid" id="list"></div>
-  <p class="square-legal" id="listDisclaimer"><button type="button" id="openDisclaimerList">免责声明</button></p>
+  <p class="square-legal" id="listDisclaimer"><button type="button" id="openPwaGuideList">添加到桌面</button><span class="legal-dot" id="pwaGuideDotList">·</span><button type="button" id="openDisclaimerList">免责声明</button></p>
 </div>
 
 <div class="wrap" id="calSection" style="display:none">
@@ -2509,6 +2551,27 @@ button,.user,.f,.action,.tarot-link,.cal-cell,.tag-pick{
       <input id="chatInput" maxlength="200" placeholder="跟车上的人说一句" autocomplete="off">
       <button class="btn" type="button" id="chatSend" style="height:44px;flex:none;border-radius:11px">发送</button>
     </div>
+  </div>
+</div>
+
+<!-- 门店导航弹窗（直呼高德 App / 复制店名 / 网页版备选） -->
+<div id="navModal" class="modal sheet" style="display:none">
+  <div class="modal-box" style="max-width:390px">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="list-back">
+      <h3 style="margin:0">门店导航</h3>
+      <button type="button" class="btn-o" id="navModalClose">关闭</button>
+    </div>
+    <div class="nav-shop-box">
+      <div class="nav-shop-label">已识别门店（深圳）</div>
+      <div class="nav-shop-name" id="navShopName"></div>
+    </div>
+    <div class="nav-sheet-btns">
+      <a id="navAmapAppBtn" class="btn btn-block" href="#">打开高德地图 App</a>
+      <button type="button" id="navCopyBtn" class="btn-o btn-block">复制店名（去任意地图粘贴）</button>
+      <a id="navAmapWebBtn" class="btn-o btn-block" href="#" target="_blank" rel="noopener noreferrer">在浏览器查看高德网页版</a>
+    </div>
+    <p class="nav-sheet-tip" id="navSheetTip">微信内若无法直接跳转 App，点「复制店名」最稳</p>
   </div>
 </div>
 
@@ -2734,16 +2797,56 @@ function resolveShopNav(loc){
   return { label: cleaned, query: cleaned };
 }
 
-function mapNavHref(loc){
-  const info = resolveShopNav(loc);
-  if (!info) return '';
-  return 'https://uri.amap.com/search?keyword=' + encodeURIComponent(info.query) + '&city=%E6%B7%B1%E5%9C%B3&callnative=1';
-}
+let currentNavQuery = '';
 function mapNavChipHtml(loc){
   const info = resolveShopNav(loc);
   if (!info) return '';
-  const href = 'https://uri.amap.com/search?keyword=' + encodeURIComponent(info.query) + '&city=%E6%B7%B1%E5%9C%B3&callnative=1';
-  return '<a class="nav-chip" href="' + href + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="高德导航：' + esc(info.label) + '">' + SVG_ICO.nav + '导航</a>';
+  return '<button type="button" class="nav-chip" data-navloc="' + esc(loc) + '" onclick="openNavModal(this.dataset.navloc,event)" title="导航：' + esc(info.label) + '">' + SVG_ICO.nav + '导航</button>';
+}
+function openNavModal(loc, ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const info = resolveShopNav(loc);
+  if (!info) return;
+  currentNavQuery = info.query;
+  const nameEl = document.getElementById('navShopName');
+  if (nameEl) nameEl.innerText = info.label;
+  const qEnc = encodeURIComponent(info.query);
+  const ua = navigator.userAgent || '';
+  const isIos = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isWechat = /MicroMessenger/i.test(ua);
+  const appBtn = document.getElementById('navAmapAppBtn');
+  const webBtn = document.getElementById('navAmapWebBtn');
+  const tipEl = document.getElementById('navSheetTip');
+  const webUrl = 'https://ditu.amap.com/search?query=' + qEnc;
+  if (webBtn) webBtn.href = webUrl;
+  if (appBtn) {
+    if (isIos) {
+      appBtn.href = 'iosamap://poi?sourceApplication=Pin&name=' + qEnc;
+      appBtn.removeAttribute('target');
+      appBtn.innerText = '打开高德地图 App';
+    } else if (isAndroid) {
+      appBtn.href = 'androidamap://poi?sourceApplication=Pin&keywords=' + qEnc + '&dev=0';
+      appBtn.removeAttribute('target');
+      appBtn.innerText = '打开高德地图 App';
+    } else {
+      appBtn.href = webUrl;
+      appBtn.target = '_blank';
+      appBtn.rel = 'noopener noreferrer';
+      appBtn.innerText = '在高德地图网页版打开';
+    }
+  }
+  if (tipEl) {
+    tipEl.innerText = isWechat
+      ? '微信内可能拦截直接跳转 App，点「复制店名」去地图粘贴最稳'
+      : '未安装高德 App 时，可点「复制店名」或使用网页版';
+  }
+  const m = document.getElementById('navModal');
+  if (m) m.style.display = 'flex';
+}
+function closeNavModal(){
+  const m = document.getElementById('navModal');
+  if (m) m.style.display = 'none';
 }
 
 function safeImgUrl(u){
@@ -4674,11 +4777,15 @@ function isStandalonePwa(){
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
 }
 function syncPwaGuideVisibility(){
-  const btn = document.getElementById('openPwaGuide');
-  const dot = document.getElementById('pwaGuideDot');
   const hide = isStandalonePwa();
-  if (btn) btn.style.display = hide ? 'none' : 'inline-block';
-  if (dot) dot.style.display = hide ? 'none' : 'inline';
+  ['openPwaGuide', 'openPwaGuideList'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = hide ? 'none' : 'inline-block';
+  });
+  ['pwaGuideDot', 'pwaGuideDotList'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = hide ? 'none' : 'inline';
+  });
 }
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -4741,6 +4848,7 @@ document.querySelectorAll('.action').forEach((card) => {
   ['profileModal', closeProfile],
   ['chatModal', closeChat],
   ['qrModal', closeQr],
+  ['navModal', closeNavModal],
   ['copyModal', closeCopyModal],
   ['adminConfigModal', closeAdminConfig]
 ].forEach(([mid, fn]) => {
@@ -4754,6 +4862,7 @@ document.addEventListener('keydown', (e) => {
   const order = [
     ['customModal', closeCustomModal],
     ['qrModal', closeQr],
+    ['navModal', closeNavModal],
     ['tarotModal', closeTarot],
     ['copyModal', closeCopyModal],
     ['chatModal', closeChat],
@@ -4825,6 +4934,17 @@ bindTap(document.getElementById('authClose'), () => closeAuth());
 bindTap(document.getElementById('profileExit'), () => closeProfile());
 bindTap(document.getElementById('tarotCloseBtn'), () => closeTarot());
 bindTap(document.getElementById('qrCloseBtn'), () => closeQr());
+bindTap(document.getElementById('navModalClose'), () => closeNavModal());
+bindTap(document.getElementById('navCopyBtn'), () => {
+  if (!currentNavQuery) return;
+  const copyTxt = '深圳 ' + currentNavQuery;
+  writeClipboardText(copyTxt, () => {
+    showToast('已复制「' + currentNavQuery + '」', 1800);
+    closeNavModal();
+  }, () => {
+    customAlert('复制失败，请手动复制：' + copyTxt);
+  });
+});
 bindTap(document.getElementById('tarotScene'), () => {
   const c = document.getElementById('tarotCard');
   if (c && !c.classList.contains('no-anim')) c.classList.toggle('is-flipped');
@@ -4859,6 +4979,7 @@ document.getElementById('chatInput').addEventListener('keydown', (e) => {
 });
 
 bindTap(document.getElementById('openPwaGuide'), () => openPwaGuide());
+bindTap(document.getElementById('openPwaGuideList'), () => openPwaGuide());
 bindTap(document.getElementById('siteNoticeClose'), () => {
   try { sessionStorage.setItem('PIN_NOTICE_DISMISSED', siteNoticeText); } catch (e) {}
   const bar = document.getElementById('siteNoticeBar');
@@ -4868,7 +4989,7 @@ bindTap(document.getElementById('adminConfigClose'), () => closeAdminConfig());
 bindTap(document.getElementById('adminConfigSave'), () => saveAdminConfig());
 document.getElementById('adminConfigForm').onsubmit = (e) => { e.preventDefault(); saveAdminConfig(); };
 document.getElementById('nextCarBanner').addEventListener('click', (e) => {
-  if (e.target.closest('a')) return;
+  if (e.target.closest('a,button')) return;
   if (nextBannerCarId) openChat(nextBannerCarId);
 });
 document.getElementById('nextCarBanner').addEventListener('keydown', (e) => {
