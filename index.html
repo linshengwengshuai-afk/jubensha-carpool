@@ -3393,17 +3393,225 @@ body.dark .copy-mini-btn.on{
   border-color:rgba(216,186,124,.55);
   color:#e5c98d;
 }
+
+/* ========== 方案一：经典冬日红绿圣诞主题（桌面端 + 手机端适中点缀） & 移动端底部导航栏 ========== */
+:root{
+  --xmas-red:#b9382c;
+  --xmas-green:#2b5c42;
+  --xmas-pine:#1f4833;
+}
+#xmasSnowCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:38;
+  opacity:.82;
+  transition:opacity .3s ease;
+}
+body.no-snow #xmasSnowCanvas{opacity:0;display:none}
+
+/* 顶部导航栏：经典松针红果轻挂饰（不遮挡按钮，桌面与手机同步） */
+.nav{
+  border-bottom:1px solid rgba(185,56,44,.16);
+}
+.xmas-garland{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:18px;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+  opacity:.9;
+}
+.xmas-garland svg{
+  width:100%;
+  height:18px;
+  display:block;
+}
+.nav-row{
+  position:relative;
+  z-index:2;
+}
+.snow-btn{
+  flex:none;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.82);
+  color:var(--xmas-green);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform .18s var(--ease-spring),border-color .2s ease,background .2s ease,color .2s ease;
+}
+.snow-btn.is-off{
+  color:var(--sub);
+  opacity:.72;
+}
+@media(hover:hover){
+  .snow-btn:hover{border-color:rgba(185,56,44,.45);color:var(--xmas-red);transform:translateY(-1px)}
+}
+.snow-btn:active{transform:scale(.92)}
+body.dark .snow-btn{
+  background:rgba(38,34,29,.9);
+  border-color:rgba(216,186,124,.28);
+  color:#8ec5a6;
+}
+body.dark .snow-btn.is-off{color:var(--sub)}
+
+/* Pin Logo 圣诞小红帽点缀 */
+.hero-brand{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.xmas-hat{
+  position:absolute;
+  top:-14px;
+  left:-10px;
+  width:34px;
+  height:34px;
+  pointer-events:none;
+  transform:rotate(-16deg);
+  filter:drop-shadow(0 3px 6px rgba(25,24,22,.16));
+  z-index:3;
+}
+@media(min-width:640px){
+  .xmas-hat{top:-16px;left:-12px;width:40px;height:40px}
+}
+
+/* 首页卡片边角冬青叶红果轻点缀（克制适中） */
+.xmas-holly{
+  position:absolute;
+  width:24px;
+  height:24px;
+  pointer-events:none;
+  z-index:2;
+  opacity:.86;
+}
+.xmas-holly.tr{top:6px;right:6px}
+.xmas-holly.bl{bottom:5px;left:6px;transform:rotate(180deg)}
+.action{
+  border-color:rgba(43,92,66,.16);
+}
+.tarot-link{
+  border-color:rgba(216,186,124,.55);
+}
+.tab-indicator{
+  background:linear-gradient(90deg,var(--xmas-red) 0%,var(--xmas-green) 100%);
+}
+body.dark .tab-indicator{
+  background:linear-gradient(90deg,#d96256 0%,#6eb88f 100%);
+}
+
+/* 移动端顶部品牌小标（仅手机端显示，让顶栏与底栏分工清晰） */
+.nav-mobile-brand{
+  display:none;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-serif);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:var(--text);
+  margin-right:auto;
+  padding-left:6px;
+}
+.nav-mobile-brand .mini-hat{
+  width:18px;
+  height:18px;
+  display:inline-block;
+  transform:translateY(-1px) rotate(-10deg);
+}
+
+/* 移动端底部导航栏（<= 699px 将 广场 / 我的 / 日历 沉底固定） */
+@media(max-width:699px){
+  body{
+    padding-bottom:calc(82px + env(safe-area-inset-bottom));
+  }
+  .nav-row{
+    height:52px;
+    padding:0 12px;
+    justify-content:flex-end;
+  }
+  .nav-mobile-brand{
+    display:inline-flex;
+  }
+  .tabbar{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:60;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-top:1px solid rgba(185,56,44,.18);
+    box-shadow:0 -4px 20px rgba(25,24,22,.07);
+    padding:4px 12px calc(4px + env(safe-area-inset-bottom));
+    justify-content:space-around;
+  }
+  body.dark .tabbar{
+    background:rgba(22,20,17,.94);
+    border-top-color:rgba(216,186,124,.22);
+    box-shadow:0 -4px 20px rgba(0,0,0,.38);
+  }
+  .tabbar button{
+    max-width:none;
+    min-height:50px;
+    padding:6px 0 7px;
+  }
+  .tab-indicator{
+    top:0;
+    bottom:auto;
+    height:2.5px;
+  }
+  .offline-pill{
+    top:52px;
+  }
+  .wrap{
+    padding-bottom:96px;
+  }
+}
+
 </style>
 </head>
 <body>
+<canvas id="xmasSnowCanvas" aria-hidden="true"></canvas>
 <nav class="nav">
+  <div class="xmas-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 Q150 15 300 4 T600 4 T900 4 T1200 0" fill="none" stroke="#2b5c42" stroke-width="2.6" stroke-opacity=".58"/>
+      <path d="M0 2 Q150 12 300 2 T600 2 T900 2 T1200 2" fill="none" stroke="#1f4833" stroke-width="1.4" stroke-dasharray="4 6" stroke-opacity=".5"/>
+      <circle cx="150" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
+      <circle cx="156" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
+      <circle cx="450" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
+      <circle cx="456" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
+      <circle cx="750" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
+      <circle cx="756" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
+      <circle cx="1050" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
+      <circle cx="1056" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
+    </svg>
+  </div>
   <div class="nav-row">
+    <span class="nav-mobile-brand" aria-hidden="true">
+      <svg class="mini-hat" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 22C7 12 15 6 24 8c-2 4-2 9 1 14H6Z" fill="#b9382c"/><rect x="4" y="21" width="22" height="4.5" rx="2.2" fill="#fff" stroke="#e6dfd5" stroke-width=".8"/><circle cx="25.5" cy="9.5" r="3" fill="#fff" stroke="#e6dfd5" stroke-width=".8"/></svg>
+      Pin
+    </span>
     <div class="tabbar" id="mainTabbar">
       <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
       <button type="button" class="on" id="navSquare"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/></svg></span>广场</button>
       <button type="button" id="navMy"><span class="nav-dot" id="navMyDot" aria-hidden="true"></span><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.5c.8-3.2 3.4-5 7-5s6.2 1.8 7 5"/></svg></span>我的</button>
       <button type="button" id="navCal"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.5v3M16 3.5v3"/></svg></span>日历</button>
     </div>
+    <button type="button" class="snow-btn" id="snowToggleBtn" aria-label="开关冬日飘雪" title="开关冬日飘雪"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/></svg></button>
     <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="切换暗夜护眼模式" title="切换暗夜护眼模式"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
     <button type="button" class="user" id="userTag"><span class="user-txt" id="userTagTxt">登录</span></button>
   </div>
@@ -3413,6 +3621,7 @@ body.dark .copy-mini-btn.on{
 <div class="home-stage" id="homeStage">
   <div class="hero">
     <h2 class="hero-brand">
+      <svg class="xmas-hat" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 27C8.5 14 19 6 31 9c-2.5 5-2.5 11 1 18H7Z" fill="#b9382c"/><path d="M11 25C12.5 16 19.5 10.5 27.5 11.2" stroke="#d9584d" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55"/><rect x="4.5" y="25.5" width="28.5" height="6" rx="3" fill="#ffffff" stroke="#e2d9cd" stroke-width="1"/><circle cx="32.5" cy="11" r="3.8" fill="#ffffff" stroke="#e2d9cd" stroke-width="1"/></svg>
       <img class="pin-mark" id="pinLogoImg" src="data:image/png;base64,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" alt="Pin">
     </h2>
     <div class="hero-sub">深圳推理群的专属网站</div>
@@ -3425,6 +3634,7 @@ body.dark .copy-mini-btn.on{
   <div id="nextCarBanner" class="next-banner" role="button" tabindex="0"></div>
   <div class="actions">
     <button type="button" class="action" id="actList">
+      <svg class="xmas-holly tr" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 9c3.5-3.2 8.2-3 10.5-.5-2.6 2.8-6.4 4.2-10 3.2-.6-.2-.8-2.1-.5-2.7Z" fill="#2b5c42" fill-opacity=".82"/><path d="M16 12c3.5 1.8 5.2 6.2 3.8 9.2-3.4-1.2-5.8-4.2-5.6-7.8 0-.8 1.2-1.7 1.8-1.4Z" fill="#1f4833" fill-opacity=".78"/><circle cx="14.2" cy="11.2" r="2.1" fill="#b9382c"/><circle cx="11.5" cy="13.2" r="1.8" fill="#d1493d"/><circle cx="14.6" cy="14.2" r="1.6" fill="#b9382c"/></svg>
       <div class="action-top">
         <div class="icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
@@ -3437,6 +3647,7 @@ body.dark .copy-mini-btn.on{
       </div>
     </button>
     <button type="button" class="action" id="actPub">
+      <svg class="xmas-holly tr" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 9c3.5-3.2 8.2-3 10.5-.5-2.6 2.8-6.4 4.2-10 3.2-.6-.2-.8-2.1-.5-2.7Z" fill="#2b5c42" fill-opacity=".82"/><path d="M16 12c3.5 1.8 5.2 6.2 3.8 9.2-3.4-1.2-5.8-4.2-5.6-7.8 0-.8 1.2-1.7 1.8-1.4Z" fill="#1f4833" fill-opacity=".78"/><circle cx="14.2" cy="11.2" r="2.1" fill="#b9382c"/><circle cx="11.5" cy="13.2" r="1.8" fill="#d1493d"/><circle cx="14.6" cy="14.2" r="1.6" fill="#b9382c"/></svg>
       <div class="action-top">
         <div class="icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -5224,7 +5435,7 @@ function customPrompt(msg, defaultValue, onOk, title) {
 const TAROT_IMG_BASE = './tarot/';
 // const TAROT_IMG_BASE = SUPABASE_URL + '/storage/v1/object/public/tarot/';
 
-const TAROT = [{"id":"00","roman":"0","name":"愚者","kw":"奇遇 · 盲开 · 破局","up":[{"t":"今天适合盲开从未试过的新本或冷门宝藏店，脑洞不设限，反而能顺手撞出全场唯一真解。","ps":"P.S. 别急着查评分避雷，有时候低分本只是前人没盘明白，而你今天自带降维打击光环。"},{"t":"打本心态轻盈，没有固定套路束缚，越是天马行空的设定本，你越能一秒进入作者脑回路。","ps":"P.S. 遇到谁说“这不科学”，请微笑回复“闭嘴，这是设定”，然后优雅带飞全场。"},{"t":"今天有意外惊喜车向你招手，临时捡漏的野车大概率藏着神仙车友和绝版好本。","ps":"P.S. 看到广场 5=1 别犹豫太久，手慢一秒，快乐就被隔壁手速怪截胡了。"},{"t":"直觉比笔记更灵验，敢于把最离谱的猜想抛上桌面，往往正是撕开密室死结的第一刀。","ps":"P.S. 放心大胆胡说八道吧，万一蒙对了，全场只会觉得你在大气层深藏不露。"},{"t":"今天适合彻底换个新口味，平时盘硬核的去玩把跑团，常混机制的试试怪谈还原，新鲜感拉满。","ps":"P.S. 温馨提醒：换口味可以，换去情感本可不行，本站和你的泪腺今天都不营业。"}],"rev":[{"t":"今天容易头脑一热秒上车，却漏看开局时间、门店位置或本子类型，出门前务必把细节再扫一遍。","ps":"P.S. 别问车头“咱们今天打啥本几点开”，问就是会被全车人挂在群公告里公开处刑。"},{"t":"盘线索时容易跳步，脑子里已经演完大结局，结果前置时间线还没核对完就先翻了车。","ps":"P.S. 你的脑洞跑得比高铁还快，麻烦在下一站停一下，把逻辑链条接上车。"},{"t":"轻信表面线索的风险偏高，今天别急着认领好人卡或乱站边，先让子弹在桌面上飞一会儿。","ps":"P.S. 谁一上来就喊“信我我是好人”，建议立刻把他的本子按在聚光灯底下反复烘烤。"},{"t":"临时起意组局或改计划容易遇上小插曲，多留半小时通勤余量，才不会被迟到毁掉好心情。","ps":"P.S. 地铁不会为你加速，但车头真的会在微信里疯狂敲你，请珍爱生命准时出发。"},{"t":"面对复杂规则本容易跳过说明书直接开干，结果打到一半才发现自己白送了一波大优势。","ps":"P.S. 跳过 DM 讲规则的代价，通常是后半程对着技能卡陷入“我是谁我在哪”的哲学沉思。"}]},{"id":"01","roman":"I","name":"魔术师","kw":"控场 · 秀技 · 破壁","up":[{"t":"今天手握全场最高推理执行力，零散线索到你手里秒变完整作案模型，适合直接挑战硬核诡计本。","ps":"P.S. 记得提前给脑子充好咖啡因，今天你就是全桌公认的“人形白板”，不带飞都说不过去。"},{"t":"表达欲与说服力双双在线，不管是盘真凶还是机制嘴炮拉盟友，你一开口就能把节奏稳稳握在手里。","ps":"P.S. 如果你是凶手，今天简直天胡开局——全车人甚至会主动帮你圆不在场证明。"},{"t":"动手与空间想象力极佳，遇到建筑诡计、平面图或物理密室，你能一眼识破作者藏在角落的小把戏。","ps":"P.S. 纸笔不够用就找 DM 要，别客气，毕竟等会儿是他要给你鼓掌的。"},{"t":"今天特别擅长把队友抛出的半截灵感拼成王炸，既有个人高光，又能让整车体验直接升舱。","ps":"P.S. 盘完记得给递话的队友点个赞，顺便把他的微信加上，下次好车继续锁死。"},{"t":"抽到任何角色都能快速盘活资源，就算拿到边缘位也能靠一手精妙推理把戏份抢回 C 位。","ps":"P.S. 谁说边缘位只能坐牢？今天你偏要当那个一锤定音的“扫地僧”。"}],"rev":[{"t":"今天容易陷入“我以为我盘明白了”的自信陷阱，越觉得天衣无缝的推论，越要反向找找漏洞。","ps":"P.S. 别急着拍桌喊“真相只有一个”，万一作者写了两个，场面会略微有点安静。"},{"t":"话术太满反而容易招来全桌集火，如果是隐藏身份局，今天适当装傻比处处秀操作更安全。","ps":"P.S. 偶尔挠挠头说句“我没看懂”，往往比长篇大论更容易活到最后一轮。"},{"t":"思路容易被一个花哨的假诡计吸引，花了二十分钟解构半天，最后发现只是作者用来凑字数的烟雾弹。","ps":"P.S. 记住，如果一个推论复杂到需要微积分，大概率不是你太强，是你想偏了。"},{"t":"同时想顾及太多条支线反而容易顾此失彼，今天别当全能工具人，先死磕核心案件最稳。","ps":"P.S. 白板写得像高数草稿纸没关系，千万别写到最后连你自己都认不出是谁杀的谁。"},{"t":"和车友沟通时容易因为语速太快漏掉前提，导致大家鸡同鸭讲，多确认一句“咱俩说的是同一晚吗”。","ps":"P.S. 发言前深吸一口气，你不是在和 DM 竞速，慢慢讲反而更有大佬压迫感。"}]},{"id":"02","roman":"II","name":"女祭司","kw":"直觉 · 暗线 · 洞察","up":[{"t":"今天第六感准得吓人，字里行间一丝微妙的违和感都逃不过你的眼睛，极度适合细思极恐的还原与叙诡本。","ps":"P.S. 看到本子里那句“看似多余的废话”了吗？画个圈，复盘时你会回来感谢自己的。"},{"t":"不动声色却把全场底牌摸得一清二楚，别人还在吵第一层时，你已经安静地坐在了真相的地下室。","ps":"P.S. 保持神秘微笑就对了，等大家卡死时轻飘飘丢出一句核心线索，爽感直接拉满。"},{"t":"今天很适合藏信息、玩心理博弈，你的表情管理近乎满分，拿凶手或卧底位稳如老狗。","ps":"P.S. 就算心里慌得一批，脸上也要保持“这事跟我无关”的淡定，演技这块今天拿捏了。"},{"t":"对细节与文本伏笔格外敏感，那些被队友一扫而过的日期、称呼和天气描写，今天都会对你发光。","ps":"P.S. 强烈建议随身带支荧光笔，今天你的阅读理解满分，连语文老师见了都要流泪。"},{"t":"安静聆听能帮你捡到最多漏网之鱼，别人无意间说漏的半个词，正好补齐你手里最缺的那块拼图。","ps":"P.S. 少说多听不代表挂机，你这叫“在沉默中蓄大招”，一出手就是绝杀。"}],"rev":[{"t":"今天容易把简单问题想得过于阴谋论，别人只是单纯读漏了一行字，你却怀疑他在演无间道。","ps":"P.S. 放过那个结巴的队友吧，他大概率不是凶手，只是单纯没睡醒而已。"},{"t":"手里捏着关键线索却憋着不说，等拖到超时被 DM 强行扶车，体验感可是会大打折扣的。","ps":"P.S. 线索不是传家宝，该分享时就分享，留着过年也不会涨利息的。"},{"t":"直觉今天偶尔会信号漂移，光靠“我觉得他像凶手”容易投错票，还是老老实实把时间线对一遍吧。","ps":"P.S. 盘本讲证据不讲面相，长得像反派真的不能作为锁凶的法定理由。"},{"t":"今天信息透明度不高，拼车时别只看一句宣传语就冲，提前打听清楚店家改本情况和车友熟度。","ps":"P.S. 问清楚是不是纯硬核还是挂羊头卖狗肉，防止坐进去发现突然开始读信环节。"},{"t":"太沉浸在自己的小世界里容易错过公聊区的转折点，隔十分钟抬头听听大家盘到哪一页了。","ps":"P.S. 别低头研究插画了，桌上已经从“谁杀了人”盘到“死者其实没死”了。"}]},{"id":"03","roman":"III","name":"皇后","kw":"丰盈 · 舒心 · 欢乐","up":[{"t":"今天整车氛围拉满，选欢乐本、撕逼机制或轻松还原都能笑出腹肌，遇到全员戏精的快乐局概率极高。","ps":"P.S. 建议提前买好奶茶零食带进房间，今天你是来享受顶级松弛感打本的，不是来加班的。"},{"t":"审美与舒适度在线，容易挑到环境在线、DM 演绎生动、道具精致的高分好店，体感值直接封神。","ps":"P.S. 空调温度合适、座椅不腰疼、队友不杠精——今天三大打本奢侈品你全占了。"},{"t":"你的好心情极具感染力，哪怕局里气氛一度冷场，你随口接个梗就能让全桌重新热起来。","ps":"P.S. 别小看气氛组的含金量，没有你活跃气氛，这车怕是要盘成深夜追悼会。"},{"t":"今天资源运奇佳，玩阵营或资源发育类机制本时，抽卡、摸宝、谈生意几乎手手顺风。","ps":"P.S. 趁着今天手气旺，机制本里该囤货就囤货，让对面见识一下什么叫优雅地富贵逼人。"},{"t":"整场体验顺滑饱满，既有推理的满足感，又有和同频好友吹水的松弛，打完只想立刻约下一车。","ps":"P.S. 散场如果有人提议去吃宵夜，别客气，今天的快乐配得上一顿热气腾腾的烧烤。"}],"rev":[{"t":"今天容易因为太松弛而聊偏题，盘着盘着就从凶案现场一路聊到附近哪家糖水铺好吃。","ps":"P.S. 夸完奶茶好喝记得拉回正题，不然 DM 站在门口看表时的微笑会越来越核善。"},{"t":"挑本时容易被华丽海报和精美文宣迷了眼，上车前最好还是扫一眼核心玩法是不是你的菜。","ps":"P.S. 记住剧本杀铁律：封面越像精装画册，越要确认里面不是一锅逻辑乱炖。"},{"t":"对舒适度要求高，如果遇上太折腾或节奏拖沓的车容易瞬间电量见底，今天尽量别碰八小时马拉松。","ps":"P.S. 臀部和腰椎今天发来联名抗议，建议选个四五小时干脆利落的精致好本。"},{"t":"机制或合作本里容易因为心软让利太多，把自己的赢面拱手让人，该护食的时候别太客气。","ps":"P.S. 桌上是机制，桌下是朋友——所以现在请毫不留情地把他的高分卡抢过来。"},{"t":"今天容易吃瓜吃到忘记记笔记，轮到自己发言时脑子一片空白，随手写下几个关键词救救场吧。","ps":"P.S. 瓜可以吃，本子不能白看，不然一会儿被点名总结只能现场编故事了。"}]},{"id":"04","roman":"IV","name":"皇帝","kw":"主控 · 秩序 · 压场","up":[{"t":"今天自带王座级控场气场，无论是自己开组当车头，还是局内带队梳理时间线，全车都会自然听你调度。","ps":"P.S. 车头位今天非你莫属，发完车记得帅气甩一句“缺人我来摇”，安全感直接溢出屏幕。"},{"t":"逻辑结构极度清晰，擅长把一团乱麻的证词按时间、人物、动机切得整整齐齐，硬核本里妥妥的定海神针。","ps":"P.S. 只要你拿上白板笔，队友们就会自动进入“大佬讲课我鼓掌”的乖巧模式。"},{"t":"决断力满分，卡死在二选一或三选一分歧时，你能迅速砍掉无效假设，帮全车省下整整一小时废话。","ps":"P.S. 今天特别适合当那个拍板“别杠了，直接按 B 方案验”的效率之神。"},{"t":"机制本中自带阵营领袖气质，拉盟友有条理、算收益够狠辣，很适合拿大 boss 或主公位。","ps":"P.S. 别忘了给小弟画张足够香的饼，只要饼够大，全桌都会替你挡刀。"},{"t":"今天拼车稳字当头，遇上的车头靠谱、流程规范、准点发车不磨叽，秩序感让人极度舒适。","ps":"P.S. 准时开本、准时复盘、全员带脑——今天你将体验到推理圈最顶级的乌托邦。"}],"rev":[{"t":"今天气场太强反而容易不小心压住队友发言，多给慢热型车友留几秒开口空间，说不定惊喜就在他们本里。","ps":"P.S. 嘴上留点空隙让人插句话，不然大家以为你今天花一份钱来开个人单口专场了。"},{"t":"认死理的风险偏高，一旦锁定某个凶手就容易选择性忽略反证，记得每隔二十分钟自我推翻一次。","ps":"P.S. 倔强很帅，但倔强地盘错凶手被 DM 复盘啪啪打脸的时候，风真的有点大。"},{"t":"当车头时别把所有杂事都一个人扛，催人、核对时间、收信息适度分工，才不会开本前先累瘫。","ps":"P.S. 你是来打本的，不是来当免费旅行社导游的，谁再已读不回直接礼貌请他下车。"},{"t":"遇到同样强势的队友容易当场火星撞地球，针尖对麦芒不如各退半步，用证据说话比比嗓门管用。","ps":"P.S. 记住，音量大不等于逻辑对，实在吵不动就喊 DM 递水降温。"},{"t":"过度追求完美秩序会让你对无厘头脑洞产生排斥，今天如果碰上设定推理，先放下现实常识别较真。","ps":"P.S. 作者让你接受“人能穿墙”你就点头，别拿着建筑规范去跟剧本较劲了。"}]},{"id":"05","roman":"V","name":"教皇","kw":"法则 · 传承 · 默契","up":[{"t":"今天非常适合回归经典口碑老本或高分城限，经过千车检验的扎扎实实推理结构，最能给你带来纯粹的快乐。","ps":"P.S. 新本有风险，老本真香——那些被吹了三年的神作，今天打起来依然能把你盘服。"},{"t":"与老车友、熟人固车默契爆棚，一个眼神就知道对方想盘哪条线，根本不用浪费时间磨合。","ps":"P.S. 快去群里喊一声老搭子，今天你们合体就是深圳推理界最稳的双核处理器。"},{"t":"规则理解力极强，越是条文细密、机制严谨的欧式推理或德策跑团，你越能精准利用规则打出教科书操作。","ps":"P.S. 别人看说明书头大，你看说明书像在看藏宝图，顺手就能找出官方没注意的合法套利。"},{"t":"今天遇到好 DM 的概率极高，节奏把控稳、扶车不剧透、复盘讲得透，带你体验什么叫专业控场。","ps":"P.S. 遇到神仙 DM 记得打完真心夸一句，毕竟好主持现在比满员车还稀缺。"},{"t":"你给出的建议今天特别有分量，团队犹豫不决时，大家都会不自觉转头听你的复盘与定调。","ps":"P.S. 既然全桌都尊你一声“老师”，今天记得端住架子，顺便把核心逻辑讲得帅气点。"}],"rev":[{"t":"今天容易被以往的打本经验束缚，习惯性套用老套路去解新诡计，结果正好掉进作者设计的反套路坑里。","ps":"P.S. “这招我在某某本里见过”——说完这句话的下一秒，通常就是作者掏出新刀子的时候。"},{"t":"说教欲要稍微收一收，哪怕队友盘错了方向，用反问引导比直接否定更容易维持全桌好氛围。","ps":"P.S. 别一开口就是“你这逻辑不对”，换句“诶如果按这个来那几点作案呀”，段位瞬间拉满。"},{"t":"盲从口碑榜或别人的安利今天容易踩雷，别人眼里的神本未必对你的胃口，先看清楚自己想玩啥风格。","ps":"P.S. 某书吹成“年度天花板”的本，打完可能只让你想把天花板掀了，信自己最靠谱。"},{"t":"固守常规流程反而会错失破局奇招，今天如果卡关，不妨试试把最不可能的假设当成前提倒推。","ps":"P.S. 偶尔违背一下祖宗的推理法则，你会发现新世界的大门“咣当”一下就开了。"},{"t":"太在乎“标准答案”反而会少了很多探索乐趣，就算没把每个边角料盘全，享受过程本身也赚到了。","ps":"P.S. 复盘不是高考对答案，盘出七成已经吊打大多数车了，别跟自己过不去。"}]},{"id":"06","roman":"VI","name":"恋人","kw":"同频 · 抉择 · 搭档","up":[{"t":"今天极易撞见灵魂同频的神仙车友，接梗默契、思路合拍，打完一局直接扩列成长期打本固搭。","ps":"P.S. 上车记得留意那个总能接住你脑洞的人，打完别害羞，赶紧问人家下次啥时候再约。"},{"t":"双人联动或阵营合作运势极佳，机制本里选对盟友事半功倍，背靠背配合能把对面打得怀疑人生。","ps":"P.S. 声明一下：抽到这张不是让你去打情感本，是让你在机制本里精准找到最佳“商业合伙人”。"},{"t":"面临两辆车二选一时，顺从第一直觉选的那一车大概率体验爆表，连位置和角色都刚好踩在心巴上。","ps":"P.S. 别再左右横跳纠结了，你心里早就偏心那一车了，麻溜点上车按钮吧。"},{"t":"今天特别适合扮演有紧密关联的双角色或羁绊线，信息互通高效，携手还原真相的爽感翻倍。","ps":"P.S. 只要你们俩不互相藏私聊，这本的真相大概半小时就得举手投降。"},{"t":"人缘运极旺，哪怕是第一次进的陌生车，你也能迅速融进氛围，成为大家最想拉拢的核心票仓。","ps":"P.S. 全桌都想跟你结盟的烦恼，今天你就勉为其难享受一下吧。"}],"rev":[{"t":"今天在“去哪车”“站谁边”上容易选择困难症发作，反复摇摆的结果往往是两边好位置都被抢光。","ps":"P.S. 广场的好坑位不等人，再犹豫两分钟，你就只能在家对着空屏幕复盘自己为什么没点。"},{"t":"机制本里千万别轻信“海誓山盟”，今天背刺指数略高，口头结盟可以，底牌一定留到最后翻。","ps":"P.S. 嘴上叫你宝贝盟友、手里已经举起背刺大刀的戏码，今天请提前做好心理防弹衣。"},{"t":"和节奏不合的人硬凑一车容易全程憋屈，选车前看看标签和车头备注，宁缺毋滥才不浪费周末。","ps":"P.S. 强扭的瓜不甜，强凑的车容易坐牢，不对频咱就体面换下一辆。"},{"t":"讨论时容易陷入感情用事，因为觉得某位队友很靠谱就无条件采信他的视角，结果被凶手轻松带沟里。","ps":"P.S. 友情归友情，铁证归铁证，今天谁都有可能一脸真诚地把你卖了还让你数钱。"},{"t":"同时想兼顾两边的诉求反而两头不讨好，今天机制博弈要果断站队，墙头草最容易第一轮就被抬走。","ps":"P.S. 端水大师今天容易翻碗，选定一边直接冲，赢了风光输了也不亏。"}]},{"id":"07","roman":"VII","name":"战车","kw":"猛攻 · 推进 · 破城","up":[{"t":"今天推进力拉满，整个人像装了涡轮增压，最适合硬核长本或高对抗机制，一路平推毫不拖泥带水。","ps":"P.S. 别人打硬核靠咖啡续命，你今天靠胜负欲直接发电，DM 看了都要喊你慢点盘。"},{"t":"面对僵局毫不怯场，越是高难度连环案或绝境翻盘局，你越能冷静拆解、杀出一条血路。","ps":"P.S. 逆风翻盘的剧本最燃了，今天请尽情享受把对面将军死棋的顶级快感。"},{"t":"行动力在线，想组局立刻发车、想锁凶果断下注，干脆利落的节奏让整车体验极度爽快。","ps":"P.S. 拖延症今天放假，只要你肯牵头喊一声，这车保准满得比外卖接单还快。"},{"t":"辩论与对峙气场全开，手里握着铁证正面硬刚凶手时，逻辑密不透风，对面根本找不到狡辩缝隙。","ps":"P.S. 建议给对面的凶手提前备好速效救心丸，今天你的质询火力有点太猛了。"},{"t":"今天赢面极高，不管是跑团过检定、机制抢高地还是硬核抢首发破案，终点线都在朝你招手。","ps":"P.S. 赢完记得保持优雅，嘴角上扬别超过三十度，给手下败将留一点点体面。"}],"rev":[{"t":"今天车速容易开太快导致刹不住车，还没把细节盘稳就急着冲去投凶，一脚油门直接冲进假结局。","ps":"P.S. 减速带已经立在你面前了，麻烦轻点踩油门，把漏掉的那张线索卡捡回来。"},{"t":"胜负欲上头时容易把队友当对手杠，赢了嘴仗却输了全车体验，发火前先默念三遍“这是游戏”。","ps":"P.S. 盘本不是打辩论赛拿冠军，把队友说哭了可没有额外积分奖励哦。"},{"t":"出门或组局计划容易遇上一点小堵车，别因为一时卡顿心态爆炸，稳住节奏后半程照样能起飞。","ps":"P.S. 就算开局慢了半拍也不慌，毕竟最后冲线的人才有资格发朋友圈炫耀。"},{"t":"同时多线推进反而互相扯后腿，机制本里别贪心两边都想赢，集中兵力拿下一块硬骨头更划算。","ps":"P.S. 贪多嚼不烂，今天记住八字真言：保底优先，切勿上头。"},{"t":"过于执着于“按我的方向走”会忽略旁路捷径，听听后排队友的声音，没准人家手里握着导航图。","ps":"P.S. 导航都提示你“前方调头”了，就别硬着头皮往死胡同里继续冲啦。"}]},{"id":"08","roman":"VIII","name":"力量","kw":"稳健 · 韧性 · 降维","up":[{"t":"今天心态稳如泰山，哪怕遇上超难硬核本或漫长盘本马拉松，你也能从头到尾保持清醒，越到后期越强。","ps":"P.S. 当全场第四个小时开始眼神涣散时，只有你依然神采奕奕——人类高质量打本耐力王！"},{"t":"温柔却极有说服力，擅长用润物细无声的方式化解桌上分歧，把跑偏的讨论悄悄拉回真相正轨。","ps":"P.S. 以柔克刚才是最高段位，笑眯眯一句话就能把凶手防线拆得七零八落。"},{"t":"面对高能惊悚或高压机制时心理素质拉满，别人吓得抱成一团，你还能冷静观察机关和线索。","ps":"P.S. 恐怖本队友今天全指望你走第一个了，请收好这枚“全村的胆子”荣誉勋章。"},{"t":"韧性十足，就算前期拿了天崩牌或被误会成头号嫌疑人，你也能靠扎实逻辑一步步洗白翻盘。","ps":"P.S. 别怕被首轮集火，今天你自带“血条锁死”被动，越打越能把场子找回来。"},{"t":"今天特别适合挑战你收藏夹里一直不敢碰的“劝退级”硬核巨作，耐心就是你最锋利的武器。","ps":"P.S. 啃下这块硬骨头之后，你就能在群里凡尔赛一句“也就那样吧，还挺好盘的”。"}],"rev":[{"t":"今天电量掉得比平时快，熬夜爆肝或连打两场容易直接断片，见好就收比硬撑着坐牢明智得多。","ps":"P.S. 困了就老实承认自己困了，别一边点头如捣蒜一边假装在深度思考时间线。"},{"t":"遇上不讲理的贴脸玩家容易瞬间血压飙升，深呼吸喝口冰美式，别拿别人的毛病惩罚自己的周末。","ps":"P.S. 实在忍不了就微笑闭麦，心里默念：打完这把拉黑，世界依然美好。"},{"t":"今天有点容易自我怀疑，明明盘出了正确答案，被别人质疑两句就主动撤回，多相信自己一点！","ps":"P.S. 你的直觉和逻辑今天明明很在线，别把到嘴的 MVP 拱手让给大嗓门队友。"},{"t":"硬扛压力不求助会让自己打得很累，有看不懂的线索或卡壳的环节，大方甩到公屏请全车一起拆。","ps":"P.S. 拼车拼的就是六个脑子凑一起用，没必要一个人把全车的脑细胞都烧干。"},{"t":"前期投入太猛容易后劲不足，前两幕先留三分体力，真正的决胜局往往藏在最后一小时。","ps":"P.S. 合理分配脑力，别开局猛如虎，到了锁凶环节只剩一句“我随便，听大家的”。"}]},{"id":"09","roman":"IX","name":"隐士","kw":"独思 · 深潜 · 破茧","up":[{"t":"今天适合沉下心来单线深挖，越是文本量扎实、藏满暗线与日记密码的还原推理本，你越能盘出醍醐灌顶的快感。","ps":"P.S. 别人嫌字多头疼，你却像在拆一盒精巧的拼图，越安静越容易摸到核心命门。"},{"t":"独立思考能力爆棚，完全不会被全桌从众心理带偏，哪怕五个人投 A，你也能冷静拿出证据证明真凶是 B。","ps":"P.S. 众人皆醉我独醒的剧本今天归你演了，等复盘时准备迎接全车迟来的跪拜吧。"},{"t":"今天适合小规模精简车或高质量熟人局，少点喧闹寒暄，多点干货推理，体验质感拉满。","ps":"P.S. 与其去人多嘴杂的大杂烩，不如找三五懂行的狠人静静盘透一个神本。"},{"t":"你随手记下的冷门细节今天会成为关键突破口，慢工出细活，深度远胜于瞎热闹。","ps":"P.S. 你的草稿纸今天价值连城，打完别急着扔，拍照发群里绝对自带学霸滤镜。"},{"t":"在需要抽丝剥茧的跑团调查或密室解谜中表现惊艳，提灯照亮盲区的人非你莫属。","ps":"P.S. 默默点亮那盏真相之灯就行，至于谁在旁边疯狂鼓掌，顺其自然吧。"}],"rev":[{"t":"今天容易过于闷头看本，完全不跟桌上互动，等抬头时才发现自己错过了三轮核心线索交换。","ps":"P.S. 别再把本子当长篇小说精读了，适当抬个头，让队友确认一下你还在房间里。"},{"t":"钻牛角尖指数偏高，死盯着一个无伤大雅的小 bug 反复琢磨，反而耽误了主线大案的推进。","ps":"P.S. 那句描写大概率真的只是作者笔误，放过它，也放过你可怜的发际线吧。"},{"t":"心里其实已经想到了关键点，却因为怕说错而一直憋着不发言，结果复盘时只能拍大腿喊“我早就猜到了”。","ps":"P.S. 事后诸葛亮不算数哦，有想法就大胆讲出来，盘错了也不扣钱的。"},{"t":"今天有点社恐电量告急，如果真不想社交就别勉强上大乱斗欢乐车，挑个安静盘本的局更护肝。","ps":"P.S. 尊重自己的社交电量，今天想当高冷推理机器就当，没必要强颜欢笑。"},{"t":"一个人闭门造车容易漏掉别人本里的视角信息，多问队友一句“你那晚听见什么动静没”，比干想半小时强。","ps":"P.S. 共享视野才能破雾，单排硬核本容易盘成单机哲学游戏。"}]},{"id":"10","roman":"X","name":"命运之轮","kw":"转机 · 随机 · 反转","up":[{"t":"今天运势像装了惊喜盲盒，哪怕原本快流局的车也可能临门一脚神仙补位，反转不断、精彩加倍。","ps":"P.S. 别提前唱衰那辆缺人的车，命运之轮一转，最后上来的可能正是全深圳最猛的推理大佬。"},{"t":"欧气值明显上扬，跑团掷骰大成功、机制抽卡出 SSR、分角正好拿到梦中情角，顺手得像开了挂。","ps":"P.S. 今天所有需要拼手气的环节请大胆抢着摸，非酋的帽子先借给隔壁队友戴一天。"},{"t":"特别适合多重反转、时间循环或命运交错题材的剧本，你的节奏刚好与剧情拐点完美咬合。","ps":"P.S. 看到剧本写着“反转”俩字别怕，今天你的脑子转得比作者的坑还快。"},{"t":"局势越是瞬息万变你越如鱼得水，原本看似无解的死局，下一秒就会因为一条新线索彻底盘活。","ps":"P.S. 记住，只要 DM 还没宣布复盘，今天的局就永远留着给你绝杀翻盘的窗口。"},{"t":"临时改变行程或换本反而因祸得福，错过的那车未必好，撞上的这车才藏着真正的宝藏。","ps":"P.S. 这叫塞翁失车焉知非福，感谢宇宙替你顺手避了个大雷。"}],"rev":[{"t":"今天行程变动风险略高，临时跳车、改时间或换店都有可能发生，上车前最好多备一个 B 方案。","ps":"P.S. 提前在心里给“鸽子精”留点心理预算，万一真有人放鸽子，咱还能优雅转场去吃顿好的。"},{"t":"运气环节今天有点调皮，跑团骰子容易大失败、机制摸牌容易卡手，能靠实力稳赢就别赌概率。","ps":"P.S. 今天离骰子和抽奖池远一点，把所有赌运气的活全甩给桌上最欧的队友去干。"},{"t":"盘本时局势容易在最后十分钟突然翻车，别过早开香槟庆祝，没到锁凶那一刻都别松懈。","ps":"P.S. 半场开香槟是推理圈头号魔咒，今天请把香槟栓紧了，复盘完再开也不迟。"},{"t":"反复纠结“刚才要是选另一条线就好了”只会消耗当下状态，接受意外本身，顺势而为更出彩。","ps":"P.S. 剧本不能读档，但下一车永远在路上，别为了一个失误耿耿于怀啦。"},{"t":"小心被看似巧合的线索带进死循环，越像“天意”的巧合，在推理本里往往越是人为布置的陷阱。","ps":"P.S. 推理界没有纯属巧合，只有凶手躲在暗处偷笑，记得把那条红线反着查一遍。"}]},{"id":"11","roman":"XI","name":"正义","kw":"铁证 · 裁决 · 清明","up":[{"t":"今天判断力锐利如剑，能一眼切开情绪干扰与谎言伪装，直指最无可辩驳的事实证据链，硬核锁凶极稳。","ps":"P.S. 今天你手里握着真相天平，谁敢在桌上贴脸狡辩，直接甩时间线教他做人。"},{"t":"极度适合法庭辩论、刑侦本格或严谨逻辑流剧本，公私分明、条理清晰，发言自带不容置疑的说服力。","ps":"P.S. 别客气，今天你是全车唯一指定“大法官”，敲锤锁凶的姿势可以帅气一点。"},{"t":"公平公正的控场能赢得全桌信任，哪怕在明争暗斗的机制本里，大家也愿意让你当裁判或中间人。","ps":"P.S. 握住公信力就等于握住了话语权，至于天平最后往哪边倾斜，全看你的智慧。"},{"t":"付出与收获完全成正比，你认真核对的每一条不在场证明，最后都会精准兑现成高光破案时刻。","ps":"P.S. 偷懒的人靠蒙，认真的你靠算——今天老天爷明确站队认真盘本的卷王。"},{"t":"今天挑车眼光极准，能一眼看穿不靠谱的拼车信息，精准落座规矩清楚、车友素质在线的清爽好局。","ps":"P.S. 离奇葩远一点，离神仙车近一点，今天的打本秩序感直接拉满。"}],"rev":[{"t":"今天容易因为太较真而陷入细节死磕，盯着某个无关紧要的字眼不放，反而让真正的凶手趁乱溜走。","ps":"P.S. 法律讲究抓大放小，盘本也一样，别为了五分钟时间误差吵掉半小时黄金推凶时间。"},{"t":"小心先入为主的偏见作祟，一旦对某个角色产生怀疑，就容易把他的所有正常行为都解读成作案铁证。","ps":"P.S. 给他一次无罪推定的机会吧，万一复盘发现人家纯属无辜路人，道歉会有点尴尬的。"},{"t":"说话太直容易不小心戳到玻璃心队友，真相固然重要，但把刀锋包层软糖再递出去会顺畅得多。","ps":"P.S. 咱们是来盘凶手的，不是来把队友盘进医院的，语气稍微加点缓冲剂哈。"},{"t":"遇到不太公平的随机分角或机制劣势时别急着摆烂，抱怨改变不了规则，反击才是最爽的答案。","ps":"P.S. 拿了烂牌还能咬下一块肉，比拿天胡牌赢了更让人记住你。"},{"t":"注意核对一下自己的视角盲区，今天你可能不小心遗漏了某句关键前提，导致整个天平从根上歪了。","ps":"P.S. 锁凶前再翻一眼自己本子第一页，很多反转就藏在你最开头扫过没细看的那行字里。"}]},{"id":"12","roman":"XII","name":"倒吊人","kw":"逆向 · 换位 · 顿悟","up":[{"t":"今天最适合“把本子倒过来看”，当全车按常规思路卡得死去活来时，你换个角度切入就能瞬间醍醐灌顶。","ps":"P.S. 别人正着盘到怀疑人生，你倒着看一眼直接通关——今天你就是行走的逆向思维外挂。"},{"t":"极度适合视角诡计、叙述性诡计或身份反转本，越是反常识、反直觉的奇诡设计，越能点燃你的灵感。","ps":"P.S. 看到大家整齐划一地往同一个方向冲时，记得微笑停下，真凶大概率在相反方向。"},{"t":"今天懂得战略性“装死”与隐忍，机制本里前期看似吃亏让步，实则在暗处憋着一招惊艳全场的翻盘大计。","ps":"P.S. 让他们先得意十分钟吧，反正最后收割全场的剧本已经悄悄写好你的名字了。"},{"t":"放慢节奏反而能看见真相，别人急躁催进度时，你的冷静暂停正好帮全车避开一个致命误导。","ps":"P.S. 有时候原地挂起十秒发个呆，比疯狂嘴炮十分钟更容易灵光一现。"},{"t":"今天特别适合扮演背锅位或特殊视角角色，站在旁观者的高处俯瞰全桌表演，吃瓜体验别具一格。","ps":"P.S. 就算被全桌围观审问也不慌，反正你看穿的秘密比他们所有人加起来都多。"}],"rev":[{"t":"今天要当心白白“坐牢”，如果明显感觉到剧本卡死或节奏拖沓，该向 DM 要提示就果断开口，别硬熬。","ps":"P.S. 硬扛卡关不叫硬核，叫免费给店家看场子，适当喊一声扶车不丢人。"},{"t":"别为了标新立异而强行反着盘，有时候最朴素的答案就是正确答案，想太多反而自己把自己绕进去了。","ps":"P.S. 作者今天真的没藏第五层，你已经挖穿地心顺便把剧本底稿都挖破了。"},{"t":"陷入拖延或犹豫会让你错过最佳行动窗口，想上车就上、想出手就出，别一直悬在半空中不上不下。","ps":"P.S. 倒吊久了容易脑充血，该落地干活的时候还是痛快点把绳子解了吧。"},{"t":"别把队友的锅全往自己身上揽，机制本里当老实人默默牺牲，最后未必有人记得给你颁好人奖。","ps":"P.S. 善良很珍贵，但在撕逼机制本里，太善良约等于主动把胜利大礼包快递给对手。"},{"t":"如果某个推论已经反复证伪三次，请果断放手止损，死抱着旧假设不放只会浪费后半场时光。","ps":"P.S. 和错逻辑及时分手，下一个逻辑更乖、更顺、更接近真相。"}]},{"id":"13","roman":"XIII","name":"死神","kw":"终结 · 换新 · 蜕变","up":[{"t":"今天自带“告别旧坑、迎来新生”的强转折能量，适合彻底甩开前几车的糟糕记忆，用一场神作刷新体感。","ps":"P.S. 过去那些坐过牢的烂本就让它们随风去吧，今天这车是专门来给你洗眼睛的。"},{"t":"极度擅长“破而后立”，敢于在卡壳时一键清空整块白板推倒重盘，往往一擦干净真相立刻浮出水面。","ps":"P.S. 拿起板擦的那一刻你最帅——别舍不得那堆错推论，旧的不去，真凶不来。"},{"t":"今天和暗黑推理、猎奇悬疑、死亡循环或大逃杀题材相性爆表，氛围越凛冽，你的脑子越清醒。","ps":"P.S. 别的本费泪，今天选的本费头皮——越带劲的暗黑诡计越能让你拍案叫绝。"},{"t":"果断断舍离让你省下大量时间，不管是机制本里的弃车保帅，还是拼车时果断退出磨叽局，都是绝妙决策。","ps":"P.S. 及时止损是成年打本人的顶级自律，感觉不对立刻换车，快乐绝不将就。"},{"t":"今天非常适合尝试从未碰过的全新类型或角色定位，打破自己的舒适圈，你会发现全新的打本爽点。","ps":"P.S. 告别万年不变的固定人设吧，偶尔换个身份演把反派，爽到你不想变回来。"}],"rev":[{"t":"今天有点舍不得放下已经走不通的旧思路，明明证据都推翻了，心里还念念不忘“可我觉得挺合理啊”。","ps":"P.S. 醒醒，合理不等于合法，你亲手写的同人案情再精彩，也不是作者的官方答案。"},{"t":"抗拒变化会让你错过好局，如果原本想打的本凑不齐人，顺势换个同车推荐的备选本说不定更惊喜。","ps":"P.S. 别死磕那一辆万年 4=2 的老破车了，广场上新发的好车正在朝你闪大灯呢。"},{"t":"上一把的糟心情绪别带进新局里，换了一车人、换了一个本，就给自己一个干干净净的新开局。","ps":"P.S. 上把坑你的队友又不在这桌上，今天坐你对面的可是无辜新朋友哦。"},{"t":"机制本里该淘汰对手或舍弃鸡肋技能时别优柔寡断，拖到下一轮反而可能变成对方反杀你的伏笔。","ps":"P.S. 留着过期的道具不会升值，该砸出去换胜势的时候就干脆点出手吧。"},{"t":"今天别强行拉长收尾，盘明白核心就痛快进复盘，硬抠最后一丝边角料只会把余韵磨没。","ps":"P.S. 见好就收才叫意犹未尽，拖到店家关灯赶人可就只剩疲惫啦。"}]},{"id":"14","roman":"XIV","name":"节制","kw":"调和 · 平衡 · 融合","up":[{"t":"今天状态松弛而精准，理性与直觉调配得恰到好处，既有硬核推演的冷静，又不失灵光一闪的悟性。","ps":"P.S. 像一只稳坐陶罐的黑猫，冷眼看红白两股线索交汇，全桌最淡定也最难被忽悠的就是你。"},{"t":"极强的团队粘合剂，能把激进派的脑洞和保守派的证据完美融合，让整车讨论丝滑得像开了倍速。","ps":"P.S. 队友吵成一锅粥？没事，你轻轻搅两下，瞬间就能熬出一锅热气腾腾的真相高汤。"},{"t":"节奏感一级棒，既不会急躁抢答，也不会拖沓划水，长本、还原加推理复合型剧本今天打起来最舒服。","ps":"P.S. 不慌不忙就把大案盘完，还能顺手喝完半杯茶，这才是打本人的松弛天花板。"},{"t":"今天很适合在机制本里走稳健均衡流，不冒无谓险、不拉满仇恨，悄无声息把分囤到全场第一。","ps":"P.S. 等全场打得头破血流抬头一看：诶？怎么那位最佛系的选手已经稳稳超车了？"},{"t":"拼车和社交运势柔和顺遂，沟通无障碍、时间好商量，一整场下来身心愉悦毫无内耗。","ps":"P.S. 没遇到杠精、没遇到鸽子、没遇到烂尾——今天是值得记进打本日历的治愈日。"}],"rev":[{"t":"今天容易走极端：要么兴奋过头疯狂输出停不下来，要么突然佛系断电彻底掉线，注意控制一下续航节奏。","ps":"P.S. 别前两小时像打了鸡血、后两小时像进了休眠模式，匀速跑完才最稳。"},{"t":"不同队友的思路今天有点难揉到一块儿，硬要所有人达成一致反而耗时间，允许保留意见继续往下推进吧。","ps":"P.S. 求同存异四个字送给今天，实在说服不了就笑一笑，让复盘去教育对方。"},{"t":"打本前后的时间安排容易失衡，别把饭点、通勤和开本塞得太满，饿着肚子盘硬核可是会掉智商的。","ps":"P.S. 肚子咕咕叫的时候看啥线索都像烤串，记得先垫两口再进房间拼脑力。"},{"t":"在推理和娱乐之间容易拿捏不准，如果上的是欢乐车就别太较真抠逻辑，上了硬核车就收起划水心态。","ps":"P.S. 进门先看清车标：今天咱们是来搞科研的，还是来相声专场听乐子的？"},{"t":"过度追求“两边都不得罪”反而让你在投票或站队时显得很可疑，关键时刻该表态还是得干脆点。","ps":"P.S. 模棱两可最容易被当成划水凶手送上票台，今天投票请务必立场鲜明。"}]},{"id":"15","roman":"XV","name":"恶魔","kw":"博弈 · 诱惑 · 狂欢","up":[{"t":"今天暗黑博弈值拉满，拿凶手位、独赢位或反派大 boss 简直如鱼得水，瞒天过海的骗术连 DM 都想给你点赞。","ps":"P.S. 如果今天抽到凶手别慌，微笑接住剧本——全场今天都是你的免费陪演。"},{"t":"机制撕逼、心理诡计与人性博弈类剧本今天爽感炸裂，看穿别人的贪念与弱点，一招就能让局势彻底反转。","ps":"P.S. 友情提示：桌面上把队友骗得团团转很爽，下桌记得请人家喝杯柠檬茶保命。"},{"t":"极易遇上刺激上头的“野路子”好本，越是带点禁忌感、暗黑猎奇或全员恶人设定的车，今天越合拍。","ps":"P.S. 全员好人多无聊啊，今天就要全员各怀鬼胎、互相捅刀子才够过瘾。"},{"t":"敏锐捕捉对手的破绽与执念，谈判桌上一句精准拿捏就能让对方乖乖交出核心筹码。","ps":"P.S. 你的嘴今天像抹了蜂蜜的暗器，笑得越甜，对面亏得越惨。"},{"t":"打本上瘾指数爆表，今天精力旺盛到恨不得连刷两场，夜场狂欢局正合你心意。","ps":"P.S. 钱包和睡眠正在瑟瑟发抖，但快乐这件事，今晚先冲了再说！"}],"rev":[{"t":"今天要管住自己的贪心，机制本里见好就收，为了多贪一点蝇头小利反而可能暴露底牌被反杀。","ps":"P.S. 俗话说得好，贪心不足蛇吞象，机制本里多贪一分往往就是掉坑的开始。"},{"t":"小心被华丽的话术和虚假联盟忽悠，今天谁对你画的饼越香，背后藏的刀大概率越亮。","ps":"P.S. 听到“这局咱俩必共赢”时，请立刻默念三遍反诈宣传语并护紧自己的手牌。"},{"t":"别被情绪或私怨牵着鼻子走，为了报复某人的一句吐槽而放弃赢面，最后只会便宜了看戏的第三家。","ps":"P.S. 君子报仇下车再说，这把先把胜利揣进兜里，才是对对手最优雅的降维打击。"},{"t":"逃离不健康局面的绝佳时机：遇到氛围糟糕、爱贴脸或强行说教的车，打完果断断联，别被内耗绑架。","ps":"P.S. 恭喜解锁“拉黑自由”，离开消耗你的人，下一车立刻清风拂面。"},{"t":"冲动消费或连夜报太多车容易透支精力，先看清日历排期再点上车，别把自己排成打本流水线。","ps":"P.S. 你的日历已经快比上班日程还满了，给自己的脑子留半天喘口气吧。"}]},{"id":"16","roman":"XVI","name":"高塔","kw":"颠覆 · 核爆 · 破防","up":[{"t":"今天注定迎来高能核爆时刻！越是世界观彻底崩塌、核心诡计炸裂反转的神作，今天打起来越能让你头皮发麻。","ps":"P.S. 准备好扶稳下巴吧，今天这记大反转的威力，足够你在回家的地铁上回味三站地。"},{"t":"你就是那个亲手推倒假象高塔的破壁人，全场深信不疑的伪解答，今天会被你一句话劈成两半。","ps":"P.S. 当全场陷入死寂然后齐声喊“卧槽”的那一刻，请记得享受你的专属高光 BGM。"},{"t":"机制本里自带“掀桌级”大招，隐忍蓄力之后一波精准核爆，瞬间改写排行榜格局，刺激值拉满。","ps":"P.S. 别人都在小心翼翼盖楼，只有你悄悄埋好了雷——轰隆一声，全场重新洗牌！"},{"t":"打破陈旧偏见的绝佳一天，曾经觉得“绝不可能”的设想，今天会成为照亮全盘的闪电。","ps":"P.S. 脑子嗡一下炸开新思路的感觉最爽了，这就是硬核推理独有的多巴胺烟花。"},{"t":"哪怕局内突发意外状况，也能瞬间引爆意想不到的喜剧效果，荒诞又炸裂，反而变成最难忘的名场面。","ps":"P.S. 真正的好局不怕翻车，就怕平淡，今天这一波节目效果直接值回票价。"}],"rev":[{"t":"今天有点危险预兆需要提前排雷：开本前务必再核对一遍时间、门店地址和人数，把翻车隐患掐死在摇篮里。","ps":"P.S. 跑错分店或者记错时间这种惊悚片，今天咱还是只在别人朋友圈里看比较好。"},{"t":"明知道某个推论快撑不住了，就别硬着头皮给它打补丁，早点主动拆掉比等复盘塌方体面得多。","ps":"P.S. 自己拆楼叫果断重构，等 DM 帮你拆楼叫现场社死，懂的都懂。"},{"t":"机制或阵营局里别把所有筹码押在一张底牌上，今天容易遭遇突发事件清零，留好后手才能惊险逃生。","ps":"P.S. 狡兔尚且三窟，咱们打机制的怎么能连个备用方案都不留呢？"},{"t":"压抑的小不满别攒到最后一口气炸掉，有规则疑问或节奏问题温和提出来，能避免一场无意义的桌上风暴。","ps":"P.S. 灭火器比消防车好用，趁火苗还小的时候笑眯眯说开，全车都会谢你。"},{"t":"今天虽然看着惊险，其实大概率是虚惊一场——险些流局的车最后补齐了，差点投错的凶手最后改回来了。","ps":"P.S. 心脏坐了一趟免费过山车，落地摸摸胸口：呼，还好有惊无险！"}]},{"id":"17","roman":"XVII","name":"星星","kw":"灵感 · 澄澈 · 好运","up":[{"t":"今天灵感像星尘一样细密发光，那些散落各处的破碎线索，会在你脑海里自动拼出最清澈的倒影。","ps":"P.S. 哪怕全场陷入灰暗僵局，你抬头一瞥也能捡到那颗最亮的线索星辰，自带破雾体质。"},{"t":"极易遇上口碑与体感双在线的治愈好局，车头靠谱、队友温柔、剧情余韵绵长，打完心里亮堂堂的。","ps":"P.S. 这种全员智商在线还情绪价值拉满的神仙车，建议直接原地锁成固定班底。"},{"t":"直觉清澈通透，特别适合带点诗意、科幻、心理悬疑或精致还原架构的作品，审美品味精准被戳中。","ps":"P.S. 今天不仅能把案子盘明白，顺便连灵魂都被好故事轻轻擦亮了一下。"},{"t":"今天许下的拼车心愿格外容易成真，想打很久的冷门心愿本，说不定一刷广场就刚好跳出缺一人的车。","ps":"P.S. 赶紧去广场刷新一下吧，你的梦中情本可能正在列表第一行冲你眨眼睛。"},{"t":"心态平和舒展，不急着抢风头，反而每次开口都切中要害，成为整车公认最舒服的宝藏队友。","ps":"P.S. 不争不抢却稳拿全场好评，你这种松弛感大佬最让人羡慕了。"}],"rev":[{"t":"今天容易对某个热门大本抱有过高的滤镜期待，期望拉得越满，遇到一点小瑕疵就越容易产生落差。","ps":"P.S. 放低预期往往能收获双倍惊喜——抱着“来消磨周末”的心态上车，反而更容易玩嗨。"},{"t":"偶尔会有一点点打本倦怠，觉得套路似曾相识，不如换个平时很少涉足的题材给大脑换换空气。","ps":"P.S. 连续吃山珍海味也会腻，偶尔来一局无厘头欢乐或跑团清清口，灵感立马回血。"},{"t":"别被一时的卡壳浇灭信心，线索碎片其实都已经摆在你脚边了，低头细看，答案离你只有一步之遥。","ps":"P.S. 星星只是被云遮了一小会儿，别急着关灯认输，再翻两页就能拨云见日。"},{"t":"光在脑子里构想完美组局计划却不落地，车是不会自己满员的，先发出来晒晒广场再说。","ps":"P.S. 心动不如点下“组局”，万一发出去五分钟就秒满了呢？"},{"t":"太在乎别人怎么评价自己的发言反而会缩手缩脚，今天放松点，把想说的大方说出来就行。","ps":"P.S. 没人拿放大镜盯着你找错，大家此刻都在忙着琢磨自己本子里那堆烂摊子呢。"}]},{"id":"18","roman":"XVIII","name":"月亮","kw":"迷雾 · 氛围 · 潜意识","up":[{"t":"今天与恐怖微恐、民俗怪谈、克苏鲁跑团或迷雾悬疑本契合度满分！想象力全开，沉浸感直接拉满。","ps":"P.S. 越暗的灯光越能激发你的推理魂——当然，如果真的有 NPC 窜出来，跑快点也是合理战术。"},{"t":"擅长在真假难辨的叙事迷雾里摸清潜台词，越是精神世界、梦境交错或记忆错乱的本，你越能稳稳接住。","ps":"P.S. 别人盘梦境本盘到分不清现实，你却像带了夜视仪一样直奔核心设定。"},{"t":"对隐藏情绪和微妙动机异常敏感，哪怕凶手把作案手法藏得极深，你也能顺着心理漏洞反推出真相。","ps":"P.S. 别光盯着物证看，今天人心里藏的小九九全都会自动在你面前显形。"},{"t":"夜场运势强于白天，傍晚之后的局更容易擦出奇妙火花，氛围一到位，整场体验瞬间封神。","ps":"P.S. 今晚适合挑个有调性的暗系剧本，打完吹着深圳晚风复盘，氛围感拿捏死死的。"},{"t":"潜意识里的奇思妙想今天格外灵光，那些说不清道不明的“奇怪感觉”，多顺藤摸瓜查一下准有收获。","ps":"P.S. 别小看脑子里一闪而过的怪念头，今天它可能就是揭开迷雾的唯一钥匙。"}],"rev":[{"t":"今天信息迷雾偏重，极易被假线索、叙诡陷阱或凶手的精湛演技带跑偏，越像真的越要多打个问号。","ps":"P.S. 听到谁说得声情并茂、逻辑丝滑时先别急着鼓掌，这大概率是全桌头号影帝在发功。"},{"t":"内心戏容易太多，队友一句无心吐槽都能被你脑补出三层敌意，别自己吓自己，人家真的只是饿了。","ps":"P.S. 关掉脑内八点档剧场吧，这局是推理本，不是宫斗心眼子锦标赛。"},{"t":"恐怖本今天谨慎评估一下自己的胆量，别嘴硬冲去单线搜证，结果吓得连线索卡都忘拿就跑回来了。","ps":"P.S. 承认自己怕黑一点都不丢人，抱紧前面大腿的姿势记得摆得优雅一点。"},{"t":"迷雾散去的速度比预想慢一点，前中期感觉一头雾水很正常，千万别在中途就心态崩盘放弃思考。","ps":"P.S. 很多神本前半程都像在盲人摸象，熬过迷雾期，后半程的通透感会让你大呼真香。"},{"t":"拼车沟通时别猜来猜去，有时间、费用或定位疑问直接问车头，把模糊地带问清楚最省心。","ps":"P.S. 猜谜留到剧本里猜，拼车这件事咱还是明明白白直球沟通最痛快。"}]},{"id":"19","roman":"XIX","name":"太阳","kw":"圆满 · 顺风 · 高光","up":[{"t":"今天打本运势红透半边天！阳光普照、诸事顺遂，组局秒满、推理顺滑、欢乐翻倍，闭眼上车都稳赢。","ps":"P.S. 恭喜抽到全副牌里最耀眼的吉签，今天不打一场痛快淋漓的好本，简直对不起这波顶配欧气！"},{"t":"思路像正午阳光一样明朗，之前盘不懂的复杂手法今天一眼看穿，爽快利落的破案感直接治愈一周疲惫。","ps":"P.S. 连双鹤都在替你报喜了，今天锁凶准确率飙升，大胆站出来带队冲就完事。"},{"t":"个人魅力与快乐值双双拉满，你所在的那一车笑声最多、配合最好，直接成为全店最让人羡慕的黄金车。","ps":"P.S. 隔壁房间听见你们笑得这么开心，大概已经开始后悔今天没拼到你这辆车上了。"},{"t":"无论是自己发车还是约朋友组局，号召力都极强，一呼百应、全员准点，从头到尾零槽点。","ps":"P.S. 趁着今天自带“满员光环”，快把你惦记好久的那本大热门直接组起来吧！"},{"t":"胜负欲与松弛感达到完美统一，赢了风光无限，就算没赢也玩得畅快淋漓，情绪价值直接顶满。","ps":"P.S. 打完记得拍张大合照留念，今天的好心情值得被永久存档。"}],"rev":[{"t":"今天别太乐观大意，越觉得“十拿九稳肯定满员/肯定赢”的事，越要顺手检查一下细节有没有漏风。","ps":"P.S. 太阳只是暂时被一片小云挡了一下，核对好开局时间和门牌号，光芒马上回来。"},{"t":"光芒太盛时容易不小心变成全桌唯一的话痨，记得把聚光灯也分队友两束，大家一起发光才更好玩。","ps":"P.S. 主角光环虽然很帅，但独乐乐不如众乐乐，让队友也享受一下高光时刻呗。"},{"t":"过度追求“必须完美尽兴”反而容易被小插曲影响心情，就算空调略冷或略微延迟十分钟，也不妨碍它是好局。","ps":"P.S. 95 分的快乐已经很顶级了，别为了那 5 分的小瑕疵跟自己的好心情过不去。"},{"t":"机制本前期顺风局切忌飘起来，大优势被人联合针对可是常事，低调发育才笑到最后。","ps":"P.S. 枪打出头鸟，趁大家还没联手围殴你之前，赶紧先给自己叠两层厚护甲。"},{"t":"精力透支预警：白天太嗨太耗神，如果晚上还要连车记得中途补充碳水和糖分，别把热情提前烧光。","ps":"P.S. 太阳也要落山休息的，吃饱喝足再续下一场，保证你依然闪闪发光。"}]},{"id":"20","roman":"XX","name":"审判","kw":"觉醒 · 复盘 · 定音","up":[{"t":"今天自带“终极复盘”级洞察力，所有前期埋下的伏笔与零碎因果，都会在你脑中掀起觉醒巨浪、全盘贯通。","ps":"P.S. 别人的复盘靠 DM 念稿，你的复盘靠自己提前剧透——DM 讲完大概只想递给你一张面试邀请。"},{"t":"特别适合大还原、时代群像、恩怨纠葛或悬疑审判类剧本，层层剥开真相后的震撼感让你直呼值回票价。","ps":"P.S. 当最后一块拼图归位、整张人物关系图浮出水面时，那种通透感比喝冰阔落还爽。"},{"t":"一锤定音的关键先生就是你，投票与指凶环节直指要害，哪怕全场犹豫不决，你也能给出最掷地有声的结案陈词。","ps":"P.S. 发言结束记得帅气放下剧本，留给全场三秒钟消化你的精彩总结。"},{"t":"过往攒下的打本经验今天迎来质的飞跃，以前看不明白的手法今天触类旁通，正式迈入高阶玩家行列。","ps":"P.S. 恭喜你解锁推理段位晋升，以后在广场挑本可以直接把“新手友好”选项划掉了。"},{"t":"今天适合把悬而未决的约局正式敲定，不管是老友重聚还是心仪已久的大本，号角已响、立刻出发。","ps":"P.S. 别再“下次一定”了，今天就是那个天选的“下次”，赶紧点名发车！"}],"rev":[{"t":"今天容易陷入“事后懊悔模式”，总在纠结刚才哪一步没发挥好，其实一局结束就翻篇，别对自己太苛刻。","ps":"P.S. 盘错一个凶手又不会记进档案，笑一笑当给下次攒经验值啦。"},{"t":"复盘时别化身苛刻影评人，哪怕本子略有瑕疵，也先给辛苦演出的 DM 和认真投入的车友留点善意空间。","ps":"P.S. 吐槽可以私下在群里快乐锐评，现场还是保持深圳体面人的温柔风度吧。"},{"t":"面对显而易见的真凶信号却迟迟不敢拍板，总想再等一轮完美证据，结果白白错失最佳锁凶时机。","ps":"P.S. 线索已经敲锣打鼓把答案写你脸上了，别再装看不见，果断出手吧！"},{"t":"容易被过去的刻板印象影响判断，老觉得“他上次拿凶手也这样说话”，结果误伤了今天清清白白的队友。","ps":"P.S. 上局的仇上局清，今天请用崭新的眼睛重新审视你对面的“熟面孔”。"},{"t":"如果心里早就觉得某辆车不太合适，就别为了面子硬拖着不表态，早点坦诚沟通对大家都轻松。","ps":"P.S. 痛快决定比反复摇摆体面一万倍，把时间留给真正想打的那场局。"}]},{"id":"21","roman":"XXI","name":"世界","kw":"圆满 · 闭环 · 登顶","up":[{"t":"今天自带“全盘闭环”光环，所有碎片线索都会在关键时刻自动对齐，极适合挑战长线硬核或系列收官巨作。","ps":"P.S. 当全场还在迷雾里打转时，你已经顺手把作者的草稿逻辑都盘穿了，记得给 DM 留点复盘空间。"},{"t":"大圆满局近在眼前！从发车满员、准点开局到丝滑破案一气呵成，今天极易收获年度 Top 级打本回忆。","ps":"P.S. 别急着怀疑自己是不是在做梦——深圳推理群真的存在全员带脑、零鸽子、零坐牢的梦幻局！"},{"t":"宏观视角与细节精度双双封神，能轻松驾驭多重视角与宏大世界观，盘完大案那一刻的成就感无可替代。","ps":"P.S. 建议把今天这场写进个人打本荣誉墙，下次有人问你强不强，直接甩这场战绩。"},{"t":"今天很适合把心愿单里压箱底的终极神本提上日程，气场足够撑起大场面，去哪一车都能稳坐主心骨。","ps":"P.S. 别再把好本留着“等有空再打”了，今天就是天时地利人和的完美发车日。"},{"t":"整场体验像一段精心谱写的交响曲，前戏铺垫扎实、高潮酣畅淋漓、收尾意犹未尽，连回程路上都在嘴角上扬。","ps":"P.S. 打完别急着秒退场，和同车大佬互加个微信，你的下一段神仙旅程正要从这里衔接。"}],"rev":[{"t":"今天眼看就要丝滑闭环，却总在最后临门一脚差了一块小拼图，别急着交卷，多留五分钟回头扫一眼死角。","ps":"P.S. 差一步通关的感觉最抓心挠肝，把桌上被咖啡杯压住的那张线索卡抽出来看看吧。"},{"t":"拼车容易卡在“万事俱备只差最后一腿”的 5=1 僵局，别泄气，多去群里吼两嗓子，救星就在转角处。","ps":"P.S. 万年 5=1 是深圳拼车界经典未解之谜，今天不妨用一句俏皮文案把潜水怪炸出来。"},{"t":"虽然大方向已经盘对，但容易因为急着收尾而草草放过某个隐藏暗线，多问 DM 一句没准还能挖出彩蛋。","ps":"P.S. 别急着穿外套起身，真正的隐藏真相往往藏在大家准备收拾书包的那一刻。"},{"t":"总觉得手里还没打完上一场的遗憾，心不在焉容易影响这场的沉浸度，先把旧故事合上，好好享受眼前的局。","ps":"P.S. 没盘出来的本就留着当谈资，今天的新本正在等你开启全新的高光章节。"},{"t":"追求十全十美的执念稍微松一松，哪怕有一点点没解透的留白，也能成为散场后和车友热烈讨论的绝佳话题。","ps":"P.S. 留白也是高级审美嘛——实在不行，今晚宵夜桌上继续盘到老板打烊！"}]}];
+const TAROT = [{"id":"00","roman":"0","name":"愚者","kw":"启程 · 未知 · 无畏","up":[{"t":"今天适合盲开从未试过的新本或冷门店，放下过往套路，凭第一直觉反而容易撞见意外之喜。","ps":"P.S. 别急着刷测评剧透，今天你自带新人保护期光环，直接冲就行。"},{"t":"一场计划之外的临时拼车可能会找上门，大胆接住这份随机邀约，大概率会遇到思路清奇的好搭子。","ps":"P.S. 广场刷到 5=1 别犹豫太久，手慢一秒快乐就被隔壁手速怪截胡了。"},{"t":"今天你对新奇世界观和设定推理接受度极高，越是不按常理出牌的脑洞，越容易帮你撕开第一道口子。","ps":"P.S. 放心把最离谱的猜想抛上桌面，万一蒙对了，全场只会觉得你在大气层。"},{"t":"适合彻底换个新口味，常盘硬核的去试试跑团，爱打机制的去玩把欢乐还原，轻松心态会带来好体验。","ps":"P.S. 换口味可以，换去情感本不行，本站和你的泪腺今天都不营业。"},{"t":"开局别背太重的胜负包袱，把今天当成一场纯探索冒险，享受过程反而更容易在终局顺手破案。","ps":"P.S. 轻装上阵才能跑得快，今天只带脑子和好心情出门就够了。"}],"rev":[{"t":"今天容易头脑一热秒上车，却漏看开局时间、门店分店或本子类型，出门前务必把基础信息再核对一遍。","ps":"P.S. 别在群里问“咱们几点打啥本”，问就是会被车头挂在群公告处刑。"},{"t":"盘线索时容易盲目跳步，前置时间线还没核对完就急着下结论，小心一脚踩进作者挖好的低级坑里。","ps":"P.S. 你的脑洞跑得比高铁快，麻烦在下一站停一下，把证据链接上车。"},{"t":"今天轻信他人的风险偏高，桌上谁一脸真诚地给你递话，先别急着全盘照收，留三分防备更稳妥。","ps":"P.S. 谁一上来就喊“信我我是好人”，建议立刻把他的本子按在灯下烤。"},{"t":"面对复杂规则本容易跳过说明书直接开干，打到一半才发现自己白白漏掉关键技能，白给一波优势。","ps":"P.S. 跳过 DM 讲规则的代价，通常是后半程对着技能卡陷入哲学沉思。"},{"t":"要么太鲁莽冲动，要么想太多迟迟不敢点上车，今天出门和做决定前记得先看一眼日历与钱包。","ps":"P.S. 地铁不会为你加速，但车头真的会在微信里疯狂敲你，别迟到。"}]},{"id":"01","roman":"I","name":"魔术师","kw":"掌控 · 创造 · 显化","up":[{"t":"今天你的推理执行力在线，零散线索和现场道具到你手里都能迅速拼成完整模型，适合主动挑大梁。","ps":"P.S. 提前给脑子充好咖啡因，今天你就是全桌公认的“人形白板”。"},{"t":"表达欲与说服力双双在线，不管是公聊带节奏还是机制本拉盟友，你一开口就很容易把主动权握在手里。","ps":"P.S. 要是抽到凶手位，今天简直天胡——队友甚至会主动帮你圆不在场证明。"},{"t":"对物理密室、建筑诡计和机制组合格外敏锐，别人一头雾水的小机关，你上手一比划就能看穿门道。","ps":"P.S. 纸笔不够用就找 DM 要，别客气，毕竟等会儿是他要给你鼓掌。"},{"t":"今天很擅长整合全场资源，把队友抛出的半截灵感接住并落地成实锤，既有个人高光又能带飞全车。","ps":"P.S. 盘完记得给递话的队友点个赞，顺手加个微信，下次好车继续锁死。"},{"t":"行动力极强，想组的局今天只要你肯牵头写好文案发广场，摇人成车的效率会比平时高出一大截。","ps":"P.S. 别光在脑子里想，今天动手发车，满员速度会让你自己都惊讶。"}],"rev":[{"t":"今天要警惕过度自信与虚张声势，越觉得天衣无缝的推论，越可能藏着被你刻意忽略的逻辑漏洞。","ps":"P.S. 别急着拍桌喊“真相只有一个”，万一作者写了两个，场面会略微安静。"},{"t":"桌上小心遇到满嘴跑火车的话术高手，对方越是说得天花乱坠、滴水不漏，越要盯紧他手里的硬证据。","ps":"P.S. 听起来像完美无缺的发言，在剧本杀里通常意味着他在疯狂编故事。"},{"t":"今天容易空有大堆点子却难落地，盘了半天花哨的复杂手法，结果发现真凶用的只是最朴素的办法。","ps":"P.S. 如果一个推论复杂到需要微积分，大概率不是你太强，是你想偏了。"},{"t":"隐藏身份局里别急着处处秀操作，今天锋芒太露反而容易被全桌当成头号威胁，第一轮就被集火。","ps":"P.S. 偶尔挠挠头说句“我没看懂”，往往比长篇大论更容易活到最后。"},{"t":"同时想顾及太多支线反而顾此失彼，今天别当全能工具人，先把核心命案的时间线理清最稳。","ps":"P.S. 白板写得像高数草稿纸没关系，千万别写到最后连自己都认不出谁杀了谁。"}]},{"id":"02","roman":"II","name":"女祭司","kw":"直觉 · 静默 · 隐秘","up":[{"t":"今天你的直觉和观察力格外敏锐，字里行间一丝微妙的违和感都逃不过你的眼睛，极适合还原与叙诡本。","ps":"P.S. 看到本子里那句“看似多余的废话”了吗？画个圈，复盘你会感谢自己。"},{"t":"少说多听是今天的致胜法宝，安静坐在桌边观察每个人的神态和措辞，别人说漏的半个词就是你的突破口。","ps":"P.S. 少说多听不叫挂机，你这叫在沉默中蓄大招，一出手就是绝杀。"},{"t":"今天很适合藏信息和心理博弈，你的表情管理稳得一批，拿到凶手、卧底或知情人位能藏到最后。","ps":"P.S. 就算心里慌得一批，脸上也要保持“与我无关”的淡定，今天演技在线。"},{"t":"对日期、称呼、伏笔等隐秘暗线极其敏感，真相往往不在大喊大叫的公聊里，而在你静心翻阅的角落中。","ps":"P.S. 建议带支荧光笔，今天你的阅读理解满分，语文老师见了都要流泪。"},{"t":"遇到拿不准的拼车或选项时，先按兵不动静观其变，别急着表态，很快会有更清晰的信息浮出水面。","ps":"P.S. 让子弹多飞一会儿，今天沉得住气的人才能看到帷幕后的真相。"}],"rev":[{"t":"今天直觉容易信号漂移，光靠“我觉得他像凶手”极易投错票，还是老老实实回归纸面证据和时间线吧。","ps":"P.S. 盘本讲证据不讲面相，长得像反派真的不能作为锁凶的法定理由。"},{"t":"手里捏着关键线索却死憋着不共享，容易导致全车卡死超时，甚至被队友误会你在刻意藏刀。","ps":"P.S. 线索不是传家宝，该分享时就分享，留着过年也不会涨利息。"},{"t":"今天容易流于表面判断，看本一目十行扫过去，结果把藏在字面之下的真正伏笔全给漏掉了。","ps":"P.S. 别急着翻下一页，刚才跳过的那段环境描写里可能就藏着凶器。"},{"t":"小心无意间说漏嘴把自己的底牌或秘密暴露出去，拿特殊身份位时，发言前先在心里过一遍。","ps":"P.S. 嘴比脑子快半拍的结果，通常是全桌瞬间安静并齐刷刷看向你。"},{"t":"拼车前信息没问清容易踩坑，别只看一句宣传语就冲，提前确认店家改本情况和车友配置最省心。","ps":"P.S. 提前问清是不是纯硬核，防止坐进去突然开始全员读信环节。"}]},{"id":"03","roman":"III","name":"皇后","kw":"丰盈 · 舒心 · 滋养","up":[{"t":"今天打本体验格外舒心丰盈，容易撞见氛围融洽、零食管够、DM 用心的高品质好局，玩得非常松弛。","ps":"P.S. 空调合适、椅子不腰疼、队友不杠精——三大打本奢侈品今天全占了。"},{"t":"机制本或发育类跑团里资源运极佳，抽卡、囤货、谈合作都顺风顺水，很容易滚起雪球。","ps":"P.S. 趁着今天手气旺，机制本里该发育就发育，让对面见识什么叫优雅富贵。"},{"t":"你的好心情和包容度极具感染力，哪怕局里一度冷场，你随口接个梗就能把全桌气氛重新捂热。","ps":"P.S. 别小看气氛组的含金量，没有你，这车怕是要盘成深夜追悼会。"},{"t":"今天非常适合选欢乐撕逼、轻松还原或布景精致的口碑好店，感官与娱乐体验双双在线。","ps":"P.S. 提前买好奶茶零食进房，今天你是来享受周末的，不是来加班的。"},{"t":"整场局的收获感很满，不仅盘得开心，还容易和同车合拍的伙伴聊得投机，散场顺理成章约下车。","ps":"P.S. 散场有人提议去吃宵夜别客气，今天的快乐配得上一顿热乎烧烤。"}],"rev":[{"t":"今天容易因为太放松而聊偏题，盘着盘着就从凶案现场一路聊到附近哪家糖水好喝，进度严重拖沓。","ps":"P.S. 夸完奶茶记得拉回正题，不然 DM 站在门口看表时的微笑会越来越核善。"},{"t":"挑本时容易被精美海报和华丽文宣迷眼，上车前先看清核心玩法，小心遇上金玉其外的空壳本。","ps":"P.S. 封面越像精装画册，越要确认里面不是一锅逻辑乱炖。"},{"t":"机制或合作本里容易因心软让利太多，或者过度照顾别人反而忽略了自己的赢面，该护食时别客气。","ps":"P.S. 桌上是机制，桌下是朋友——现在请毫不留情把他的高分卡抢过来。"},{"t":"精力容易分散，对环境舒适度也更挑剔，今天少碰八小时硬核长跑，选个节奏明快的本更护肝。","ps":"P.S. 臀部和腰椎发来联名抗议，四五小时干脆利落的好本最适合今天。"},{"t":"吃瓜看戏太投入容易忘记记笔记，轮到自己总结时脑子一片空白，随手记几个关键词救救场。","ps":"P.S. 瓜可以吃，本子不能白看，不然被点名发言只能现场编故事了。"}]},{"id":"04","roman":"IV","name":"皇帝","kw":"秩序 · 主控 · 决断","up":[{"t":"今天你自带稳健的控场气场，无论是组局当车头还是带队理时间线，全车都会自然信任并跟随你的节奏。","ps":"P.S. 只要你拿起白板笔，队友们就会自动进入“大佬讲课我鼓掌”模式。"},{"t":"理性与结构感极强，面对一团乱麻的证词，你能迅速按时间、人物、动机切分清楚，帮全车建立秩序。","ps":"P.S. 车头位今天非你莫属，发完车甩一句“缺人我来摇”，安全感直接拉满。"},{"t":"决断力在线，当全桌卡死在二选一分歧里绕圈时，你的果断拍板能直接帮大家省下半小时废话。","ps":"P.S. 今天特别适合当那个拍板“别杠了，直接验 B 方案”的效率之神。"},{"t":"机制本中自带阵营领袖气质，算账清晰、布局稳健，很适合拿主公、大老板或核心指挥位。","ps":"P.S. 别忘了给小弟画张足够香的饼，只要饼够大，全桌都会替你挡刀。"},{"t":"今天容易遇上流程规范、准点发车、不磨叽的靠谱好车，井井有条的体验会让你非常舒适。","ps":"P.S. 准时开本、准时复盘、全员带脑——今天体验推理圈顶级乌托邦。"}],"rev":[{"t":"今天气场太强或控制欲偏重，容易不小心压住慢热队友的发言，多留几秒给别人，关键线索常在他们本里。","ps":"P.S. 嘴上留点空隙让人插句话，不然大家以为你来开个人单口专场了。"},{"t":"要防刚愎自用与认死理，一旦锁定某个嫌疑人就容易排斥反证，每隔二十分钟记得主动质疑自己一次。","ps":"P.S. 倔强很帅，但倔强地盘错凶手被复盘打脸时，风真的有点大。"},{"t":"遇到同样强势的队友容易针尖对麦芒，今天硬碰硬只会两败俱伤，用纸面证据说话比拼嗓门管用。","ps":"P.S. 音量大不等于逻辑对，实在吵不动就喊 DM 递水降温。"},{"t":"规则僵化会让你排斥无厘头设定，今天如果碰上设定推理，先放下现实常识别跟作者较劲。","ps":"P.S. 作者让你接受“人能穿墙”你就点头，别拿建筑规范去杠剧本。"},{"t":"当车头时别把所有杂事都一个人死扛，催人、对时间适度分工，才不会开本前就先把自己累瘫。","ps":"P.S. 你是来打本的，不是免费导游，已读不回的直接礼貌请下车。"}]},{"id":"05","roman":"V","name":"教皇","kw":"法则 · 传承 · 共识","up":[{"t":"今天适合选择经过时间检验的经典口碑老本或高分城限，扎实严谨的传统推理结构最能给你满足感。","ps":"P.S. 新本有风险，老本真香——那些被吹了三年的神作依然能把你盘服。"},{"t":"与老车友、熟人固车的默契度极高，大家遵循同一套推理节奏，沟通零障碍，推进非常丝滑。","ps":"P.S. 快去群里喊一声老搭子，今天你们合体就是深圳推理界最稳双核处理器。"},{"t":"今天遇到专业好 DM 或靠谱引路大佬的概率很高，节奏稳、扶车恰到好处，能学到不少盘本新思路。","ps":"P.S. 遇到神仙 DM 打完记得真心夸一句，好主持现在比满员车还稀缺。"},{"t":"对规则与秩序的理解力极佳，越是条文细密、机制严谨的欧式推理或德策跑团，你越能打出教科书操作。","ps":"P.S. 别人看说明书头大，你看说明书像看藏宝图，顺手找出合法套利。"},{"t":"你的发言今天格外有公信力，团队在分歧中犹豫不决时，大家会很愿意听你居中定调达成共识。","ps":"P.S. 既然全桌尊你一声“老师”，今天记得端住架子，把核心逻辑讲帅点。"}],"rev":[{"t":"今天容易墨守成规，习惯套用以往的打本老经验去解新诡计，结果正好掉进作者设计的反套路坑里。","ps":"P.S. “这招我在某某本见过”——说完下一秒通常就是作者掏新刀子的时候。"},{"t":"说教欲要稍微收一收，队友盘偏时用温和反问引导，比直接否定对方更能保住全桌的好氛围。","ps":"P.S. 别一开口就是“你逻辑不对”，换句“那按这个几点作案呀”，段位瞬间拉满。"},{"t":"盲从榜单高分或别人安利今天容易踩雷，别人眼里的神本未必合你胃口，先看清标签再决定上不上。","ps":"P.S. 某书吹成“年度天花板”的本，打完可能只让你想把天花板掀了。"},{"t":"卡关时不妨打破常规、反叛一下既定思路，把全桌都觉得“绝不可能”的假设当成前提倒推试试。","ps":"P.S. 偶尔违背一下祖宗推理法则，新世界大门“咣当”一下就开了。"},{"t":"小心桌上表面最正义凛然、满口规矩的角色，今天“披着羊皮讲道理”的伪善反转概率偏高。","ps":"P.S. 谁满嘴仁义道德、替天行道，建议优先查查他袖子里藏了什么。"}]},{"id":"06","roman":"VI","name":"恋人","kw":"同频 · 抉择 · 契合","up":[{"t":"今天极易撞见电波同频的神仙车友，接梗默契、思路合拍，打完一局很可能顺手收获长期打本固搭。","ps":"P.S. 留意那个总能接住你脑洞的人，打完别害羞，赶紧约下周继续拼。"},{"t":"阵营合作与双人联动运势极佳，机制本里选对盟友事半功倍，彼此信任的配合能轻松打出王炸。","ps":"P.S. 声明一下：抽到这张不是让你打情感本，是让你精准找到最佳商业合伙人。"},{"t":"今天会面临一个关键抉择（比如两辆车二选一，或局内站队），顺从内心第一直觉的选项大概率最对胃口。","ps":"P.S. 别再左右横跳纠结了，你心里早就偏心那一车，麻溜点上车吧。"},{"t":"全车价值观与打本节奏高度对齐，没有划水也没有杠精，信息互通高效，还原真相的爽感翻倍。","ps":"P.S. 只要你们俩不互相藏私聊，这本的真相半小时就得举手投降。"},{"t":"你今天的人缘运很旺，哪怕是第一次进的陌生野车，也能迅速融进氛围，成为大家最想拉拢的队友。","ps":"P.S. 全桌都想跟你结盟的甜蜜烦恼，今天你就勉为其难享受一下吧。"}],"rev":[{"t":"今天容易在“去哪车”或“站哪边”上反复纠结，拖延逃避抉择的结果，往往是两边好坑位都被抢光。","ps":"P.S. 广场好位置不等人，再犹豫两分钟就只能在家对着空屏复盘了。"},{"t":"机制本里千万别轻信口头盟约，今天信任裂痕与背刺风险偏高，合作可以，底牌一定要留到最后。","ps":"P.S. 嘴上叫你宝贝盟友、手里举着背刺大刀的戏码，今天请穿好防弹衣。"},{"t":"和节奏不合的车硬凑一局容易全程憋屈，上车前看清标签和车头备注，不对频就果断换下一辆。","ps":"P.S. 强扭的瓜不甜，强凑的车容易坐牢，宁缺毋滥才不浪费周末。"},{"t":"讨论时要警惕熟人滤镜，别因为关系好就无条件采信对方视角，今天熟人拿凶手卖你时下手最狠。","ps":"P.S. 友情归友情，铁证归铁证，今天谁都有可能一脸真诚地把你带沟里。"},{"t":"同时想讨好两边反而两头落空，机制博弈该站队时就干脆表态，墙头草最容易第一轮被抬走。","ps":"P.S. 端水大师今天容易翻碗，选定一边直接冲，赢了风光输了也不亏。"}]},{"id":"07","roman":"VII","name":"战车","kw":"推进 · 征服 · 胜利","up":[{"t":"今天你的行动力与推进力拉满，极适合硬核长本或高对抗机制，目标明确、一路平推毫不拖泥带水。","ps":"P.S. 别人打硬核靠咖啡续命，你今天靠胜负欲直接发电，DM 都要喊你慢点盘。"},{"t":"面对盘本僵局毫不怯场，越是高难度连环案或逆风局，你越能驾驭对立线索，硬生生杀出一条血路。","ps":"P.S. 逆风翻盘的剧本最燃，今天请尽情享受把对面将军死棋的快感。"},{"t":"辩论与对峙气场全开，手握铁证正面硬刚凶手时逻辑密不透风，对方根本找不到狡辩的缝隙。","ps":"P.S. 建议给对面凶手提前备好速效救心丸，今天你的质询火力有点猛。"},{"t":"想组局就立刻发车、想锁凶就果断下注，干脆利落的节奏不仅让你赢得痛快，全车体验也会很爽。","ps":"P.S. 拖延症今天放假，只要你肯牵头喊一声，这车保准满得比外卖接单还快。"},{"t":"今天胜率偏高，不管是跑团过检定、机制抢高地还是硬核抢首发破案，终点线都在朝你招手。","ps":"P.S. 赢完记得保持优雅，嘴角上扬别超三十度，给手下败将留点体面。"}],"rev":[{"t":"今天车速开太快容易方向失控，还没把细节盘稳就急着冲去投凶，小心一脚油门直冲假结局。","ps":"P.S. 减速带已经立在眼前了，轻点踩油门，把漏掉的那张线索卡捡回来。"},{"t":"胜负欲上头容易把队友当对手杠，赢了嘴仗却输了全车体验，急眼之前先默念三遍“这是游戏”。","ps":"P.S. 盘本不是打辩论赛拿冠军，把队友说自闭可没有额外积分奖励。"},{"t":"出门通勤或组局进度容易遇上小阻力，别因一时卡顿心态爆炸，稳住方向盘后半程照样能跑顺。","ps":"P.S. 开局慢半拍不慌，最后冲线的人才有资格发群里炫耀。"},{"t":"同时多线猛攻反而互相扯后腿，机制本里别贪心两边都要，集中兵力拿下一块硬骨头更划算。","ps":"P.S. 贪多嚼不烂，今天记住八字真言：保底优先，切勿上头。"},{"t":"过于执着按自己的方向硬冲会错过旁路捷径，听听后排队友的提醒，人家手里可能握着导航图。","ps":"P.S. 导航都喊“前方调头”了，就别硬着头皮往死胡同里继续冲啦。"}]},{"id":"08","roman":"VIII","name":"力量","kw":"韧性 · 柔和 · 定力","up":[{"t":"今天你的心态和续航力稳如泰山，哪怕遇上超难硬核本或漫长盘本马拉松，也能全程清醒、越打越强。","ps":"P.S. 第四小时全场眼神涣散时只有你神采奕奕——人类高质量打本耐力王！"},{"t":"以柔克刚是今天最高效的武器，温和而坚定地表达观点，比拍桌硬杠更能化解分歧、拆穿凶手防线。","ps":"P.S. 笑眯眯一句话就能让凶手自乱阵脚，这才是真正的高段位压迫感。"},{"t":"面对高能惊悚或高压机制时心理素质拉满，别人吓得抱成一团，你还能冷静观察机关和线索。","ps":"P.S. 恐怖本队友今天全指望你走第一个了，请收好这枚“全村的胆子”勋章。"},{"t":"韧性十足，就算前期拿了天崩牌或被误会成头号嫌疑人，也能靠耐心与扎实逻辑一步步洗白翻盘。","ps":"P.S. 别怕被首轮集火，今天你自带血条锁死被动，越往后越能找回场子。"},{"t":"适合挑战收藏夹里一直不敢碰的劝退级硬核大作，内在的定力和耐心就是你今天通关的底气。","ps":"P.S. 啃下这块硬骨头后，就能去群里凡尔赛一句“也就那样吧，还挺好盘”。"}],"rev":[{"t":"今天电量掉得比平时快，熬夜爆肝或连打两场容易直接断片，量力而行比硬撑着坐牢明智得多。","ps":"P.S. 困了就老实承认，别一边点头如捣蒜一边假装在深度思考时间线。"},{"t":"今天容易自我怀疑，明明已经盘出了正确答案，被别人质疑两句就主动撤回，多相信自己一点！","ps":"P.S. 你的逻辑今天明明很在线，别把到嘴的 MVP 拱手让给大嗓门队友。"},{"t":"遇上不讲理的贴脸玩家容易瞬间情绪失控，深呼吸喝口冰美式，别拿别人的毛病惩罚自己的周末。","ps":"P.S. 实在忍不了就微笑闭麦，心里默念：打完这把避雷，世界依然美好。"},{"t":"硬扛压力不求助会打得很累，有看不懂的线索或卡壳环节，大方甩到桌面请全车一起拆。","ps":"P.S. 拼车就是六个脑子凑一起用，没必要一个人把全车脑细胞烧干。"},{"t":"前期输出太猛容易后劲不足，前两幕先留三分体力，真正的决胜局往往藏在最后一小时。","ps":"P.S. 合理分配脑力，别开局猛如虎，锁凶时只剩一句“我随便，听大家的”。"}]},{"id":"09","roman":"IX","name":"隐士","kw":"独思 · 深潜 · 内省","up":[{"t":"今天适合沉下心来单线深挖，越是文本扎实、藏满暗线与日记密码的还原推理本，越能盘出快感。","ps":"P.S. 别人嫌字多头疼，你却像在拆精巧拼图，越安静越容易摸到核心命门。"},{"t":"独立思考能力在线，不会被全桌的从众心理带偏，哪怕五个人投 A，你也能冷静提灯照出 B 的破绽。","ps":"P.S. 众人皆醉我独醒的剧本今天归你演，复盘时准备迎接全车迟来的跪拜。"},{"t":"今天更适合小规模精简车或高质量熟人局，少点喧闹寒暄、多点干货推理，体验质感会好很多。","ps":"P.S. 与其去人多嘴杂的大杂烩，不如找三五狠人静静盘透一个神本。"},{"t":"你随手记下的冷门细节今天会成为关键突破口，慢工出细活，深度远胜于场上的瞎热闹。","ps":"P.S. 你的草稿纸今天价值连城，打完别急着扔，拍照发群里自带学霸滤镜。"},{"t":"在需要抽丝剥茧的跑团调查或密室解谜中表现亮眼，耐心翻阅被众人忽略的边角线索准有收获。","ps":"P.S. 默默点亮那盏真相之灯就行，至于谁在旁边疯狂鼓掌，顺其自然吧。"}],"rev":[{"t":"今天容易过度封闭、闷头看本不互动，等抬头时才发现自己错过了三轮核心线索交换。","ps":"P.S. 别把剧本杀当长篇小说精读了，适当抬个头让队友确认你还在房间里。"},{"t":"钻牛角尖指数偏高，死盯着一个无伤大雅的小 bug 反复琢磨，反而耽误了主线大案的推进。","ps":"P.S. 那句描写大概率真的只是作者笔误，放过它，也放过你的发际线吧。"},{"t":"心里其实已经想到了关键点，却因为怕说错一直憋着不讲，复盘时只能拍大腿喊“我早猜到了”。","ps":"P.S. 事后诸葛亮不算数，有想法大胆讲出来，盘错了也不扣钱的。"},{"t":"今天社交电量偏低，如果不想硬聊就别勉强上大乱斗欢乐车，挑个安静盘本的局更护肝。","ps":"P.S. 尊重自己的社交电量，想当高冷推理机器就当，没必要强颜欢笑。"},{"t":"一个人闭门造车容易漏掉别人视角，多问队友一句“你那晚听见什么没”比干想半小时管用。","ps":"P.S. 共享视野才能破雾，单排硬核本容易盘成单机哲学游戏。"}]},{"id":"10","roman":"X","name":"命运之轮","kw":"转机 · 变数 · 流转","up":[{"t":"今天运势迎来顺势转机，原本快流局的车可能临门一脚神仙补位，局势越到后半程越容易向你倾斜。","ps":"P.S. 别提前唱衰那辆缺人的车，最后上来的可能正是全深圳最猛的推理大佬。"},{"t":"随机运气环节今天明显偏爱你，跑团掷骰、机制抽卡、随机分角都容易踩中梦中情位。","ps":"P.S. 今天所有拼手气的环节请大胆抢着摸，非酋帽子先借隔壁队友戴一天。"},{"t":"特别适合多重反转、时间循环或命运交错题材的剧本，你的节奏刚好与剧情拐点完美咬合。","ps":"P.S. 看到标签写着“反转”别怕，今天你脑子转得比作者挖的坑还快。"},{"t":"局势越瞬息万变你越如鱼得水，看似无解的死局，下一秒就会因一条新线索彻底盘活。","ps":"P.S. 只要 DM 还没宣布复盘，今天的局就永远留着给你绝杀翻盘的窗口。"},{"t":"临时改行程或换本反而可能因祸得福，错过的那车未必好，撞上的这车才藏着真正宝藏。","ps":"P.S. 塞翁失车焉知非福，感谢宇宙顺手替你避了个大雷。"}],"rev":[{"t":"今天行程与计划的突发变数偏多，临时跳车、改时间或换店都有可能发生，出门前多备个 B 方案。","ps":"P.S. 提前给“鸽子精”留点心理预算，万一真被鸽，咱还能优雅转场吃顿好的。"},{"t":"运气环节今天有点调皮，跑团骰子容易翻车、机制摸牌易卡手，能靠实力稳赢就别赌概率。","ps":"P.S. 今天离骰子和抽奖池远一点，赌运气的活全甩给桌上最欧的队友干。"},{"t":"盘本局势容易在最后十分钟突然反转翻车，千万别半场开香槟，没到锁凶那一刻都别松懈。","ps":"P.S. 半场开香槟是推理圈头号魔咒，今天请把木塞按紧了，复盘完再开。"},{"t":"小心陷入重复的推理死循环，一直在同一条错逻辑里打转却不肯换路，及时喊停才能跳出怪圈。","ps":"P.S. 同一段证词盘三遍还盘不通，就说明你该换个方向查了。"},{"t":"抗拒临时变化只会徒增内耗，原定计划被打乱时顺势调整，反而能保住一整天的好心情。","ps":"P.S. 剧本不能读档，但下一车永远在路上，别为了一个意外耿耿于怀。"}]},{"id":"11","roman":"XI","name":"正义","kw":"铁证 · 裁决 · 清明","up":[{"t":"今天你的判断力清明锐利，能一眼切开情绪干扰与谎言伪装，直指无可辩驳的事实证据链。","ps":"P.S. 今天手握真相天平，谁敢在桌上贴脸狡辩，直接甩时间线教他做人。"},{"t":"极度适合法庭辩论、刑侦本格或严谨逻辑流剧本，公私分明、条理清晰，发言极具说服力。","ps":"P.S. 别客气，今天你是全车唯一指定大法官，敲锤锁凶的姿势可以帅一点。"},{"t":"今天一分耕耘一分收获，你认真核对的每一条不在场证明，最后都会精准兑现成破案高光。","ps":"P.S. 偷懒靠蒙、认真靠算——今天老天爷明确站队认真盘本的卷王。"},{"t":"公平客观的姿态能赢得全桌信任，哪怕在明争暗斗的机制本里，大家也愿意请你当裁判或中间人。","ps":"P.S. 握住公信力就握住了话语权，至于天平最后往哪边斜，全看你智慧。"},{"t":"挑车眼光很准，能一眼看穿不靠谱的拼车信息，精准落座规矩清楚、车友在线的清爽好局。","ps":"P.S. 离奇葩远一点，离神仙车近一点，今天的打本秩序感直接拉满。"}],"rev":[{"t":"今天要警惕先入为主的偏见，一旦主观怀疑某个人，就容易把他的所有正常举动都脑补成铁证。","ps":"P.S. 给人家一次无罪推定的机会吧，万一复盘是纯好人，道歉会有点尴尬。"},{"t":"容易因太较真陷入无关紧要的细节死磕，盯着五分钟误差吵半天，反而让真凶趁乱溜走。","ps":"P.S. 盘本要抓大放小，别为了细枝末节吵掉半小时黄金推凶时间。"},{"t":"机制本或随机分角可能遇到不太公平的开局劣势，别急着摆烂抱怨，冷静找破绽反击更帅。","ps":"P.S. 拿了烂牌还能咬下一块肉，比拿天胡牌躺赢更让人记住你。"},{"t":"注意排查视角盲区，今天你可能遗漏了某句关键前提，导致整个逻辑天平从根上就歪了。","ps":"P.S. 锁凶前再翻一眼本子第一页，很多反转就藏在开头扫过没细看的那行字。"},{"t":"说话太直容易戳到玻璃心队友，真相固然重要，把刀锋包层软糖再递出去会顺畅得多。","ps":"P.S. 咱们是来盘凶手的，不是来把队友盘进医院的，语气加点缓冲剂哈。"}]},{"id":"12","roman":"XII","name":"倒吊人","kw":"暂停 · 换位 · 顿悟","up":[{"t":"今天遇到卡关别硬冲，主动按下暂停键、把本子倒过来换个视角看，往往能在静止中瞬间顿悟。","ps":"P.S. 别人正着盘到怀疑人生，你换个角度看一眼直接通关——逆向思维外挂上线。"},{"t":"极度适合视角诡计、叙述性诡计或身份反转本，当全车都往同一方向冲时，停下来反着想准没错。","ps":"P.S. 看到大家整齐划一往 A 冲时记得停下，真凶大概率正躲在反方向偷笑。"},{"t":"今天适合以退为进，机制本里前期主动让出一点蝇头小利，换取暗处观察全局的绝佳位置。","ps":"P.S. 让他们先得意十分钟，最后收割全场的剧本已经悄悄写好你的名字。"},{"t":"节奏可能会比预期慢一点，别急躁催进度，耐着性子等所有线索浮出水面反而能避开致命误导。","ps":"P.S. 有时候原地发呆十秒，比疯狂嘴炮十分钟更容易灵光一现。"},{"t":"哪怕拿到背锅位或边缘观察位也别郁闷，站在旁观高处俯瞰全桌表演，吃瓜和破案视角反而最清。","ps":"P.S. 就算被全桌围观审问也不慌，反正你看穿的秘密比他们加起来都多。"}],"rev":[{"t":"今天要当心无意义的消耗与白白坐牢，明显卡死或节奏拖沓时，该喊 DM 扶车就果断开口别硬熬。","ps":"P.S. 硬扛卡关不叫硬核，叫免费给店家看场子，适当要个提示一点不丢人。"},{"t":"固执不肯转弯是今天的大忌，某个推论反复证伪三次就果断止损，死抱旧假设只会白浪费时间。","ps":"P.S. 和错逻辑及时分手，下一个逻辑更乖、更顺、更接近真相。"},{"t":"别为了标新立异而强行反着盘，今天最朴素的答案可能就是正解，想太多反而自己绕进死胡同。","ps":"P.S. 作者今天真的没藏第五层，你已经挖穿地心顺便把底稿都挖破了。"},{"t":"拖延和犹豫会让你错过最佳窗口，想上车就上、想出手就出，别一直悬在半空不上不下。","ps":"P.S. 倒吊久了容易脑充血，该落地干活的时候还是痛快点解绳子吧。"},{"t":"别当默默背锅的老实人，机制本里无谓牺牲自己成全队友，最后未必有人给你颁好人奖。","ps":"P.S. 善良很珍贵，但在撕逼机制本里，太善良约等于把胜利快递给对手。"}]},{"id":"13","roman":"XIII","name":"死神","kw":"终结 · 断舍离 · 重生","up":[{"t":"今天迎来彻底的“终结与换新”节点：果断推翻盘不通的旧思路、擦掉整块白板重来，真相才会浮现。","ps":"P.S. 拿起板擦的那刻你最帅——旧的错推论不去，真正的凶手不来。"},{"t":"适合做一次干脆的断舍离，不管是退出磨叽拼车局，还是机制本里弃车保帅，及时止损会迎来新转机。","ps":"P.S. 及时止损是成年打本人的顶级自律，感觉不对立刻换车，快乐绝不将就。"},{"t":"旧的糟糕打本记忆今天可以彻底翻篇了，换个全新类型或从未演过的角色定位，会撞见新的爽点。","ps":"P.S. 告别万年不变的固定人设吧，偶尔换个身份演把反派，爽到不想变回来。"},{"t":"与暗黑推理、猎奇悬疑、死亡循环题材相性很好，越是冷峻决绝的剧情，你越能保持清醒。","ps":"P.S. 别的本费泪，今天选的本费头皮——越带劲的暗黑诡计越让你拍案叫绝。"},{"t":"一个阶段性目标今天会画上句号（比如系列本收官或心愿本拔草），结束后整个人都会轻松不少。","ps":"P.S. 把压箱底的那本打完结个项，下一段全新的打本旅程正等着你。"}],"rev":[{"t":"今天容易抗拒结束、死守过时执念，明明证据已经推翻了你的猜想，心里还舍不得放下旧思路。","ps":"P.S. 醒醒，合理不等于合法，你亲手写的同人案情再精彩也不是官方答案。"},{"t":"抗拒变化会让你白白停滞，原想打的本万年凑不齐人时，顺势换个备选本反而能打破僵局。","ps":"P.S. 别死磕那辆万年 4=2 的老破车了，广场新发的好车正在朝你闪大灯。"},{"t":"上一把的糟心情绪别拖泥带水带进新局，换了车友换了本，就给自己一个干干净净的新开局。","ps":"P.S. 上把坑你的队友又不在这桌上，今天坐对面的可是无辜新朋友哦。"},{"t":"机制本里该淘汰对手或舍弃鸡肋道具时别优柔寡断，拖到下轮反而可能变成对方反杀你的伏笔。","ps":"P.S. 留着过期的道具不会升值，该砸出去换胜势时就干脆出手。"},{"t":"别强行拉长收尾，盘明白核心就痛快进复盘，硬抠最后一丝边角料只会把整场余韵磨没。","ps":"P.S. 见好就收才叫意犹未尽，拖到店家关灯赶人可就只剩疲惫了。"}]},{"id":"14","roman":"XIV","name":"节制","kw":"调和 · 平衡 · 融合","up":[{"t":"今天状态松弛而精准，理性与直觉配比恰到好处，既有硬核推演的冷静，又不失灵光一现的悟性。","ps":"P.S. 像稳坐桌边的黑猫冷眼看两股线索交汇，全桌最淡定难忽悠的就是你。"},{"t":"你是今天全车的最佳粘合剂，能把激进派的脑洞和保守派的证据揉到一起，让讨论丝滑推进。","ps":"P.S. 队友吵成一锅粥？没事，你轻轻搅两下就能熬出热腾腾的真相高汤。"},{"t":"节奏感一级棒，不急躁抢答也不拖沓划水，长本与还原推理复合型剧本今天打起来最舒服。","ps":"P.S. 不慌不忙把大案盘完还能顺手喝完半杯茶，打本松弛感天花板就是你。"},{"t":"机制本里适合走稳健均衡流，不冒无谓险、不拉满仇恨，悄无声息把分囤到全场前列。","ps":"P.S. 全场打得头破血流抬头一看：诶？最佛系的那位怎么已经稳稳超车了？"},{"t":"拼车和社交运柔和顺遂，沟通无障碍、时间好商量，一整场下来身心愉悦毫无内耗。","ps":"P.S. 没遇杠精、没遇鸽子、没遇烂尾——值得记进打本日历的治愈日。"}],"rev":[{"t":"今天节奏容易失衡走极端：要么兴奋过头输出停不下来，要么突然断电掉线，注意控制续航。","ps":"P.S. 别前两小时像打鸡血、后两小时进休眠模式，匀速跑完才最稳。"},{"t":"不同队友的思路今天有点难融合，硬求全员一致反倒耗时间，允许保留意见继续往下推更明智。","ps":"P.S. 求同存异四个字送给今天，实在说服不了就笑一笑，让复盘去教育对方。"},{"t":"打本前后的饭点和通勤容易失衡，别把日程塞太满，饿着肚子盘硬核真的会直接掉智商。","ps":"P.S. 肚子咕咕叫时看啥线索都像烤串，记得先垫两口再进房拼脑力。"},{"t":"推理和娱乐的分寸容易拿捏不准，上了欢乐车别太抠逻辑，上了硬核车就收起划水心态。","ps":"P.S. 进门先看清车标：今天咱们是来搞科研的，还是来相声专场听乐子的？"},{"t":"过度追求两边不得罪反而让你在投票时显得很可疑，关键时刻该表态还是得干脆点。","ps":"P.S. 模棱两可最容易被当成划水凶手送上票台，今天投票请立场鲜明。"}]},{"id":"15","roman":"XV","name":"恶魔","kw":"诱惑 · 执念 · 束缚","up":[{"t":"今天要警惕过度上头与执念束缚：机制本里别被高收益诱惑冲昏头，小心一脚踏进对手设好的利益陷阱。","ps":"P.S. 听到“这局咱俩必共赢”时，先默念三遍反诈宣传语并护紧自己的手牌。"},{"t":"你的胜负欲和暗黑博弈欲今天特别强，拿凶手或反派位容易玩得极度投入，但别把桌上恩怨带到桌下。","ps":"P.S. 桌上把队友骗得团团转很爽，下桌记得请人家喝杯柠檬茶保命。"},{"t":"今天容易陷入某种“明知不好却戒不掉”的打本冲动，比如熬夜连刷、冲动报太多车，小心透支精力。","ps":"P.S. 钱包和睡眠正在瑟瑟发抖，报车前先看一眼明早的闹钟吧。"},{"t":"盘本时容易被某个极具诱惑力的伪解答死死套牢，越顺理成章的陷阱越要警惕，别被牵着鼻子走。","ps":"P.S. 看起来越香的诱饵，下面藏着的钩子通常越锋利。"},{"t":"今天遇上全员各怀鬼胎、互相试探的高压博弈局概率偏高，守住底牌、别轻易交出把柄才能笑到最后。","ps":"P.S. 全员恶人局里，天真可是最贵的奢侈品，今天请把心眼子焊紧。"}],"rev":[{"t":"恭喜迎来清醒解脱的时刻！今天你能一眼识破桌上的虚假联盟与话术陷阱，果断抽身不被忽悠。","ps":"P.S. 恶魔逆位是极佳的防骗护身符，今天谁想画大饼忽悠你，门都没有。"},{"t":"逃离内耗局的绝佳时机：遇到爱贴脸、强行说教或氛围糟糕的车，打完果断断联，别被情绪绑架。","ps":"P.S. 恭喜解锁拉黑自由，离开消耗你的人，下一车立刻清风拂面。"},{"t":"今天你能成功管住贪心，机制本里懂得见好就收，反而躲过了对手精心准备的反杀局。","ps":"P.S. 别人都在贪心掉坑，只有你优雅收手保住胜利，这波格局赢麻了。"},{"t":"终于打破了一直困住你的思维定式或打本执念，放过那个死活盘不通的死角，思路瞬间豁然开朗。","ps":"P.S. 挣脱枷锁的感觉真爽，今天你终于不再跟自己较劲了。"},{"t":"面对冲动报车或熬夜爆肝的诱惑，今天你能冷静踩下刹车，把时间和精力留给真正值得的好局。","ps":"P.S. 理性消费、准点睡觉，今天你是深圳推理群最清醒的自律标兵。"}]},{"id":"16","roman":"XVI","name":"高塔","kw":"剧变 · 崩塌 · 警醒","up":[{"t":"今天有突发变故预警！拼车临时跳车、改时间、跑错分店都有可能撞上，出门前务必再次和车头确认。","ps":"P.S. 高塔正位是正经警示牌，今天别嫌麻烦，提前半小时确认行程能救大命。"},{"t":"盘了半天的核心推论今天极可能被一条新证据一雷劈碎，别硬扛面子，假象崩塌反而是逼近真相的开始。","ps":"P.S. 推论塌方虽然痛，但总比带着假解答一路狂奔到复盘社死强。"},{"t":"机制或阵营局里要防突发核爆翻车，原本以为稳赢的局势可能瞬间洗牌，千万别把鸡蛋全放一个篮子里。","ps":"P.S. 提前留好保命后手，今天谁半场开香槟，雷大概率第一个劈他。"},{"t":"今天容易遇上颠覆三观或让你当场破防的反转剧情，做好心理建设，别被突如其来的打击搞崩心态。","ps":"P.S. 扶稳下巴顺便护住血压，今天这记惊雷的威力可不是开玩笑的。"},{"t":"桌上隐藏的小矛盾今天有突然引爆的风险，遇到分歧别火上浇油，冷静退一步就能避开正面风暴。","ps":"P.S. 记住，高塔劈毁的是虚幻的执念，稳住心态，废墟之上才能重建。"}],"rev":[{"t":"今天属于“有惊无险”：险些流局的车临门一脚补齐了，差点踩中的大雷在最后关头被你惊险避开。","ps":"P.S. 心脏坐了一趟免费过山车，落地摸摸胸口：呼，还好没真塌！"},{"t":"明知道某个推论或计划已经摇摇欲坠，却还在硬打补丁勉强维持，早点主动推倒重盘比拖到崩盘体面。","ps":"P.S. 自己拆楼叫果断重构，等 DM 帮你拆楼叫现场社死，懂的都懂。"},{"t":"一场原本会大爆发的冲突或失误今天被缓冲化解了，但隐患还没彻底清除，细节上仍要多留个心眼。","ps":"P.S. 警报暂时解除不代表万事大吉，出门前再瞄一眼时间和门牌号。"},{"t":"今天可能会有压抑在心里的闷气，有规则疑问或节奏不满温和提出来，别攒着内耗自己。","ps":"P.S. 灭火器比消防车好用，趁火苗还小时笑眯眯说开，全车都会谢你。"},{"t":"虽然避开了正面重击，但今天不适合高风险豪赌，稳扎稳打、保守发育才是度过震荡期的最优解。","ps":"P.S. 暴风雨擦肩而过的时候，老实苟住保底就是最大的胜利。"}]},{"id":"17","roman":"XVII","name":"星星","kw":"希望 · 灵感 · 澄澈","up":[{"t":"今天灵感像星尘般清澈涌现，风暴或卡关之后会迎来豁然开朗的指引，破碎线索自然拼成完整倒影。","ps":"P.S. 哪怕全场陷入灰暗僵局，你抬头一瞥也能捡到那颗最亮的线索星辰。"},{"t":"极易遇上口碑与体感双在线的治愈好局，车头靠谱、队友温柔真诚，打完心里亮堂堂的。","ps":"P.S. 这种全员智商在线又情绪价值拉满的神仙车，建议原地锁成固定班底。"},{"t":"今天许下的拼车心愿格外容易成真，惦记很久的心愿本，一刷广场说不定刚好跳出缺一人的车。","ps":"P.S. 赶紧去心愿池和广场刷新一下，梦中情本可能正在列表第一行冲你眨眼。"},{"t":"直觉清澈通透，特别适合带点科幻、诗意、心理悬疑或精致还原架构的作品，精准戳中你的审美。","ps":"P.S. 今天不仅把案子盘明白了，顺便连大脑都被好故事轻轻擦亮了一下。"},{"t":"心态平和舒展，不急着抢风头，每次开口却都真诚切中要害，成为全车最让人舒服的宝藏队友。","ps":"P.S. 不争不抢却稳拿全场好评，这种松弛感大佬最让人羡慕了。"}],"rev":[{"t":"今天容易对热门大本抱有过高的滤镜期待，期望拉越满，遇一点小瑕疵就越容易产生失落感。","ps":"P.S. 放低预期往往收获双倍惊喜——抱着消磨周末的心态上车反而更容易玩嗨。"},{"t":"偶尔会有一点打本倦怠、觉得灵感暂时蒙尘，不如换个平时少碰的题材给大脑换换空气。","ps":"P.S. 天天吃山珍海味也会腻，偶尔来局无厘头欢乐或跑团清清口，灵感立马回血。"},{"t":"别被一时的卡壳浇灭信心，线索碎片其实都摆在你脚边了，低头细看，答案离你只差一步。","ps":"P.S. 星星只是被云遮了一小会儿，别急着关灯认输，再翻两页就拨云见日。"},{"t":"光在脑子里构想完美组局却不落地，车不会自己满员，先发上广场晒晒再说。","ps":"P.S. 心动不如点下“组局”，万一发出去五分钟就秒满了呢？"},{"t":"太在乎别人怎么评价自己发言反而缩手缩脚，今天放松点，把想说的大方抛出来就行。","ps":"P.S. 没人拿放大镜找你错，大家此刻都在忙着琢磨自己本子里那堆烂摊子。"}]},{"id":"18","roman":"XVIII","name":"月亮","kw":"迷雾 · 幻象 · 不安","up":[{"t":"今天信息迷雾偏重！桌上真假线索交织，极易被叙诡、烟雾弹或凶手的精湛演技带偏，越像真的越要存疑。","ps":"P.S. 月亮正位提醒你防幻象：谁说得声情并茂、逻辑丝滑，大概率是头号影帝。"},{"t":"今天内心戏容易太多，队友一句无心吐槽都可能被你脑补出三层敌意，别自己吓自己，稳住心态。","ps":"P.S. 关掉脑内八点档剧场吧，这局是推理本，不是宫斗心眼子锦标赛。"},{"t":"适合恐怖微恐、民俗怪谈或梦境悬疑本，但前半程一头雾水很正常，别在迷雾里提前慌了阵脚。","ps":"P.S. 灯光越暗脑补越猛——当然，真有 NPC 窜出来时跑快点也是合理战术。"},{"t":"拼车沟通中容易出现信息模糊或误解，时间、费用、分店位置别靠猜，直接找车头问清最稳妥。","ps":"P.S. 猜谜留到剧本里猜，拼车这件事咱还是明明白白直球沟通最痛快。"},{"t":"潜意识里一闪而过的奇怪不安别轻易无视，它可能在提醒你某个角落藏着尚未曝光的暗线。","ps":"P.S. 别急着下定论，等迷雾散开一点再投票，今天耐心比速度值钱。"}],"rev":[{"t":"迷雾正在散去！今天你能迅速识破桌上的假线索与拙劣演技，藏在暗处的谎言开始在你面前显形。","ps":"P.S. 月亮逆位自带破雾 Buff，谁在装神弄鬼，今天一眼就能把他揪出来。"},{"t":"之前的焦虑与不安一扫而空，原本觉得晦涩难懂的诡计或机制，今天再看突然就变得清清楚楚。","ps":"P.S. 熬过迷雾期后的通透感最爽，今天终于轮到你大呼一声“原来如此”。"},{"t":"恐怖本今天反而没那么吓人，你甚至能在高压氛围里保持清醒，顺手把队友从恐惧误区里拉出来。","ps":"P.S. 当别人吓得尖叫时，你已经冷静看穿了机关套路，安全感拉满。"},{"t":"误会与信息差今天会顺利解开，之前没对上的时间线或拼车细节，一沟通就能迅速对齐。","ps":"P.S. 把话说开就通透了，今天少猜疑、多核对，一切都会明朗起来。"},{"t":"你正在走出思维盲区，不再被表面情绪和烟雾弹牵着走，今天锁凶的准确率会比平时更稳。","ps":"P.S. 烟雾弹散尽，真凶的底裤已经藏不住了，直接上去实锤吧！"}]},{"id":"19","roman":"XIX","name":"太阳","kw":"明朗 · 顺遂 · 喜悦","up":[{"t":"今天打本运势明朗顺遂！组局秒满、推理顺滑、欢乐翻倍，几乎毫无阴霾，闭眼上车都很稳。","ps":"P.S. 恭喜抽到全副牌最耀眼吉签，今天不打场痛快好本对不起这波顶配欧气！"},{"t":"思路像正午阳光一样清晰，之前盘不懂的复杂手法今天一眼看穿，破案爽感直接治愈一周疲惫。","ps":"P.S. 今天锁凶准确率飙升，大胆站出来带队冲就完事。"},{"t":"坦诚与活力感染全桌，你所在的那车笑声最多、配合最顺，直接成为全店最让人羡慕的黄金局。","ps":"P.S. 隔壁房间听见你们笑这么开心，大概已经后悔今天没拼到你这车了。"},{"t":"无论发车还是约朋友组局号召力都极强，一呼百应、全员准点，从头到尾零槽点。","ps":"P.S. 趁着自带满员光环，快把你惦记好久的那本大热门直接组起来！"},{"t":"胜负欲与松弛感完美统一，赢了风光无限，就算没赢也玩得畅快淋漓，情绪价值顶满。","ps":"P.S. 打完记得拍张大合照留念，今天的好心情值得被永久存档。"}],"rev":[{"t":"今天别太乐观大意，越觉得“十拿九稳肯定满员/必赢”的事，越要顺手检查有没有漏风。","ps":"P.S. 太阳只是暂时被小云挡了一下，核对好时间和门牌号，光芒马上回来。"},{"t":"光芒太盛时容易不小心变成全桌唯一话痨，把聚光灯也分队友两束，大家一起发光更好玩。","ps":"P.S. 主角光环虽然帅，但独乐乐不如众乐乐，让队友也享受下高光时刻呗。"},{"t":"过度追求十全十美反而容易被小插曲扫兴，空调略冷或晚开十分钟，也不妨碍它是一场好局。","ps":"P.S. 95 分的快乐已经很顶级了，别为那 5 分小瑕疵跟好心情过不去。"},{"t":"机制本前期顺风切忌飘起来，大优势被人联合针对是常事，低调发育才能笑到最后。","ps":"P.S. 枪打出头鸟，趁大家还没联手围殴你前，赶紧先给自己叠两层护甲。"},{"t":"精力透支预警：白天太嗨耗神，晚上连车记得中途补点碳水和糖分，别把热情提前烧光。","ps":"P.S. 太阳也要落山休息的，吃饱喝足再续下场，保证你依然闪闪发光。"}]},{"id":"20","roman":"XX","name":"审判","kw":"觉醒 · 清算 · 定音","up":[{"t":"今天自带终极复盘级洞察力，所有前期伏笔与零碎因果都会在你脑中瞬间贯通，迎来彻底觉醒。","ps":"P.S. 别人复盘靠 DM 念稿，你靠自己提前剧透——DM 讲完可能想给你发面试邀请。"},{"t":"特别适合大还原、时代群像、旧案清算类剧本，层层剥开真相后的震撼感让你直呼值回票价。","ps":"P.S. 最后一块拼图归位、人物关系图浮现的那刻，通透感比喝冰阔落还爽。"},{"t":"一锤定音的关键先生就是你，指凶环节直指要害，哪怕全场犹豫也能给出最掷地有声的结案陈词。","ps":"P.S. 发言结束记得帅气放下剧本，留给全场三秒钟消化你的精彩总结。"},{"t":"过往攒下的打本经验今天迎来质的飞跃，以前看不明白的手法触类旁通，推理段位正式进阶。","ps":"P.S. 恭喜推理段位晋升，以后广场挑本可以直接划掉“新手友好”选项了。"},{"t":"适合把悬而未决的约局正式敲定，不管是老友重聚还是心仪大本，号角已响立刻发车。","ps":"P.S. 别再“下次一定”了，今天就是那个天选的“下次”，赶紧点名组局！"}],"rev":[{"t":"今天容易陷入事后懊悔与自我苛责，总纠结刚才哪步没发挥好，其实一局结束就翻篇，放过自己吧。","ps":"P.S. 盘错一个凶手又不会记进档案，笑一笑当给下次攒经验值啦。"},{"t":"面对显而易见的真凶信号却迟迟不敢拍板，总想再等完美证据，结果错失最佳锁凶时机。","ps":"P.S. 线索已经敲锣打鼓把答案写你脸上了，别装看不见，果断出手吧！"},{"t":"容易被过去的刻板印象带偏，总觉得“他上次拿凶手也这样”，结果误伤今天清白的队友。","ps":"P.S. 上局的仇上局清，今天请用崭新眼睛重新审视对面的熟面孔。"},{"t":"复盘时别化身苛刻影评人，本子略有瑕疵也先给辛苦演出的 DM 和认真车友留点善意。","ps":"P.S. 吐槽可以私下在群里快乐锐评，现场还是保持深圳体面人的温柔风度吧。"},{"t":"心里早就觉得某辆车不太合适就别硬撑面子拖着，早点坦诚沟通对车头和自己都轻松。","ps":"P.S. 痛快决定比反复摇摆体面一万倍，把时间留给真正想打的那场局。"}]},{"id":"21","roman":"XXI","name":"世界","kw":"圆满 · 闭环 · 登顶","up":[{"t":"今天自带全盘闭环光环，所有碎片线索都会在关键时刻自动对齐，极适合系列收官或长线硬核。","ps":"P.S. 全场还在迷雾里打转时，你已经把作者草稿逻辑盘穿了，记得给 DM 留点空间。"},{"t":"大圆满局近在眼前！发车满员、准点开局、丝滑破案一气呵成，极易收获年度 Top 级打本回忆。","ps":"P.S. 别怀疑自己在做梦——深圳推理群真的存在全员带脑、零鸽子零坐牢的梦幻局！"},{"t":"宏观视角与细节精度双双在线，轻松驾驭多重视角与宏大世界观，盘完大案的成就感无可替代。","ps":"P.S. 建议把今天这场写进个人荣誉墙，下次有人问你强不强直接甩这场战绩。"},{"t":"很适合把心愿池里压箱底的终极神本提上日程，今天气场足够撑起大场面，去哪车都稳坐主心骨。","ps":"P.S. 别再把好本留着“等有空再打”，今天就是天时地利人和的完美发车日。"},{"t":"整场体验像精心谱写的交响曲，铺垫扎实、高潮酣畅、收尾意犹未尽，回程都在嘴角上扬。","ps":"P.S. 打完别急着秒退场，和同车大佬互加个微信，下一段神仙旅程正从这里衔接。"}],"rev":[{"t":"眼看就要丝滑闭环，却总在临门一脚差一块小拼图，别急着交卷，多留五分钟扫一遍死角。","ps":"P.S. 差一步通关最抓心挠肝，把桌上被咖啡杯压住的那张线索卡抽出来看看吧。"},{"t":"拼车容易卡在“万事俱备只差一腿”的 5=1 僵局，别泄气，去群里喊两嗓子救星就在转角。","ps":"P.S. 万年 5=1 是深圳拼车界经典未解之谜，用句俏皮文案把潜水怪炸出来吧。"},{"t":"大方向已经盘对，但容易因急着收尾放过隐藏暗线，多问 DM 一句没准还能挖出彩蛋。","ps":"P.S. 别急着穿外套起身，真正的隐藏真相往往藏在大家准备收拾包的那一刻。"},{"t":"心里还惦记着上一场的遗憾容易分神，先把旧故事合上，好好享受眼前这场新局。","ps":"P.S. 没盘出来的本就留着当谈资，今天的新本正在等你开启全新高光章节。"},{"t":"追求十全十美的执念稍微松一松，哪怕留有一点未解空白，也能成为散场宵夜的绝佳谈资。","ps":"P.S. 留白也是高级审美嘛——实在不行，今晚宵夜桌上继续盘到老板打烊！"}]}];
 
 function tarotHash(str){
   let h = 2166136261;
@@ -5250,16 +5461,52 @@ function getTarotGuestId(){
 }
 
 function getDailyTarot(){
-  const uid = (user && String(user.id || user.email || '').trim()) || getTarotGuestId();
   const day = hkToday();
-  // 同一账号同一天固定哈希，确保全天跨设备均只抽到同一张牌、同一正逆位、同一段话与同一句 P.S.
+  const lockKey = 'PIN_DAILY_TAROT_LOCK_' + day;
+  try {
+    const raw = localStorage.getItem(lockKey);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      const card = TAROT.find(c => c.id === saved.id);
+      if (card) {
+        const reversed = !!saved.reversed;
+        const pool = reversed ? card.rev : card.up;
+        const idx = Math.max(0, Math.min(pool.length - 1, Number(saved.idx) || 0));
+        const pick = pool[idx];
+        return {
+          id: card.id,
+          roman: card.roman,
+          name: card.name,
+          reversed: reversed,
+          position: reversed ? '逆位' : '正位',
+          keywords: card.kw,
+          meaning: pick.t,
+          ps: pick.ps
+        };
+      }
+    }
+  } catch (e) {}
+
+  const uid = (user && String(user.id || user.email || '').trim()) || getTarotGuestId();
   const h1 = tarotHash(day + '|' + uid + '|pin-major-v2');
   const h2 = tarotHash(uid + '|' + day + '|pin-pos');
   const h3 = tarotHash(day + '|pin-copy|' + uid);
   const card = TAROT[h1 % TAROT.length];
   const reversed = (h2 & 1) === 1;
   const pool = reversed ? card.rev : card.up;
-  const pick = pool[h3 % pool.length];
+  const pickIdx = h3 % pool.length;
+  const pick = pool[pickIdx];
+
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('PIN_DAILY_TAROT_LOCK_') && k !== lockKey) {
+        localStorage.removeItem(k);
+      }
+    }
+    localStorage.setItem(lockKey, JSON.stringify({ id: card.id, reversed: reversed, idx: pickIdx }));
+  } catch (e) {}
+
   return {
     id: card.id,
     roman: card.roman,
@@ -7008,6 +7255,7 @@ bindTap(document.getElementById('tarotPosterClose'), () => closeTarotPoster());
 bindTap(document.getElementById('tarotPosterDl'), () => saveTarotPosterJpg());
 bindTap(document.getElementById('carDetailClose'), () => closeCarDetailModal());
 bindTap(document.getElementById('themeToggleBtn'), () => toggleTheme());
+bindTap(document.getElementById('snowToggleBtn'), () => toggleSnow());
 bindTap(document.getElementById('qrCloseBtn'), () => closeQr());
 bindTap(document.getElementById('navModalClose'), () => closeNavModal());
 bindTap(document.getElementById('jdCloseBtn'), () => closeJoinDoneModal());
@@ -7099,8 +7347,101 @@ window.addEventListener('offline', () => {
   showToast('当前离线，已展示缓存的车次', 2000);
 });
 
+
+// ========== 经典冬日红绿：可开关轻柔飘雪（60fps 极轻 Canvas） ==========
+let snowEnabled = true;
+let snowRaf = null;
+let snowFlakes = [];
+
+function initSnow(){
+  let saved = '';
+  try { saved = localStorage.getItem('PIN_XMAS_SNOW') || ''; } catch (e) {}
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  snowEnabled = saved ? (saved === '1') : !reduceMotion;
+  applySnowState(false);
+}
+
+function toggleSnow(){
+  snowEnabled = !snowEnabled;
+  try { localStorage.setItem('PIN_XMAS_SNOW', snowEnabled ? '1' : '0'); } catch (e) {}
+  applySnowState(true);
+}
+
+function applySnowState(toast){
+  document.body.classList.toggle('no-snow', !snowEnabled);
+  const btn = document.getElementById('snowToggleBtn');
+  if (btn) {
+    btn.classList.toggle('is-off', !snowEnabled);
+    btn.title = snowEnabled ? '关闭冬日飘雪' : '开启冬日飘雪';
+  }
+  if (snowEnabled) startSnowLoop();
+  else stopSnowLoop();
+  if (toast) showToast(snowEnabled ? '已开启冬日飘雪' : '已关闭冬日飘雪', 1300);
+}
+
+function stopSnowLoop(){
+  if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
+  const cvs = document.getElementById('xmasSnowCanvas');
+  if (cvs) {
+    const ctx = cvs.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
+  }
+}
+
+function startSnowLoop(){
+  const cvs = document.getElementById('xmasSnowCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  if (!ctx) return;
+  const resize = () => {
+    cvs.width = window.innerWidth;
+    cvs.height = window.innerHeight;
+  };
+  resize();
+  if (!cvs._boundResize) {
+    cvs._boundResize = true;
+    window.addEventListener('resize', resize);
+  }
+  const count = window.innerWidth < 700 ? 22 : 36;
+  if (snowFlakes.length !== count) {
+    snowFlakes = Array.from({ length: count }, () => ({
+      x: Math.random() * cvs.width,
+      y: Math.random() * cvs.height,
+      r: 1.4 + Math.random() * 2.2,
+      vy: 0.35 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.3,
+      a: 0.35 + Math.random() * 0.45,
+      wobble: Math.random() * Math.PI * 2
+    }));
+  }
+  if (snowRaf) cancelAnimationFrame(snowRaf);
+  const tick = () => {
+    if (!snowEnabled) return;
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    const isDark = document.body.classList.contains('dark');
+    ctx.fillStyle = isDark ? 'rgba(245,239,228,0.75)' : 'rgba(255,255,255,0.92)';
+    for (let i = 0; i < snowFlakes.length; i++) {
+      const f = snowFlakes[i];
+      f.wobble += 0.015;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.wobble) * 0.28;
+      if (f.y > cvs.height + 8) { f.y = -8; f.x = Math.random() * cvs.width; }
+      if (f.x > cvs.width + 8) f.x = -8;
+      if (f.x < -8) f.x = cvs.width + 8;
+      ctx.globalAlpha = f.a;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    snowRaf = requestAnimationFrame(tick);
+  };
+  snowRaf = requestAnimationFrame(tick);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initSnow();
   syncPwaGuideVisibility();
   updateTabIndicator();
   setTimeout(updateTabIndicator, 120);
