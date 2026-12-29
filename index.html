@@ -917,6 +917,8 @@ button,.user,.f,.action,.tarot-link,.cal-cell,.tag-pick{
 }
 
 .empty{
+  grid-column:1 / -1;
+  width:100%;
   text-align:center;
   padding:52px 20px;
   color:var(--sub);
@@ -3771,25 +3773,25 @@ body.dark .mobile-tabbar button.on::before{background:#ebd08e}
 body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(235,208,142,.5)}
 
 
-/* ========== v12 升级样式：静态首页角饰 / 极简主题开关 / 车次收藏 / 剧本口碑 / 移动端零晃动组局 / 极夜微光暗夜模式 ========== */
+/* ========== v12 升级样式：静态首页角饰 / 极简主题开关 / 剧本口碑 / 移动端零晃动组局 / 极夜微光暗夜模式 ========== */
 
 /* 1. 仅挂载在首页顶部的静止回纹角饰（绝不跟随页面滚动遮挡列表） */
 .ny-stage-corner{
   position:absolute;
-  top:6px;
-  width:42px;
-  height:42px;
+  top:calc(66px + env(safe-area-inset-top));
+  width:46px;
+  height:46px;
   pointer-events:none;
-  z-index:0;
-  opacity:.8;
+  z-index:2;
+  opacity:.82;
   transition:opacity .25s ease;
 }
-.ny-stage-corner.tl{left:6px}
-.ny-stage-corner.tr{right:6px;transform:scaleX(-1)}
+.ny-stage-corner.tl{left:16px}
+.ny-stage-corner.tr{right:16px;transform:scaleX(-1)}
 @media(max-width:699px){
-  .ny-stage-corner{width:30px;height:30px;top:4px}
-  .ny-stage-corner.tl{left:6px}
-  .ny-stage-corner.tr{right:6px}
+  .ny-stage-corner{width:32px;height:32px;top:calc(48px + env(safe-area-inset-top));opacity:.75}
+  .ny-stage-corner.tl{left:8px}
+  .ny-stage-corner.tr{right:8px}
 }
 
 /* 2. 节日主题切换：经典极简模式（隐藏所有新年元素与星光） */
@@ -3814,28 +3816,7 @@ body.theme-classic .square-legal::after{
   display:none;
 }
 
-/* 4. 车次收藏星标按钮 & 卡片口碑小芯片 & 4 栏我的 Tab */
-.fav-btn{
-  flex:none;
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  border:1px solid var(--line);
-  background:var(--surface);
-  color:var(--sub);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  transition:transform .18s var(--ease-spring),border-color .2s ease,color .2s ease,background .2s ease;
-}
-.fav-btn:active{transform:scale(.88)}
-.fav-btn.on{
-  border-color:rgba(207,161,84,.68);
-  background:rgba(207,161,84,.14);
-  color:#c89232;
-}
-.fav-btn.on svg{fill:currentColor}
+/* 4. 卡片口碑小芯片 & 3 栏我的 Tab */
 .rv-chip{
   display:inline-flex;
   align-items:center;
@@ -3860,11 +3841,14 @@ body.theme-classic .square-legal::after{
   color:var(--gold-deep);
 }
 .my-tabs{
-  max-width:420px;
+  max-width:360px;
 }
 .my-tabs button{
-  font-size:12px;
-  padding:8px 4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  padding:8px 10px;
   white-space:nowrap;
 }
 
@@ -4336,6 +4320,201 @@ body.dark .rv-v-btn.on[data-v="力推"]{background:rgba(52,211,153,.18) !importa
 body.dark .rv-v-btn.on[data-v="可打"]{background:rgba(165,180,252,.18) !important;border-color:rgba(165,180,252,.5) !important;color:#c7d2fe !important}
 body.dark .rv-v-btn.on[data-v="避雷"]{background:rgba(251,113,133,.18) !important;border-color:rgba(251,113,133,.5) !important;color:#fda4af !important}
 
+
+/* ========== v13 首页减负重构（方案二 · 三联轻入口，完整保留原版 Logo 与跨年装饰） ========== */
+.site-notice{
+  align-items:center;
+  gap:7px;
+  margin:0 auto 14px;
+  padding:6px 10px 6px 12px;
+  border-radius:11px;
+  background:rgba(184,149,88,.075);
+  border:1px solid rgba(184,149,88,.22);
+  box-shadow:none;
+  color:var(--text-2);
+  font-size:12px;
+  line-height:1.45;
+}
+.site-notice-ico{margin-top:0;opacity:.9}
+.site-notice-close{width:20px;height:20px;background:rgba(25,24,22,.055)}
+body.dark .site-notice{
+  background:rgba(165,180,252,.085) !important;
+  border:1px solid rgba(165,180,252,.2) !important;
+  box-shadow:none !important;
+  color:var(--text-2) !important;
+}
+body.dark .site-notice-close{background:rgba(255,255,255,.08);color:var(--sub)}
+
+/* 主角双大卡：将 ↗ 箭头下移至标题行右侧，彻底避开右上角跨年结饰 */
+.action{
+  padding:20px 15px 18px;
+  min-height:118px;
+  gap:16px;
+}
+.action-top{justify-content:flex-start}
+.action-body{width:100%;min-width:0}
+.action-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  width:100%;
+}
+.action .corner-arrow{
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+  color:rgba(25,24,22,.28);
+  transition:transform .28s var(--ease-spring),color .22s ease;
+}
+.action:focus-visible,
+.tri-item:focus-visible,
+.tarot-link:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 2px var(--gold-line);
+}
+body.dark .action:focus-visible,
+body.dark .tri-item:focus-visible,
+body.dark .tarot-link:focus-visible{
+  box-shadow:0 0 0 2px rgba(165,180,252,.5) !important;
+}
+@media(hover:hover){
+  .action:hover .corner-arrow{
+    transform:translate(2px,-2px);
+    color:var(--gold-deep);
+  }
+}
+@media(max-width:699px){
+  .action{padding:17px 13px 16px;min-height:108px;gap:14px}
+}
+@media(max-width:359px){
+  .action-body{flex:1}
+}
+
+/* 三联轻入口（复制信息 / 心愿池 / 剧本口碑） */
+.tri-strip{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(230,223,213,.9);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(25,24,22,.03),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.tri-item{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:66px;
+  padding:14px 4px 11px;
+  background:transparent;
+  border:none;
+  color:var(--text);
+  cursor:pointer;
+  -webkit-user-select:none;
+  user-select:none;
+  touch-action:manipulation;
+  transition:background .2s ease,color .2s ease,transform .15s var(--ease-spring);
+}
+.tri-item + .tri-item::before{
+  content:'';
+  position:absolute;
+  left:0;
+  top:16px;
+  bottom:16px;
+  width:1px;
+  background:var(--line-soft);
+  pointer-events:none;
+}
+.tri-ico-wrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  color:var(--text-2);
+  transition:transform .26s var(--ease-spring),color .2s ease;
+}
+.tri-item.tri-wish .tri-ico-wrap{color:var(--gold-deep)}
+.tri-lbl{
+  font-size:12.5px;
+  font-weight:550;
+  letter-spacing:.2px;
+  color:var(--text);
+  line-height:1.2;
+  white-space:nowrap;
+}
+.tri-pill{
+  display:none;
+  position:absolute;
+  top:-6px;
+  left:11px;
+  font-size:9px;
+  font-weight:650;
+  line-height:1;
+  padding:2px 4.5px;
+  border-radius:999px;
+  white-space:nowrap;
+  color:var(--gold-deep);
+  background:#fbf3e1;
+  border:1px solid rgba(184,149,88,.48);
+  font-variant-numeric:tabular-nums;
+  pointer-events:none;
+  box-shadow:0 1px 4px rgba(184,149,88,.14);
+}
+.tri-pill.show{display:inline-block}
+@media(hover:hover){
+  .tri-item:hover{background:rgba(184,149,88,.07)}
+  .tri-item:hover .tri-ico-wrap{transform:translateY(-1.5px) scale(1.08);color:var(--text)}
+  .tri-item.tri-wish:hover .tri-ico-wrap{color:var(--gold-deep)}
+}
+.tri-item:active{transform:scale(.95);background:rgba(25,24,22,.045)}
+@media(max-width:359px){
+  .tri-item{min-height:60px;padding:12px 3px 10px}
+  .tri-lbl{font-size:11.5px}
+  .tri-pill{left:10px;font-size:8.5px;padding:2px 4px}
+}
+
+/* 极夜微光暗夜模式下的三联轻入口 */
+body.dark .tri-strip{
+  background:linear-gradient(180deg,rgba(23,33,56,.78) 0%,rgba(15,22,38,.86) 100%) !important;
+  border:1px solid rgba(148,163,184,.18) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+body.dark .tri-item + .tri-item::before{
+  background:rgba(148,163,184,.14);
+}
+body.dark .tri-ico-wrap{color:#cbd5e1}
+body.dark .tri-item.tri-wish .tri-ico-wrap{color:#f9a8d4}
+body.dark .tri-item.tri-rv .tri-ico-wrap{color:#c7d2fe}
+body.dark .tri-lbl{color:var(--text)}
+body.dark .tri-pill{
+  background:#1e293b;
+  color:#e2c488;
+  border-color:rgba(226,196,136,.45);
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+@media(hover:hover){
+  body.dark .tri-item:hover{background:rgba(165,180,252,.09)}
+  body.dark .tri-item:hover .tri-ico-wrap{color:#f8fafc}
+}
+body.dark .tri-item:active{background:rgba(165,180,252,.14)}
+
+/* 经典极简模式下三联轻入口同样干净 */
+body.theme-classic .tri-strip{
+  background:rgba(255,255,255,.86);
+  border-color:var(--line);
+}
+body.theme-classic .site-notice{
+  background:rgba(25,24,22,.038);
+  border-color:var(--line);
+}
+
 </style>
 </head>
 <body>
@@ -4357,9 +4536,9 @@ body.dark .rv-v-btn.on[data-v="避雷"]{background:rgba(251,113,133,.18) !import
 </nav>
 <div id="offlinePill" class="offline-pill" role="status">当前处于离线状态，已展示最近缓存的车次</div>
 
-<div class="home-stage" id="homeStage">
-  <svg class="ny-stage-corner tl" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
+<svg class="ny-stage-corner tl" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
   <svg class="ny-stage-corner tr" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
+<div class="home-stage" id="homeStage">
   <div class="hero">
     <h2 class="hero-brand">
       <svg class="ny-logo-knot" viewBox="0 0 36 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -4406,10 +4585,9 @@ body.dark .rv-v-btn.on[data-v="避雷"]{background:rgba(251,113,133,.18) !import
         <div class="icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
         </div>
-        <span class="corner-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
       </div>
-      <div>
-        <div class="title">拼车中心</div>
+      <div class="action-body">
+        <div class="action-title-row"><div class="title">拼车中心</div><span class="corner-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
         <div class="desc">加入已有的局</div>
       </div>
     </button>
@@ -4427,61 +4605,34 @@ body.dark .rv-v-btn.on[data-v="避雷"]{background:rgba(251,113,133,.18) !import
         <div class="icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         </div>
-        <span class="corner-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
       </div>
-      <div>
-        <div class="title">组局</div>
+      <div class="action-body">
+        <div class="action-title-row"><div class="title">组局</div><span class="corner-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
         <div class="desc">发起新的拼车</div>
       </div>
     </button>
-    <button type="button" class="mini-bento" id="actCopy">
-      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
-        <line class="k-gold" x1="38" y1="2" x2="38" y2="12" stroke="#cfa154" stroke-width="1.1"/>
-        <polygon class="k-gold" points="38,12 45,19 38,26 31,19" stroke="#cfa154" stroke-width="1.2" fill="none"/>
-        <polygon class="k-gold" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#cfa154" stroke-width="1" fill="none"/>
-        <circle class="k-gold" cx="31" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
-        <circle class="k-gold" cx="45" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
-        <path class="k-gold" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#cfa154" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      </span>
-      <span class="mini-bento-text">
-        <span class="t">复制信息</span>
-        <span class="s">一键拼装群发</span>
-      </span>
-    </button>
-    <button type="button" class="mini-bento wish-entry" id="actWish">
-      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
-        <line class="k-red" x1="38" y1="2" x2="38" y2="12" stroke="#b83b32" stroke-width="1.1"/>
-        <polygon class="k-red" points="38,12 45,19 38,26 31,19" stroke="#b83b32" stroke-width="1.2" fill="none"/>
-        <polygon class="k-red" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#b83b32" stroke-width="1" fill="none"/>
-        <circle class="k-red" cx="31" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
-        <circle class="k-red" cx="45" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
-        <path class="k-red" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#b83b32" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <span class="mini-bento-pill" id="homeWishBadge"></span>
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.8-7 10.2-7 10.2Z"/></svg>
-      </span>
-      <span class="mini-bento-text">
-        <span class="t">想打心愿池</span>
-        <span class="s">满 4 人可发车</span>
-      </span>
-    </button>
-    <button type="button" class="review-entry-bar" id="actReviews">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>
-      </span>
-      <span class="review-entry-text">
-        <span class="t">剧本口碑 · 避雷笔记</span>
-        <span class="s">群友真实打本简评 · 防坐牢指南</span>
-      </span>
-      <span class="review-entry-pill" id="homeReviewBadge"></span>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
-    </button>
+    <div class="tri-strip" role="group" aria-label="快捷工具">
+      <button type="button" class="tri-item" id="actCopy">
+        <span class="tri-ico-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </span>
+        <span class="tri-lbl">复制信息</span>
+      </button>
+      <button type="button" class="tri-item tri-wish" id="actWish">
+        <span class="tri-ico-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.8-7 10.2-7 10.2Z"/></svg>
+          <span class="tri-pill" id="homeWishBadge"></span>
+        </span>
+        <span class="tri-lbl">心愿池</span>
+      </button>
+      <button type="button" class="tri-item tri-rv" id="actReviews">
+        <span class="tri-ico-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>
+          <span class="tri-pill" id="homeReviewBadge"></span>
+        </span>
+        <span class="tri-lbl">剧本口碑</span>
+      </button>
+    </div>
     <button type="button" class="tarot-link" id="actTarot">
       <svg class="tarot-ny-stars" viewBox="0 0 400 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
         <path d="M96 14l1.2 3.2 3.2 1.2-3.2 1.2L96 22.8l-1.2-3.2-3.2-1.2 3.2-1.2L96 14Z" fill="#ebd08e" fill-opacity=".75"/>
@@ -5809,10 +5960,7 @@ function render(){
   let list = cars;
   const showDone = page === 'my' && myTab === 'done';
   const minePage = page === 'my';
-  if (page === 'my' && myTab === 'fav') {
-    const favSet = getFavSet();
-    list = list.filter(c => favSet.has(String(c.id)) && !isPast(c));
-  } else if (page === 'my' && !showDone) {
+  if (page === 'my' && !showDone) {
     if (!user) { document.getElementById('list').innerHTML = '<div class="empty">请先登录后查看你的车次</div>'; return; }
     list = list.filter(c => myTab === 'created' ? isMyCreated(c) : isMyJoined(c));
     list = list.filter(c => !isPast(c));
@@ -5835,7 +5983,7 @@ function render(){
     el.innerHTML = renderSkeletonCards(3);
     return;
   }
-  const emptyText = showDone ? '还没有拼车记录' : (page === 'my' && myTab === 'fav') ? '还没有收藏的车次，去广场点星标收藏吧' : page === 'my' ? '暂无进行中的车' : '暂无符合条件的未满拼车';
+  const emptyText = showDone ? '还没有拼车记录' : page === 'my' ? '暂无进行中的车' : '暂无符合条件的未满拼车';
   el.innerHTML = list.length ? '' : '<div class="empty">' + emptyText + '</div>';
   list.forEach((c, cardIdx) => {
     const cid = Number(c.id);
@@ -5905,10 +6053,18 @@ function render(){
           ? '<button type="button" class="btn-o" onclick="leave(' + cid + ')">下车</button>'
           : '')
       + (page !== 'my' || myTab !== 'done'
-          ? '<button type="button" class="fav-btn' + (isCarFav(cid) ? ' on' : '') + '" onclick="toggleCarFav(' + cid + ',this)" aria-label="收藏车次" title="' + (isCarFav(cid) ? '取消收藏' : '收藏此车') + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>'
-            + '<button type="button" class="btn-o" style="padding:7px 12px;font-size:12px" onclick="copyCarShareLink(' + cid + ')">分享</button>'
+          ? '<button type="button" class="btn-o" style="padding:7px 12px;font-size:12px" onclick="copyCarShareLink(' + cid + ')">分享</button>'
           : '')
-      + ((page === 'square' || (page === 'my' && myTab === 'fav')) && need > 0 && !mine && !joined
+      + (showDone
+          ? (function(){
+              const sName = String(c.script_name || '').trim();
+              if (!sName) return '';
+              const reviewed = hasMyReviewForScript(sName);
+              const sTags = Array.isArray(c.tags) ? c.tags.join(',') : '';
+              return '<button type="button" class="' + (reviewed ? 'btn-o' : 'btn') + '" data-rvname="' + esc(sName) + '" data-rvtags="' + esc(sTags) + '" onclick="openReviewModalForWrite(this.dataset.rvname,this.dataset.rvtags,event)">' + (reviewed ? '已写口碑' : '写口碑') + '</button>';
+            })()
+          : '')
+      + (page === 'square' && need > 0 && !mine && !joined
           ? '<button type="button" class="btn" onclick="join(' + cid + ')">上车</button>'
           : '')
       + '</div></div>';
@@ -6050,6 +6206,7 @@ function go(p){
     syncDisclaimer(false);
     const stage = document.getElementById('homeStage');
     if (stage) stage.style.display = browsing ? 'block' : 'none';
+    document.querySelectorAll('.ny-stage-corner').forEach(el => { el.style.display = browsing ? '' : 'none'; });
     const tb = document.getElementById('listToolbar');
     if (tb) tb.style.display = (p === 'my' && myTab === 'done') || calOn ? 'none' : 'flex';
     const lcb = document.getElementById('listCopyBtn');
@@ -6066,7 +6223,6 @@ function go(p){
       tabs.innerHTML =
         '<button type="button" data-tab="joined" onclick="setMyTab(\'joined\')">我上的车</button>'
         + '<button type="button" data-tab="created" onclick="setMyTab(\'created\')">我组的车<i class="tab-dot" id="createdTabDot"></i></button>'
-        + '<button type="button" data-tab="fav" onclick="setMyTab(\'fav\')">我收藏的</button>'
         + '<button type="button" data-tab="done" onclick="setMyTab(\'done\')">拼车记录</button>';
       wrap.insertBefore(tabs, wrap.firstChild);
     }
@@ -8065,7 +8221,7 @@ function updateTabIndicator(){
 }
 window.addEventListener('resize', updateTabIndicator);
 
-document.querySelectorAll('.action,.mini-bento').forEach((card) => {
+document.querySelectorAll('.action').forEach((card) => {
   card.addEventListener('pointermove', (e) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
@@ -8510,36 +8666,6 @@ async function submitQuickAuth(){
   showToast(isNew ? '欢迎加入 Pin，已自动登录' : '登录成功', 1800);
 }
 
-// ========== 2. 车次收藏（纯收藏，无闹钟） ==========
-const FAV_CARS_KEY = 'PIN_FAV_CARS_V1';
-function getFavSet(){
-  try {
-    const raw = localStorage.getItem(FAV_CARS_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(arr) ? arr.map(String) : []);
-  } catch (e) { return new Set(); }
-}
-function saveFavSet(set){
-  try { localStorage.setItem(FAV_CARS_KEY, JSON.stringify([...set].slice(-80))); } catch (e) {}
-}
-function isCarFav(id){
-  return getFavSet().has(String(id));
-}
-function toggleCarFav(id, btnEl){
-  const sid = String(id);
-  const set = getFavSet();
-  const added = !set.has(sid);
-  if (added) set.add(sid);
-  else set.delete(sid);
-  saveFavSet(set);
-  if (btnEl) {
-    btnEl.classList.toggle('on', added);
-    btnEl.title = added ? '取消收藏' : '收藏此车';
-  }
-  showToast(added ? '已收藏，可在「我的 → 我收藏的」查看' : '已取消收藏', 1600);
-  if (page === 'my' && myTab === 'fav') render();
-}
-
 // ========== 3. 节日主题切换器（跨年鎏金 / 经典极简） & 用户中心昼夜切换 ==========
 let festivalTheme = 'ny2027';
 function setFestivalTheme(mode, toast){
@@ -8585,12 +8711,19 @@ function countReviewsForScript(scriptName){
     return rk && (rk === key || rk.includes(key) || key.includes(rk));
   }).length;
 }
+function hasMyReviewForScript(scriptName){
+  if (!user || !user.id) return false;
+  const key = normScriptKey(scriptName);
+  if (!key) return false;
+  return scriptReviews.some(r => String(r.creator_id) === String(user.id) && normScriptKey(r.script_name) === key);
+}
 function scriptReviewChipHtml(scriptName){
   const nm = String(scriptName || '').trim();
   if (!nm) return '';
   const cnt = countReviewsForScript(nm);
-  return '<button type="button" class="rv-chip' + (cnt > 0 ? ' has-rv' : '') + '" data-rvname="' + esc(nm) + '" onclick="openReviewModalFor(this.dataset.rvname,event)">'
-    + (cnt > 0 ? ('口碑 ' + cnt) : '写口碑')
+  if (cnt <= 0) return '';
+  return '<button type="button" class="rv-chip has-rv" data-rvname="' + esc(nm) + '" onclick="openReviewModalFor(this.dataset.rvname,event)">'
+    + '口碑 ' + cnt
     + '</button>';
 }
 function updateHomeReviewBadge(){
@@ -8603,9 +8736,11 @@ function updateHomeReviewBadge(){
     el.classList.remove('show');
   }
 }
-function openReviewModal(prefillScript){
+function openReviewModal(prefillScript, opts){
   const m = document.getElementById('reviewModal');
   if (!m) return;
+  const autoAdd = !!(opts && opts.autoAdd);
+  const prefillTags = (opts && Array.isArray(opts.tags)) ? opts.tags.map(String) : null;
   const searchInp = document.getElementById('rvSearchInput');
   const nameInp = document.getElementById('rvName');
   if (prefillScript) {
@@ -8615,8 +8750,26 @@ function openReviewModal(prefillScript){
     if (wrap) wrap.classList.add('has-val');
   } else {
     if (searchInp) searchInp.value = '';
+    if (nameInp && !autoAdd) nameInp.value = '';
     const wrap = document.getElementById('rvSearchWrap');
     if (wrap) wrap.classList.remove('has-val');
+  }
+  if (prefillTags) {
+    document.querySelectorAll('#rvTagPicks .tag-pick').forEach(b => {
+      b.classList.toggle('on', prefillTags.indexOf(b.dataset.tag) >= 0);
+    });
+  }
+  const addBox = document.getElementById('rvAddBox');
+  if (addBox) {
+    if (autoAdd && user) {
+      addBox.classList.add('show');
+      setTimeout(() => {
+        const cm = document.getElementById('rvComment');
+        if (cm) cm.focus();
+      }, 80);
+    } else {
+      addBox.classList.remove('show');
+    }
   }
   m.style.display = 'flex';
   loadScriptReviews();
@@ -8624,6 +8777,12 @@ function openReviewModal(prefillScript){
 function openReviewModalFor(scriptName, ev){
   if (ev && ev.stopPropagation) ev.stopPropagation();
   openReviewModal(scriptName);
+}
+function openReviewModalForWrite(scriptName, tagsRaw, ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (!user) return openAuth();
+  const tags = String(tagsRaw || '').split(',').map(s => s.trim()).filter(Boolean);
+  openReviewModal(scriptName, { autoAdd: true, tags });
 }
 function closeReviewModal(){
   const m = document.getElementById('reviewModal');
@@ -8677,7 +8836,7 @@ async function loadScriptReviews(silent){
   scriptReviews = Array.isArray(data) ? data : [];
   updateHomeReviewBadge();
   renderScriptReviews();
-  if (page === 'square') render();
+  if (page === 'square' || page === 'my') render();
 }
 async function submitScriptReview(){
   if (!user) return openAuth();
