@@ -3770,25 +3770,587 @@ body.dark .mobile-tabbar button.on{color:#f3ede3}
 body.dark .mobile-tabbar button.on::before{background:#ebd08e}
 body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(235,208,142,.5)}
 
+
+/* ========== v12 升级样式：静态首页角饰 / 极简主题开关 / 车次收藏 / 剧本口碑 / 移动端零晃动组局 / 极夜微光暗夜模式 ========== */
+
+/* 1. 仅挂载在首页顶部的静止回纹角饰（绝不跟随页面滚动遮挡列表） */
+.ny-stage-corner{
+  position:absolute;
+  top:6px;
+  width:42px;
+  height:42px;
+  pointer-events:none;
+  z-index:0;
+  opacity:.8;
+  transition:opacity .25s ease;
+}
+.ny-stage-corner.tl{left:6px}
+.ny-stage-corner.tr{right:6px;transform:scaleX(-1)}
+@media(max-width:699px){
+  .ny-stage-corner{width:30px;height:30px;top:4px}
+  .ny-stage-corner.tl{left:6px}
+  .ny-stage-corner.tr{right:6px}
+}
+
+/* 2. 节日主题切换：经典极简模式（隐藏所有新年元素与星光） */
+body.theme-classic .ny-top-trim,
+body.theme-classic .ny-stage-corner,
+body.theme-classic .ny-logo-knot,
+body.theme-classic .ny-logo-cloud,
+body.theme-classic .ny-year-tag,
+body.theme-classic .ny-tr-knot,
+body.theme-classic .tarot-ny-stars,
+body.theme-classic #nySparkleCanvas{
+  display:none !important;
+}
+body.theme-classic .nav{
+  border-bottom:1px solid var(--line);
+}
+body.theme-classic .tab-indicator{
+  background:linear-gradient(90deg,var(--text) 0%,var(--gold) 100%);
+}
+body.theme-classic .square-legal::before,
+body.theme-classic .square-legal::after{
+  display:none;
+}
+
+/* 4. 车次收藏星标按钮 & 卡片口碑小芯片 & 4 栏我的 Tab */
+.fav-btn{
+  flex:none;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--sub);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform .18s var(--ease-spring),border-color .2s ease,color .2s ease,background .2s ease;
+}
+.fav-btn:active{transform:scale(.88)}
+.fav-btn.on{
+  border-color:rgba(207,161,84,.68);
+  background:rgba(207,161,84,.14);
+  color:#c89232;
+}
+.fav-btn.on svg{fill:currentColor}
+.rv-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2.5px 8px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text-2);
+  font-family:var(--font-sans);
+  font-size:10.5px;
+  font-weight:550;
+  cursor:pointer;
+  margin-left:auto;
+  flex:none;
+  transition:all .18s var(--ease-spring);
+}
+.rv-chip:active{transform:scale(.93)}
+.rv-chip.has-rv{
+  border-color:rgba(207,161,84,.55);
+  background:var(--gold-soft);
+  color:var(--gold-deep);
+}
+.my-tabs{
+  max-width:420px;
+}
+.my-tabs button{
+  font-size:12px;
+  padding:8px 4px;
+  white-space:nowrap;
+}
+
+/* 5. 首页「剧本口碑 · 避雷笔记」入口条 & 口碑弹窗 */
+.review-entry-bar{
+  grid-column:1 / -1;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(180deg,#ffffff 0%,#fdfcfa 100%);
+  border:1px solid rgba(230,223,213,.94);
+  border-radius:18px;
+  color:var(--text);
+  padding:12px 16px;
+  min-height:60px;
+  cursor:pointer;
+  text-align:left;
+  box-shadow:0 3px 14px rgba(25,24,22,.04),inset 0 1px 0 rgba(255,255,255,.92);
+  transition:transform .26s var(--ease-spring),box-shadow .26s var(--ease-out),border-color .22s ease;
+}
+.review-entry-bar .mark{
+  width:36px;
+  height:36px;
+  border-radius:11px;
+  background:linear-gradient(180deg,#f7f3eb 0%,#efe8db 100%);
+  border:1px solid rgba(207,161,84,.36);
+  color:var(--gold-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.review-entry-text{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+  flex:1;
+}
+.review-entry-bar .t{
+  font-family:var(--font-serif);
+  font-size:14.5px;
+  font-weight:700;
+  letter-spacing:.3px;
+  color:var(--text);
+}
+.review-entry-bar .s{
+  font-size:11.5px;
+  color:var(--sub);
+}
+.review-entry-pill{
+  display:none;
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--gold-deep);
+  background:var(--gold-soft);
+  border:1px solid rgba(184,149,88,.36);
+  padding:2px 8px;
+  border-radius:999px;
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.review-entry-pill.show{display:inline-block}
+.review-entry-bar .go{
+  color:var(--sub);
+  display:flex;
+  align-items:center;
+  flex:none;
+}
+@media(hover:hover){
+  .review-entry-bar:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--gold-line)}
+}
+.review-entry-bar:active{transform:scale(.975)}
+
+#reviewModal{z-index:268}
+#reviewModal .modal-box{
+  max-width:680px;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  max-height:88vh;
+  max-height:88dvh;
+  background:#faf8f4;
+}
+#rvComment{
+  width:100%;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:11px;
+  padding:9px 12px;
+  font-size:14px;
+  line-height:1.5;
+  resize:none;
+  outline:none;
+}
+#rvComment:focus{border-color:var(--text);box-shadow:0 0 0 3px rgba(25,24,22,.07)}
+.rv-verdict-picks{
+  display:flex;
+  gap:8px;
+}
+.rv-v-btn{
+  flex:1;
+  height:36px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--text-2);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .18s var(--ease-spring);
+}
+.rv-v-btn.on[data-v="力推"]{background:rgba(47,107,79,.12);border-color:rgba(47,107,79,.5);color:#235c41}
+.rv-v-btn.on[data-v="可打"]{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-deep)}
+.rv-v-btn.on[data-v="避雷"]{background:rgba(185,74,62,.12);border-color:rgba(185,74,62,.5);color:#b0362b}
+
+.review-card{
+  position:relative;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:13px 14px 12px 17px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  box-shadow:var(--shadow-xs);
+  animation:cardReveal .28s var(--ease-out) both;
+}
+.review-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:4px;
+  background:var(--gold);
+}
+.review-card.v-rec::before{background:#2f6b4f}
+.review-card.v-warn::before{background:#c94338}
+.rv-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.rv-title{
+  font-family:var(--font-serif);
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--text);
+  word-break:break-word;
+}
+.rv-badge{
+  flex:none;
+  font-size:11px;
+  font-weight:650;
+  padding:2px 9px;
+  border-radius:999px;
+}
+.rv-badge.v-rec{background:rgba(47,107,79,.12);color:#245e43}
+.rv-badge.v-ok{background:var(--gold-soft);color:var(--gold-deep)}
+.rv-badge.v-warn{background:rgba(185,74,62,.12);color:#b0362b}
+.rv-body{
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--text-2);
+  word-break:break-word;
+  white-space:pre-wrap;
+}
+.rv-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11.5px;
+  color:var(--sub);
+  padding-top:6px;
+  border-top:1px dashed var(--line-soft);
+}
+
+/* 6. 彻底修复移动端组局弹窗（#pubModal）左右摇晃 & 顶部裁切问题 */
+.pub-box{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden !important;
+  padding:0 !important;
+}
+.pub-head{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px 12px;
+  border-bottom:1px solid var(--line-soft);
+  background:inherit;
+}
+.pub-scroll{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  padding:14px 20px 18px;
+}
+.pub-foot{
+  flex:none;
+  padding:12px 20px 18px;
+  border-top:1px solid var(--line-soft);
+  background:inherit;
+}
+/* 锁死 iOS 日期/时刻输入框最小宽度，彻底消除横向溢出与左右晃动 */
+.pub-scroll .row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  width:100%;
+}
+.pub-scroll .row .field{
+  min-width:0;
+  max-width:100%;
+}
+.pub-scroll input,
+.pub-scroll textarea{
+  min-width:0;
+  max-width:100%;
+  width:100%;
+  box-sizing:border-box;
+}
+.pub-scroll input[type="date"],
+.pub-scroll input[type="time"]{
+  -webkit-appearance:none;
+  appearance:none;
+  display:block;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  font-size:14px;
+  padding:0 10px;
+}
+@media(max-width:699px){
+  #pubModal{
+    padding:0 !important;
+    align-items:stretch !important;
+    justify-content:stretch !important;
+    overflow:hidden;
+  }
+  #pubModal .pub-box{
+    width:100vw !important;
+    max-width:100vw !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    border-radius:0 !important;
+    border:none !important;
+    box-shadow:none !important;
+    animation:sheetSlideUp .28s var(--ease-spring) both;
+  }
+  #pubModal .pub-head{
+    padding:calc(12px + env(safe-area-inset-top)) 16px 11px;
+  }
+  #pubModal .pub-scroll{
+    padding:12px 16px 20px;
+  }
+  #pubModal .pub-foot{
+    padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  }
+  #pasteArea{height:92px}
+}
+
+/* ========== 7. 极夜微光暗夜模式（Midnight Glow · 全面重构，告别灰褐暗沉） ========== */
+body.dark{
+  --bg:#0a0f1c;
+  --bg-warm:#070b14;
+  --card:#131b2e;
+  --surface:#162036;
+  --surface-muted:#1d2842;
+  --text:#f1f5f9;
+  --text-2:rgba(226,232,240,.76);
+  --sub:rgba(148,163,184,.72);
+  --accent:#a5b4fc;
+  --gold:#e2c488;
+  --gold-deep:#f0d7a0;
+  --gold-soft:rgba(226,196,136,.14);
+  --gold-line:rgba(165,180,252,.38);
+  --line:rgba(148,163,184,.18);
+  --line-soft:rgba(148,163,184,.12);
+  --danger:#fb7185;
+  --ok:#34d399;
+  background:
+    radial-gradient(960px 440px at 50% -90px,rgba(99,102,241,.2) 0%,rgba(56,189,248,.07) 38%,transparent 72%),
+    radial-gradient(640px 320px at 85% 20%,rgba(168,85,247,.08) 0%,transparent 70%),
+    linear-gradient(180deg,#0c1222 0%,#080c17 100%) !important;
+  color:var(--text);
+}
+body.dark .nav{
+  background:rgba(11,16,30,.86) !important;
+  border-bottom-color:rgba(148,163,184,.14);
+  box-shadow:0 4px 20px rgba(0,0,0,.38);
+}
+body.dark .ny-top-trim{
+  background:linear-gradient(90deg,#818cf8 0%,#e2c488 46%,#f472b6 82%,#38bdf8 100%);
+  opacity:.85;
+  box-shadow:0 1px 12px rgba(129,140,248,.35);
+}
+body.dark .tabbar button{color:rgba(148,163,184,.68)}
+body.dark .tabbar button.on{color:#f8fafc}
+body.dark .tab-indicator{background:linear-gradient(90deg,#818cf8 0%,#38bdf8 100%)}
+body.dark .pin-mark{filter:brightness(0) invert(.96) drop-shadow(0 0 18px rgba(129,140,248,.22))}
+body.dark .ny-btn,
+body.dark .theme-btn{
+  background:rgba(24,34,58,.9);
+  border-color:rgba(148,163,184,.24);
+  color:#c7d2fe;
+}
+body.dark .ny-btn.is-off{color:var(--sub);opacity:.65}
+body.dark .user{
+  background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%);
+  color:#ffffff;
+  box-shadow:0 4px 16px rgba(99,102,241,.36),inset 0 1px 0 rgba(255,255,255,.22);
+}
+body.dark .action,
+body.dark .mini-bento,
+body.dark .review-entry-bar,
+body.dark .card,
+body.dark .shop-card,
+body.dark .acc-card,
+body.dark .wish-card,
+body.dark .review-card,
+body.dark .skel-card{
+  background:linear-gradient(180deg,rgba(23,33,56,.92) 0%,rgba(15,22,38,.95) 100%) !important;
+  border:1px solid rgba(148,163,184,.18) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+@media(hover:hover){
+  body.dark .action:hover,
+  body.dark .mini-bento:hover,
+  body.dark .review-entry-bar:hover,
+  body.dark .card:hover{
+    border-color:rgba(165,180,252,.42) !important;
+    box-shadow:0 12px 30px rgba(0,0,0,.48),0 0 18px rgba(99,102,241,.16) !important;
+  }
+}
+body.dark .action .icon,
+body.dark .mini-bento .mark,
+body.dark .review-entry-bar .mark{
+  background:linear-gradient(145deg,rgba(99,102,241,.22) 0%,rgba(30,41,59,.85) 100%) !important;
+  border:1px solid rgba(165,180,252,.28) !important;
+  color:#e0e7ff !important;
+}
+body.dark .mini-bento.wish-entry .mark{
+  background:linear-gradient(145deg,rgba(244,114,182,.2) 0%,rgba(30,41,59,.85) 100%) !important;
+  border-color:rgba(244,114,182,.32) !important;
+  color:#fbcfe8 !important;
+}
+body.dark .tarot-link{
+  background:
+    radial-gradient(240px 110px at 88% 50%,rgba(129,140,248,.28) 0%,transparent 72%),
+    linear-gradient(135deg,#1e1b4b 0%,#111827 58%,#0f172a 100%) !important;
+  border:1px solid rgba(165,180,252,.45) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 20px rgba(99,102,241,.18) !important;
+}
+body.dark .tarot-link .mark{
+  background:rgba(165,180,252,.16);
+  border-color:rgba(165,180,252,.45);
+  color:#e0e7ff;
+}
+body.dark .site-notice,
+body.dark .next-banner{
+  background:linear-gradient(180deg,rgba(30,41,69,.9) 0%,rgba(18,26,46,.94) 100%) !important;
+  border:1px solid rgba(165,180,252,.32) !important;
+}
+body.dark .site-notice-ico{color:#a5b4fc}
+body.dark .ny-stage-corner path{stroke:rgba(226,196,136,.68)}
+body.dark .ny-logo-knot line,
+body.dark .ny-logo-knot polygon,
+body.dark .ny-logo-knot circle,
+body.dark .ny-logo-knot path{stroke:#e2c488}
+body.dark .ny-logo-cloud path{fill:rgba(226,196,136,.12);stroke:#e2c488}
+body.dark .ny-year-tag rect{fill:#172138;stroke:#e2c488}
+body.dark .ny-year-tag text{fill:#f3d896}
+body.dark .ny-tr-knot .k-gold{stroke:#e2c488}
+body.dark .ny-tr-knot .k-red{stroke:#fb7185}
+
+body.dark .search,
+body.dark .field input,
+body.dark .chat-send input,
+body.dark #pasteArea,
+body.dark #rvComment,
+body.dark #customModalInput,
+body.dark #adminConfigModal textarea,
+body.dark .f,
+body.dark .tag-pick,
+body.dark .btn-o,
+body.dark .list-copy-trigger,
+body.dark .cal-head button,
+body.dark .cal-cell,
+body.dark .done-filters button,
+body.dark .wish-vote-btn,
+body.dark .rv-v-btn,
+body.dark .jd-wx-box,
+body.dark .jd-qr-box{
+  background:#11192c !important;
+  border-color:rgba(148,163,184,.22) !important;
+  color:var(--text) !important;
+}
+body.dark .f.on,
+body.dark .tag-pick.on,
+body.dark .done-filters button.on,
+body.dark .btn{
+  background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%) !important;
+  color:#ffffff !important;
+  border-color:transparent !important;
+  box-shadow:0 4px 14px rgba(99,102,241,.34) !important;
+}
+body.dark .modal-box{
+  background:#0f1626 !important;
+  border-color:rgba(148,163,184,.22) !important;
+}
+body.dark #wishModal .modal-box,
+body.dark #reviewModal .modal-box{background:#0b111e !important}
+body.dark .wish-hero{
+  background:radial-gradient(460px 160px at 12% 0%,rgba(99,102,241,.2) 0%,rgba(15,22,38,.96) 68%),linear-gradient(180deg,#151e34 0%,#0f1626 100%) !important;
+}
+body.dark .wish-add-box,
+body.dark .copy-footer,
+body.dark .tarot-meaning{
+  background:#131c31 !important;
+  border-color:rgba(148,163,184,.2) !important;
+}
+body.dark #tarotModal .modal-box{
+  background:linear-gradient(180deg,#151d33 0%,#0c1222 100%) !important;
+}
+body.dark .my-tabs,
+body.dark .copy-scopes{
+  background:rgba(148,163,184,.12) !important;
+}
+body.dark .my-tabs button.on,
+body.dark .copy-scopes button.on{
+  background:#243150 !important;
+  color:#f8fafc !important;
+}
+body.dark .mobile-tabbar{
+  background:rgba(11,16,30,.94) !important;
+  border-top-color:rgba(148,163,184,.16) !important;
+  box-shadow:0 -6px 24px rgba(0,0,0,.48) !important;
+}
+body.dark .mobile-tabbar button{color:rgba(148,163,184,.64)}
+body.dark .mobile-tabbar button.on{color:#f8fafc}
+body.dark .mobile-tabbar button.on::before{background:linear-gradient(90deg,#818cf8 0%,#38bdf8 100%)}
+body.dark .cal-cell.has{
+  background:linear-gradient(180deg,rgba(99,102,241,.22) 0%,rgba(56,189,248,.12) 100%) !important;
+  border-color:rgba(165,180,252,.48) !important;
+}
+body.dark .cal-cell.has.on{
+  background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%) !important;
+  color:#ffffff !important;
+}
+body.dark .cal-cell.has.on .n,
+body.dark .cal-cell.has.on .d{color:#ffffff !important}
+body.dark .seat-fill{background:linear-gradient(90deg,#818cf8 0%,#38bdf8 100%)}
+body.dark .card-bottom,
+body.dark .wish-foot,
+body.dark .acc-divider{border-top-color:rgba(148,163,184,.18)}
+body.dark .rv-v-btn.on[data-v="力推"]{background:rgba(52,211,153,.18) !important;border-color:rgba(52,211,153,.5) !important;color:#6ee7b7 !important}
+body.dark .rv-v-btn.on[data-v="可打"]{background:rgba(165,180,252,.18) !important;border-color:rgba(165,180,252,.5) !important;color:#c7d2fe !important}
+body.dark .rv-v-btn.on[data-v="避雷"]{background:rgba(251,113,133,.18) !important;border-color:rgba(251,113,133,.5) !important;color:#fda4af !important}
+
 </style>
 </head>
 <body>
 <canvas id="nySparkleCanvas" aria-hidden="true"></canvas>
-<svg class="ny-page-corner tl" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
-<svg class="ny-page-corner tr" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
-<svg class="ny-page-corner bl" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
-<svg class="ny-page-corner br" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
 <nav class="nav">
   <div class="ny-top-trim" aria-hidden="true"></div>
   <div class="nav-row">
-    <span class="nav-mobile-brand" aria-hidden="true">Pin <span class="nav-mobile-pill">2027</span></span>
+    <span class="nav-mobile-brand" aria-hidden="true">Pin</span>
     <div class="tabbar" id="mainTabbar">
       <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
       <button type="button" class="on" id="navSquare"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/></svg></span>广场</button>
       <button type="button" id="navMy"><span class="nav-dot" id="navMyDot" aria-hidden="true"></span><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.5c.8-3.2 3.4-5 7-5s6.2 1.8 7 5"/></svg></span>我的</button>
       <button type="button" id="navCal"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.5v3M16 3.5v3"/></svg></span>日历</button>
     </div>
-    <button type="button" class="ny-btn" id="nyToggleBtn" aria-label="开关跨年星光" title="开关跨年星光"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/><path d="M19 16l.7 2L21.7 18.7l-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg></button>
+    <button type="button" class="ny-btn" id="nyToggleBtn" aria-label="切换节日主题" title="切换节日主题（跨年鎏金 / 经典极简）"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/><path d="M19 16l.7 2L21.7 18.7l-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg></button>
     <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="切换暗夜护眼模式" title="切换暗夜护眼模式"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
     <button type="button" class="user" id="userTag"><span class="user-txt" id="userTagTxt">登录</span></button>
   </div>
@@ -3796,6 +4358,8 @@ body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(23
 <div id="offlinePill" class="offline-pill" role="status">当前处于离线状态，已展示最近缓存的车次</div>
 
 <div class="home-stage" id="homeStage">
+  <svg class="ny-stage-corner tl" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
+  <svg class="ny-stage-corner tr" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
   <div class="hero">
     <h2 class="hero-brand">
       <svg class="ny-logo-knot" viewBox="0 0 36 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -3907,6 +4471,17 @@ body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(23
         <span class="s">满 4 人可发车</span>
       </span>
     </button>
+    <button type="button" class="review-entry-bar" id="actReviews">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>
+      </span>
+      <span class="review-entry-text">
+        <span class="t">剧本口碑 · 避雷笔记</span>
+        <span class="s">群友真实打本简评 · 防坐牢指南</span>
+      </span>
+      <span class="review-entry-pill" id="homeReviewBadge"></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+    </button>
     <button type="button" class="tarot-link" id="actTarot">
       <svg class="tarot-ny-stars" viewBox="0 0 400 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
         <path d="M96 14l1.2 3.2 3.2 1.2-3.2 1.2L96 22.8l-1.2-3.2-3.2-1.2 3.2-1.2L96 14Z" fill="#ebd08e" fill-opacity=".75"/>
@@ -3969,22 +4544,37 @@ body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(23
   <div id="calDayList" style="margin-top:16px"></div>
 </div>
 
-<!-- 登录/注册（移动端底部抽屉） -->
+<!-- 登录/注册（微信号 + 4位口令快捷通道 & 老用户邮箱兼容 & 用户中心主题切换） -->
 <div id="authModal" class="modal sheet" style="display:none">
   <div class="modal-box">
     <span class="sheet-handle" aria-hidden="true"></span>
-    <h3 id="authTitle">登录</h3>
+    <h3 id="authTitle">快捷登录 / 注册</h3>
     <div id="authFormWrap">
-      <form id="authForm">
-        <div class="field"><label>邮箱</label><input id="authUser" type="email" required placeholder="请输入邮箱（注册时使用）" autocomplete="email"></div>
-        <div class="field"><label>密码</label><input id="authPass" type="password" required placeholder="至少 6 位" autocomplete="current-password"></div>
-        <button class="btn btn-block" type="button" id="authBtn">登录</button>
-      </form>
-      <p style="font-size:12px;color:var(--sub);margin-top:10px;text-align:center">注册与登录均使用邮箱，请使用真实邮箱</p>
-      <p style="font-size:12px;color:var(--danger);margin-top:8px;text-align:center" id="authTip"></p>
-      <div style="display:flex;gap:10px;margin-top:14px">
-        <button class="btn-o" style="flex:1;height:42px" type="button" id="authSwitch" onclick="toggle()">切换注册</button>
-        <button class="btn-o" style="flex:1;height:42px" type="button" onclick="closeAuth()">取消</button>
+      <div id="quickAuthWrap">
+        <form id="quickAuthForm">
+          <div class="field"><label>微信号（首次使用自动建档，并作为绑定微信）</label><input id="authQuickWx" required placeholder="例如：wx_123456" autocomplete="username"></div>
+          <div class="field"><label>4 位数字口令（换设备找回车次用，好记即可）</label><input id="authQuickPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="例如：1234" autocomplete="current-password"></div>
+          <div class="field"><label>群昵称（新用户选填，老用户可留空）</label><input id="authQuickNick" maxlength="24" placeholder="显示在车上的名字"></div>
+          <button class="btn btn-block" type="button" id="quickAuthBtn">一步登录 / 注册</button>
+        </form>
+        <p style="font-size:12px;color:var(--sub);margin-top:9px;text-align:center">无需填邮箱，10 秒即可上车或组局</p>
+        <p style="font-size:12px;color:var(--danger);margin-top:6px;text-align:center" id="quickAuthTip"></p>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn-o" style="flex:1.25;height:40px;font-size:12.5px" type="button" id="switchToEmailAuth">老用户邮箱登录</button>
+          <button class="btn-o" style="flex:.75;height:40px;font-size:12.5px" type="button" onclick="closeAuth()">取消</button>
+        </div>
+      </div>
+      <div id="emailAuthWrap" style="display:none">
+        <form id="authForm">
+          <div class="field"><label>邮箱</label><input id="authUser" type="email" required placeholder="请输入邮箱（老用户登录）" autocomplete="email"></div>
+          <div class="field"><label>密码</label><input id="authPass" type="password" required placeholder="至少 6 位" autocomplete="current-password"></div>
+          <button class="btn btn-block" type="button" id="authBtn">登录</button>
+        </form>
+        <p style="font-size:12px;color:var(--danger);margin-top:8px;text-align:center" id="authTip"></p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn-o" style="flex:1;height:40px;font-size:12.5px" type="button" id="authSwitch" onclick="toggle()">切换注册</button>
+          <button class="btn-o" style="flex:1;height:40px;font-size:12.5px" type="button" id="switchToQuickAuth">返回微信快捷登录</button>
+        </div>
       </div>
     </div>
     <div id="loggedInActions" style="display:none">
@@ -3993,7 +4583,7 @@ body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(23
         <div id="loggedInAccountName" style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--text);margin-top:2px"></div>
         <div id="loggedInAccountWx" style="font-size:12px;color:var(--text-2);margin-top:3px"></div>
       </div>
-      <button class="btn btn-block" style="margin-bottom:10px" type="button" onclick="openProfile()">用户中心（修改昵称/微信）</button>
+      <button class="btn btn-block" style="margin-bottom:10px" type="button" onclick="openProfile()">编辑昵称 / 微信号</button>
       <button class="btn-o btn-block" id="openAdminConfigBtn" style="display:none;margin-bottom:10px" type="button" onclick="openAdminConfig()">站长公告与宣传语设置</button>
       <button class="btn-o btn-block" type="button" onclick="logout()">退出登录</button>
       <button class="btn-o btn-block" style="margin-top:10px" type="button" id="authClose">关闭</button>
@@ -4355,64 +4945,143 @@ body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(23
   </div>
 </div>
 
-<!-- 发布拼车 -->
-<div id="pubModal" class="modal" style="display:none">
-  <div class="modal-box wide">
-    <div class="list-back" style="margin-bottom:14px">
-      <h3 id="pubTitle" style="margin:0">发起拼车</h3>
-      <button type="button" class="btn-o" onclick="closePub()">取消</button>
+<!-- 剧本口碑小卡片 / 避雷笔记 -->
+<div id="reviewModal" class="modal sheet" style="display:none">
+  <div class="modal-box">
+    <div class="wish-hero">
+      <span class="sheet-handle" aria-hidden="true" style="margin-bottom:10px"></span>
+      <div class="wish-hero-row">
+        <div class="wish-hero-title">
+          <span class="wish-hero-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <div>
+            <h3>剧本口碑 · 避雷笔记</h3>
+            <div class="wish-hero-sub" id="rvHeadSub">群友真实打本短评，上车前先看一眼</div>
+          </div>
+        </div>
+        <div class="wish-hero-ops">
+          <button type="button" class="btn" id="rvToggleAddBtn" style="padding:7px 14px;font-size:12.5px">+ 写评价</button>
+          <button type="button" class="btn-o" id="rvCloseBtn" style="padding:7px 12px;font-size:12.5px">关闭</button>
+        </div>
+      </div>
     </div>
-    <div class="pub-grid">
-      <div>
-        <label style="font-size:12px;color:var(--sub);font-weight:500">粘贴群消息，一键识别：</label>
-        <textarea id="pasteArea" style="margin-top:6px" placeholder="《狗岛谋杀循环》
+    <div class="wish-body-pad">
+      <div class="wish-add-box" id="rvAddBox">
+        <form id="rvForm">
+          <div class="field">
+            <label>剧本名称</label>
+            <input id="rvName" maxlength="60" placeholder="例如：底层逻辑 / 病娇男孩的精分日记">
+          </div>
+          <div class="field">
+            <label>总体评价</label>
+            <div class="rv-verdict-picks" id="rvVerdictPicks">
+              <button type="button" class="rv-v-btn on" data-v="力推">力推</button>
+              <button type="button" class="rv-v-btn" data-v="可打">可打</button>
+              <button type="button" class="rv-v-btn" data-v="避雷">避雷</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>类型标签（可多选）</label>
+            <div class="tag-picks" id="rvTagPicks">
+              <button type="button" class="tag-pick" data-tag="推理">推理</button>
+              <button type="button" class="tag-pick" data-tag="还原">还原</button>
+              <button type="button" class="tag-pick" data-tag="欢乐">欢乐</button>
+              <button type="button" class="tag-pick" data-tag="机制">机制</button>
+              <button type="button" class="tag-pick" data-tag="恐怖">恐怖</button>
+              <button type="button" class="tag-pick" data-tag="跑团">跑团</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>一句话简评（最多 120 字）</label>
+            <textarea id="rvComment" maxlength="120" rows="2" placeholder="说说核诡、体量、难度或避雷点（不剧透）"></textarea>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button type="button" class="btn" id="rvSubmitBtn" style="flex:1;height:40px;border-radius:11px">发布口碑笔记</button>
+            <button type="button" class="btn-o" id="rvCancelAddBtn" style="height:40px;border-radius:11px">收起</button>
+          </div>
+        </form>
+      </div>
+      <div class="wish-toolbar">
+        <div class="wish-toolbar-top">
+          <div class="search-wrap" id="rvSearchWrap">
+            <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <input class="search" id="rvSearchInput" placeholder="搜索剧本名、简评或评价人" oninput="onRvSearchInput()">
+            <button type="button" class="search-clear" id="rvSearchClear" aria-label="清除搜索"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="copy-scopes" id="rvVerdictTabs">
+            <button type="button" class="on" data-v="全部" onclick="setRvFilter('全部',this)">全部</button>
+            <button type="button" data-v="力推" onclick="setRvFilter('力推',this)">力推</button>
+            <button type="button" data-v="可打" onclick="setRvFilter('可打',this)">可打</button>
+            <button type="button" data-v="避雷" onclick="setRvFilter('避雷',this)">避雷</button>
+          </div>
+        </div>
+      </div>
+      <div class="wish-scroll" id="rvList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 发布拼车（移动端锁定不晃动全屏表单，顶部标题与底部发布栏固定） -->
+<div id="pubModal" class="modal" style="display:none">
+  <div class="modal-box wide pub-box">
+    <div class="pub-head">
+      <h3 id="pubTitle" style="margin:0">发起拼车</h3>
+      <button type="button" class="btn-o" onclick="closePub()" style="padding:6px 14px;font-size:13px">取消</button>
+    </div>
+    <div class="pub-scroll">
+      <div class="pub-grid">
+        <div>
+          <label style="font-size:12px;color:var(--sub);font-weight:500">粘贴群消息，一键识别：</label>
+          <textarea id="pasteArea" style="margin-top:6px" placeholder="《狗岛谋杀循环》
 开局时间：2026.09.05 14:00
 地点：炸蛋推理社
 费用：98元/位
 目前人数：5=1 陈大明
 微信：wx_123456"></textarea>
-        <button type="button" class="btn btn-block" style="margin-top:10px" onclick="smartParse()">智能识别并自动填表</button>
-      </div>
-      <form id="pubForm">
-        <div class="field"><label>剧本名称</label><input id="fName" required placeholder="例如：狗岛谋杀循环"></div>
-        <div class="field">
-          <label>开局时间</label>
+          <button type="button" class="btn btn-block" style="margin-top:10px" onclick="smartParse()">智能识别并自动填表</button>
+        </div>
+        <form id="pubForm">
+          <div class="field"><label>剧本名称</label><input id="fName" required placeholder="例如：狗岛谋杀循环"></div>
+          <div class="field">
+            <label>开局时间</label>
+            <div class="row pub-dt-row">
+              <div class="field" style="margin-bottom:0"><label>日期</label><input id="fDate" type="date" required></div>
+              <div class="field" style="margin-bottom:0"><label>时刻</label><input id="fTime" type="time" required></div>
+            </div>
+          </div>
+          <div class="field"><label>开局地点</label><input id="fLoc" required placeholder="例如：炸蛋推理社"><div class="recent-locs" id="recentLocs"></div></div>
           <div class="row">
-            <div class="field" style="margin-bottom:0"><label>日期</label><input id="fDate" type="date" required></div>
-            <div class="field" style="margin-bottom:0"><label>时刻</label><input id="fTime" type="time" required></div>
+            <div class="field"><label>总需人数</label><input id="fTotal" type="number" inputmode="numeric" required value="6" min="1"></div>
+            <div class="field"><label>当前已有</label><input id="fCur" type="number" inputmode="numeric" required placeholder="4" min="1"></div>
           </div>
-        </div>
-        <div class="field"><label>开局地点</label><input id="fLoc" required placeholder="例如：炸蛋推理社"><div class="recent-locs" id="recentLocs"></div></div>
-        <div class="row">
-          <div class="field"><label>总需人数</label><input id="fTotal" type="number" required value="6" min="1"></div>
-          <div class="field"><label>当前已有</label><input id="fCur" type="number" required placeholder="4" min="1"></div>
-        </div>
-        <div class="row">
-          <div class="field"><label>人均金额</label><input id="fPrice" placeholder="98 / AA"></div>
-          <div class="field"><label>发起人</label><input id="fHost" placeholder="选填，留空默认用户名"></div>
-        </div>
-        <div class="field">
-          <label>分类（可多选）</label>
-          <div class="tag-picks" id="tagPicks">
-            <button type="button" class="tag-pick" data-tag="推理">推理</button>
-            <button type="button" class="tag-pick" data-tag="还原">还原</button>
-            <button type="button" class="tag-pick" data-tag="欢乐">欢乐</button>
-            <button type="button" class="tag-pick" data-tag="机制">机制</button>
-            <button type="button" class="tag-pick" data-tag="恐怖">恐怖</button>
-            <button type="button" class="tag-pick" data-tag="跑团">跑团</button>
+          <div class="row">
+            <div class="field"><label>人均金额</label><input id="fPrice" placeholder="98 / AA"></div>
+            <div class="field"><label>发起人</label><input id="fHost" placeholder="选填，留空默认用户名"></div>
           </div>
-        </div>
-        <div class="field"><label>微信号（与二维码二选一）</label><input id="fWx" placeholder="例如：wx_123456，已绑定会自动带入"></div>
-        <div class="field qr-field">
-          <label>群二维码（与微信号二选一）</label>
-          <label class="qr-pick" for="fGroup">选择二维码图片</label>
-          <input type="file" id="fGroup" accept="image/*">
-          <img id="groupPreview" alt="群二维码预览">
-        </div>
-        <p id="pubErr" style="color:var(--danger);font-size:13px;min-height:18px;margin:0 0 8px"></p>
-        <button class="btn btn-block" type="button" id="pubBtn">立即发布至广场</button>
-        <p style="font-size:12px;color:var(--sub);margin-top:8px;text-align:center">总人数默认 6，可以改。开局当天 23:59 后自动删除。</p>
-      </form>
+          <div class="field">
+            <label>分类（可多选）</label>
+            <div class="tag-picks" id="tagPicks">
+              <button type="button" class="tag-pick" data-tag="推理">推理</button>
+              <button type="button" class="tag-pick" data-tag="还原">还原</button>
+              <button type="button" class="tag-pick" data-tag="欢乐">欢乐</button>
+              <button type="button" class="tag-pick" data-tag="机制">机制</button>
+              <button type="button" class="tag-pick" data-tag="恐怖">恐怖</button>
+              <button type="button" class="tag-pick" data-tag="跑团">跑团</button>
+            </div>
+          </div>
+          <div class="field"><label>微信号（与二维码二选一）</label><input id="fWx" placeholder="例如：wx_123456，已绑定会自动带入"></div>
+          <div class="field qr-field">
+            <label>群二维码（与微信号二选一）</label>
+            <label class="qr-pick" for="fGroup">选择二维码图片</label>
+            <input type="file" id="fGroup" accept="image/*">
+            <img id="groupPreview" alt="群二维码预览">
+          </div>
+          <p id="pubErr" style="color:var(--danger);font-size:13px;min-height:18px;margin:0 0 6px"></p>
+          <p style="font-size:12px;color:var(--sub);margin:4px 0 8px;text-align:center">总人数默认 6，可以改。开局当天 23:59 后自动删除。</p>
+        </form>
+      </div>
+    </div>
+    <div class="pub-foot">
+      <button class="btn btn-block" type="button" id="pubBtn">立即发布至广场</button>
     </div>
   </div>
 </div>
@@ -4876,7 +5545,7 @@ function upd(){
     if (mUserTxt) mUserTxt.innerText = '用户中心';
     if (formWrap) formWrap.style.display = 'block';
     if (loggedIn) loggedIn.style.display = 'none';
-    document.getElementById('authTitle').innerText = isReg ? '注册' : '登录';
+    document.getElementById('authTitle').innerText = authMode === 'email' ? (isReg ? '邮箱注册' : '邮箱登录') : '快捷登录 / 注册';
   }
 }
 
@@ -4998,6 +5667,7 @@ async function init(){
     loadSiteConfig();
     load(hasCache);
     loadWishlists(true);
+    loadScriptReviews(true);
 
     db.auth.onAuthStateChange((_, s) => {
       user = (s && s.user) ? s.user : null;
@@ -5139,7 +5809,10 @@ function render(){
   let list = cars;
   const showDone = page === 'my' && myTab === 'done';
   const minePage = page === 'my';
-  if (page === 'my' && !showDone) {
+  if (page === 'my' && myTab === 'fav') {
+    const favSet = getFavSet();
+    list = list.filter(c => favSet.has(String(c.id)) && !isPast(c));
+  } else if (page === 'my' && !showDone) {
     if (!user) { document.getElementById('list').innerHTML = '<div class="empty">请先登录后查看你的车次</div>'; return; }
     list = list.filter(c => myTab === 'created' ? isMyCreated(c) : isMyJoined(c));
     list = list.filter(c => !isPast(c));
@@ -5162,7 +5835,7 @@ function render(){
     el.innerHTML = renderSkeletonCards(3);
     return;
   }
-  const emptyText = showDone ? '还没有拼车记录' : page === 'my' ? '暂无进行中的车' : '暂无符合条件的未满拼车';
+  const emptyText = showDone ? '还没有拼车记录' : (page === 'my' && myTab === 'fav') ? '还没有收藏的车次，去广场点星标收藏吧' : page === 'my' ? '暂无进行中的车' : '暂无符合条件的未满拼车';
   el.innerHTML = list.length ? '' : '<div class="empty">' + emptyText + '</div>';
   list.forEach((c, cardIdx) => {
     const cid = Number(c.id);
@@ -5200,6 +5873,7 @@ function render(){
     d.innerHTML =
       '<div class="card-title">' + esc(c.script_name || '未命名')
       + (c.tags || []).map(t => '<span class="card-tag">' + esc(t) + '</span>').join('')
+      + scriptReviewChipHtml(c.script_name)
       + '</div>'
       + '<div class="card-meta">'
       + '<div class="card-row tnum"><span class="mi">' + SVG_ICO.clock + '</span><span>' + esc(formatGameTime(c) || '-') + '</span></div>'
@@ -5231,9 +5905,10 @@ function render(){
           ? '<button type="button" class="btn-o" onclick="leave(' + cid + ')">下车</button>'
           : '')
       + (page !== 'my' || myTab !== 'done'
-          ? '<button type="button" class="btn-o" style="padding:7px 12px;font-size:12px" onclick="copyCarShareLink(' + cid + ')">分享</button>'
+          ? '<button type="button" class="fav-btn' + (isCarFav(cid) ? ' on' : '') + '" onclick="toggleCarFav(' + cid + ',this)" aria-label="收藏车次" title="' + (isCarFav(cid) ? '取消收藏' : '收藏此车') + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>'
+            + '<button type="button" class="btn-o" style="padding:7px 12px;font-size:12px" onclick="copyCarShareLink(' + cid + ')">分享</button>'
           : '')
-      + (page === 'square' && need > 0 && !mine && !joined
+      + ((page === 'square' || (page === 'my' && myTab === 'fav')) && need > 0 && !mine && !joined
           ? '<button type="button" class="btn" onclick="join(' + cid + ')">上车</button>'
           : '')
       + '</div></div>';
@@ -5391,20 +6066,11 @@ function go(p){
       tabs.innerHTML =
         '<button type="button" data-tab="joined" onclick="setMyTab(\'joined\')">我上的车</button>'
         + '<button type="button" data-tab="created" onclick="setMyTab(\'created\')">我组的车<i class="tab-dot" id="createdTabDot"></i></button>'
+        + '<button type="button" data-tab="fav" onclick="setMyTab(\'fav\')">我收藏的</button>'
         + '<button type="button" data-tab="done" onclick="setMyTab(\'done\')">拼车记录</button>';
       wrap.insertBefore(tabs, wrap.firstChild);
     }
     tabs.style.display = p === 'my' ? 'flex' : 'none';
-    let profBar = document.getElementById('myProfileBar');
-    if (!profBar) {
-      profBar = document.createElement('div');
-      profBar.id = 'myProfileBar';
-      profBar.style.cssText = 'display:none;justify-content:center;gap:8px;margin:0 auto 14px;flex-wrap:wrap;';
-      profBar.innerHTML = '<button type="button" class="btn-o" style="padding:6px 14px;font-size:12.5px" onclick="openProfile()">编辑昵称 / 微信号</button>'
-        + '<button type="button" class="btn-o" style="padding:6px 14px;font-size:12.5px" onclick="openAuth()">账号设置 / 退出</button>';
-      tabs.insertAdjacentElement('afterend', profBar);
-    }
-    profBar.style.display = (p === 'my' && user) ? 'flex' : 'none';
     tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === myTab));
 
     let done = document.getElementById('donePanel');
@@ -7064,7 +7730,7 @@ function applyTheme(isDark){
     btn.title = isDark ? '切换日间纸感模式' : '切换暗夜护眼模式';
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#12110f' : '#f4f1ec');
+  if (meta) meta.setAttribute('content', isDark ? '#0a0f1c' : '#f4f1ec');
 }
 function toggleTheme(){
   const next = !document.body.classList.contains('dark');
@@ -7421,6 +8087,7 @@ document.querySelectorAll('.action,.mini-bento').forEach((card) => {
   ['joinDoneModal', closeJoinDoneModal],
   ['copyModal', closeCopyModal],
   ['wishModal', closeWishModal],
+  ['reviewModal', closeReviewModal],
   ['adminConfigModal', closeAdminConfig]
 ].forEach(([mid, fn]) => {
   const m = document.getElementById(mid);
@@ -7440,6 +8107,7 @@ document.addEventListener('keydown', (e) => {
     ['carDetailModal', closeCarDetailModal],
     ['copyModal', closeCopyModal],
     ['wishModal', closeWishModal],
+  ['reviewModal', closeReviewModal],
     ['chatModal', closeChat],
     ['adminConfigModal', closeAdminConfig],
     ['profileModal', closeProfile],
@@ -7530,7 +8198,7 @@ bindTap(document.getElementById('tarotPosterClose'), () => closeTarotPoster());
 bindTap(document.getElementById('tarotPosterDl'), () => saveTarotPosterJpg());
 bindTap(document.getElementById('carDetailClose'), () => closeCarDetailModal());
 bindTap(document.getElementById('themeToggleBtn'), () => toggleTheme());
-bindTap(document.getElementById('nyToggleBtn'), () => toggleNyFx());
+bindTap(document.getElementById('nyToggleBtn'), () => toggleFestivalTheme());
 bindTap(document.getElementById('mNavSquare'), () => go('square'));
 bindTap(document.getElementById('mNavMy'), () => go('my'));
 bindTap(document.getElementById('mNavCal'), () => go('cal'));
@@ -7743,9 +8411,395 @@ function startNyLoop(){
   nyRaf = requestAnimationFrame(tick);
 }
 
+
+// ========== 1. 微信号 + 4 位口令快捷登录/注册（兼容老邮箱） ==========
+let authMode = 'quick';
+
+function setAuthMode(mode){
+  authMode = mode === 'email' ? 'email' : 'quick';
+  const qw = document.getElementById('quickAuthWrap');
+  const ew = document.getElementById('emailAuthWrap');
+  if (qw) qw.style.display = authMode === 'quick' ? 'block' : 'none';
+  if (ew) ew.style.display = authMode === 'email' ? 'block' : 'none';
+  const qTip = document.getElementById('quickAuthTip');
+  const eTip = document.getElementById('authTip');
+  if (qTip) qTip.innerText = '';
+  if (eTip) eTip.innerText = '';
+  upd();
+}
+
+function wxToInternalEmail(wx){
+  const clean = String(wx || '').trim().toLowerCase();
+  if (/^[a-z0-9][a-z0-9._-]{1,40}$/.test(clean)) {
+    return 'wx_' + clean + '@pin.local';
+  }
+  const bytes = new TextEncoder().encode(clean);
+  const hex = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 48);
+  return 'wxh_' + hex + '@pin.local';
+}
+
+async function submitQuickAuth(){
+  const wx = (document.getElementById('authQuickWx').value || '').trim();
+  const pin4 = (document.getElementById('authQuickPin').value || '').trim();
+  const nick = (document.getElementById('authQuickNick').value || '').trim();
+  const tip = document.getElementById('quickAuthTip');
+  if (wx.length < 2) { tip.innerText = '请输入有效的微信号'; return; }
+  if (!/^\d{4}$/.test(pin4)) { tip.innerText = '请输入 4 位数字口令（例如 1234）'; return; }
+  if (!db) { tip.innerText = '页面还没连上服务器，请刷新后再试'; return; }
+  const btn = document.getElementById('quickAuthBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.innerText = '验证中…';
+  tip.innerText = '';
+
+  const email = wxToInternalEmail(wx);
+  const password = 'pin#' + pin4;
+  let signedInUser = null;
+  let isNew = false;
+
+  try {
+    // 1. 优先尝试直接登录
+    const res = await withTimeout(db.auth.signInWithPassword({ email, password }), 12000);
+    if (!res.error && res.data && res.data.session) {
+      signedInUser = res.data.session.user;
+    } else {
+      // 2. 登录未命中时，自动尝试为新用户静默建档
+      const regRes = await withTimeout(db.auth.signUp({
+        email,
+        password,
+        options: { data: { username: nick || wx, wechat: wx } }
+      }), 12000);
+      if (regRes.error) {
+        if (/already registered|already been registered/i.test(regRes.error.message || '')) {
+          tip.innerText = '这个微信号已注册过，但 4 位口令不对哦';
+        } else {
+          tip.innerText = friendlyError(regRes.error);
+        }
+      } else if (regRes.data && regRes.data.user && Array.isArray(regRes.data.user.identities) && regRes.data.user.identities.length === 0) {
+        tip.innerText = '这个微信号已注册过，但 4 位口令不对哦';
+      } else if (regRes.data && regRes.data.session) {
+        signedInUser = regRes.data.session.user;
+        isNew = true;
+      } else {
+        tip.innerText = 'Supabase 后台未关闭 Confirm email，请先在后台关闭邮箱验证开关';
+      }
+    }
+  } catch (e) {
+    tip.innerText = friendlyError(e);
+  }
+
+  btn.disabled = false;
+  btn.innerText = '一步登录 / 注册';
+  if (!signedInUser) return;
+
+  user = signedInUser;
+  user.user_metadata = user.user_metadata || {};
+  if (isNew || nick) {
+    const finalName = nick || user.user_metadata.username || wx;
+    user.user_metadata.username = finalName;
+    rememberWx(wx);
+    try {
+      await withTimeout(db.rpc('save_profile', { p_username: finalName, p_wechat: wx }), 8000);
+    } catch (e) {}
+  } else {
+    rememberWx(wx);
+    loadProfile();
+  }
+  upd();
+  closeAuth();
+  showToast(isNew ? '欢迎加入 Pin，已自动登录' : '登录成功', 1800);
+}
+
+// ========== 2. 车次收藏（纯收藏，无闹钟） ==========
+const FAV_CARS_KEY = 'PIN_FAV_CARS_V1';
+function getFavSet(){
+  try {
+    const raw = localStorage.getItem(FAV_CARS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr.map(String) : []);
+  } catch (e) { return new Set(); }
+}
+function saveFavSet(set){
+  try { localStorage.setItem(FAV_CARS_KEY, JSON.stringify([...set].slice(-80))); } catch (e) {}
+}
+function isCarFav(id){
+  return getFavSet().has(String(id));
+}
+function toggleCarFav(id, btnEl){
+  const sid = String(id);
+  const set = getFavSet();
+  const added = !set.has(sid);
+  if (added) set.add(sid);
+  else set.delete(sid);
+  saveFavSet(set);
+  if (btnEl) {
+    btnEl.classList.toggle('on', added);
+    btnEl.title = added ? '取消收藏' : '收藏此车';
+  }
+  showToast(added ? '已收藏，可在「我的 → 我收藏的」查看' : '已取消收藏', 1600);
+  if (page === 'my' && myTab === 'fav') render();
+}
+
+// ========== 3. 节日主题切换器（跨年鎏金 / 经典极简） & 用户中心昼夜切换 ==========
+let festivalTheme = 'ny2027';
+function setFestivalTheme(mode, toast){
+  festivalTheme = mode === 'classic' ? 'classic' : 'ny2027';
+  try { localStorage.setItem('PIN_FESTIVAL_THEME_V1', festivalTheme); } catch (e) {}
+  const isClassic = festivalTheme === 'classic';
+  document.body.classList.toggle('theme-classic', isClassic);
+  if (isClassic) {
+    nyFxEnabled = false;
+    stopNyLoop();
+  } else {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nyFxEnabled = !reduceMotion;
+    if (nyFxEnabled) startNyLoop();
+  }
+  const btn = document.getElementById('nyToggleBtn');
+  if (btn) {
+    btn.classList.toggle('is-off', isClassic);
+    btn.title = isClassic ? '当前：经典极简（点击切回跨年鎏金）' : '当前：跨年鎏金（点击切换经典极简）';
+  }
+  if (toast) showToast(isClassic ? '已切换：经典极简主题' : '已切换：2027 跨年鎏金主题', 1400);
+}
+function toggleFestivalTheme(){
+  setFestivalTheme(festivalTheme === 'classic' ? 'ny2027' : 'classic', true);
+}
+function initFestivalTheme(){
+  let saved = '';
+  try { saved = localStorage.getItem('PIN_FESTIVAL_THEME_V1') || ''; } catch (e) {}
+  setFestivalTheme(saved === 'classic' ? 'classic' : 'ny2027', false);
+}
+
+// ========== 4. 剧本口碑小卡片 / 避雷笔记 ==========
+let scriptReviews = [];
+let rvFilterVerdict = '全部';
+let rvLoading = false;
+let rvSelectedVerdict = '力推';
+
+function countReviewsForScript(scriptName){
+  const key = normScriptKey(scriptName);
+  if (!key) return 0;
+  return scriptReviews.filter(r => {
+    const rk = normScriptKey(r.script_name);
+    return rk && (rk === key || rk.includes(key) || key.includes(rk));
+  }).length;
+}
+function scriptReviewChipHtml(scriptName){
+  const nm = String(scriptName || '').trim();
+  if (!nm) return '';
+  const cnt = countReviewsForScript(nm);
+  return '<button type="button" class="rv-chip' + (cnt > 0 ? ' has-rv' : '') + '" data-rvname="' + esc(nm) + '" onclick="openReviewModalFor(this.dataset.rvname,event)">'
+    + (cnt > 0 ? ('口碑 ' + cnt) : '写口碑')
+    + '</button>';
+}
+function updateHomeReviewBadge(){
+  const el = document.getElementById('homeReviewBadge');
+  if (!el) return;
+  if (scriptReviews.length > 0) {
+    el.innerText = scriptReviews.length + ' 条';
+    el.classList.add('show');
+  } else {
+    el.classList.remove('show');
+  }
+}
+function openReviewModal(prefillScript){
+  const m = document.getElementById('reviewModal');
+  if (!m) return;
+  const searchInp = document.getElementById('rvSearchInput');
+  const nameInp = document.getElementById('rvName');
+  if (prefillScript) {
+    if (searchInp) searchInp.value = prefillScript;
+    if (nameInp) nameInp.value = prefillScript;
+    const wrap = document.getElementById('rvSearchWrap');
+    if (wrap) wrap.classList.add('has-val');
+  } else {
+    if (searchInp) searchInp.value = '';
+    const wrap = document.getElementById('rvSearchWrap');
+    if (wrap) wrap.classList.remove('has-val');
+  }
+  m.style.display = 'flex';
+  loadScriptReviews();
+}
+function openReviewModalFor(scriptName, ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  openReviewModal(scriptName);
+}
+function closeReviewModal(){
+  const m = document.getElementById('reviewModal');
+  if (m) m.style.display = 'none';
+}
+function toggleRvAdd(forceShow){
+  if (!user && forceShow !== false) {
+    customAlert('请先登录后再写口碑笔记', '提示', openAuth);
+    return;
+  }
+  const box = document.getElementById('rvAddBox');
+  if (!box) return;
+  const next = typeof forceShow === 'boolean' ? forceShow : !box.classList.contains('show');
+  box.classList.toggle('show', next);
+  if (next) setTimeout(() => { const el = document.getElementById('rvName'); if (el && !el.value) el.focus(); }, 60);
+}
+function onRvSearchInput(){
+  const inp = document.getElementById('rvSearchInput');
+  const wrap = document.getElementById('rvSearchWrap');
+  if (wrap && inp) wrap.classList.toggle('has-val', !!inp.value.trim());
+  renderScriptReviews();
+}
+function setRvFilter(v, el){
+  rvFilterVerdict = v;
+  document.querySelectorAll('#rvVerdictTabs button').forEach(b => b.classList.toggle('on', b === el));
+  renderScriptReviews();
+}
+async function loadScriptReviews(silent){
+  if (!db) return;
+  rvLoading = true;
+  if (!silent && !scriptReviews.length) renderScriptReviews();
+  let data, error;
+  try {
+    const res = await withTimeout(db.rpc('list_script_reviews'), 10000);
+    data = res.data;
+    error = res.error;
+  } catch (e) { error = e; }
+  rvLoading = false;
+  if (error) {
+    if (!silent) {
+      const box = document.getElementById('rvList');
+      if (box) {
+        const isNotReady = /list_script_reviews|script_reviews/i.test(error.message || '');
+        box.innerHTML = '<div class="empty" style="grid-column:1/-1;padding:36px 16px">'
+          + (isNotReady ? '口碑笔记表还未建好，请先在 Supabase SQL Editor 运行 script_reviews.sql' : esc(friendlyError(error)))
+          + '</div>';
+      }
+    }
+    return;
+  }
+  scriptReviews = Array.isArray(data) ? data : [];
+  updateHomeReviewBadge();
+  renderScriptReviews();
+  if (page === 'square') render();
+}
+async function submitScriptReview(){
+  if (!user) return openAuth();
+  if (!db) return customAlert('页面还没连上服务器，请刷新后再试');
+  const name = (document.getElementById('rvName').value || '').trim().replace(/^《|》$/g, '');
+  const comment = (document.getElementById('rvComment').value || '').trim();
+  const tags = [...document.querySelectorAll('#rvTagPicks .tag-pick.on')].map(b => b.dataset.tag);
+  if (!name) return customAlert('请填写剧本名称');
+  if (!comment) return customAlert('请写一句简评（哪怕十几个字也行）');
+  const btn = document.getElementById('rvSubmitBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.innerText = '发布中…';
+  let error;
+  try {
+    const res = await withTimeout(db.rpc('create_script_review', {
+      p_name: name,
+      p_verdict: rvSelectedVerdict,
+      p_tags: tags,
+      p_comment: comment
+    }), 10000);
+    error = res.error;
+  } catch (e) { error = e; }
+  btn.disabled = false;
+  btn.innerText = '发布口碑笔记';
+  if (error) {
+    const msg = /create_script_review|script_reviews/i.test(error.message || '')
+      ? '请先在 Supabase SQL Editor 运行 script_reviews.sql 建表后再试'
+      : friendlyError(error);
+    return customAlert(msg);
+  }
+  document.getElementById('rvComment').value = '';
+  document.querySelectorAll('#rvTagPicks .tag-pick').forEach(b => b.classList.remove('on'));
+  toggleRvAdd(false);
+  showToast('已发布口碑笔记', 1800);
+  loadScriptReviews(true);
+}
+async function deleteScriptReview(id){
+  customConfirm('确定删除这条口碑笔记吗？', async () => {
+    let error;
+    try {
+      const res = await withTimeout(db.rpc('delete_script_review', { p_id: Number(id) }), 8000);
+      error = res.error;
+    } catch (e) { error = e; }
+    if (error) return customAlert(friendlyError(error));
+    showToast('已删除', 1400);
+    loadScriptReviews(true);
+  });
+}
+function renderScriptReviews(){
+  const m = document.getElementById('reviewModal');
+  if (!m || m.style.display === 'none') return;
+  const box = document.getElementById('rvList');
+  if (!box) return;
+  if (rvLoading && !scriptReviews.length) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1;padding:36px 16px">正在加载口碑笔记…</div>';
+    return;
+  }
+  const q = ((document.getElementById('rvSearchInput') && document.getElementById('rvSearchInput').value) || '').toLowerCase().trim();
+  const list = scriptReviews.filter(r => {
+    const okV = rvFilterVerdict === '全部' || r.verdict === rvFilterVerdict;
+    const hay = ((r.script_name || '') + ' ' + (r.comment || '') + ' ' + (r.author_name || '') + ' ' + (Array.isArray(r.tags) ? r.tags.join(' ') : '')).toLowerCase();
+    return okV && (!q || hay.includes(q));
+  });
+  const sub = document.getElementById('rvHeadSub');
+  if (sub) {
+    const recN = scriptReviews.filter(r => r.verdict === '力推').length;
+    const warnN = scriptReviews.filter(r => r.verdict === '避雷').length;
+    sub.innerText = '共 ' + scriptReviews.length + ' 条口碑 · ' + recN + ' 条力推 · ' + warnN + ' 条避雷';
+  }
+  if (!list.length) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1;padding:38px 16px">'
+      + (q ? ('暂无《' + esc(q) + '》的口碑笔记，来做第一个评价的人吧') : '还没有剧本口碑笔记，来写第一条吧')
+      + '<div style="margin-top:12px"><button type="button" class="btn" onclick="toggleRvAdd(true)">+ 写一条口碑</button></div></div>';
+    return;
+  }
+  box.innerHTML = list.map((r, idx) => {
+    const rid = Number(r.id);
+    const vCls = r.verdict === '力推' ? 'v-rec' : r.verdict === '避雷' ? 'v-warn' : 'v-ok';
+    const mine = !!(user && r.creator_id && String(r.creator_id) === String(user.id));
+    const tagsHtml = (Array.isArray(r.tags) ? r.tags : []).map(t => '<span class="card-tag">' + esc(t) + '</span>').join('');
+    const dt = String(r.created_at || '').slice(0, 10);
+    return '<div class="review-card ' + vCls + '" style="animation-delay:' + Math.min(idx * 30, 180) + 'ms">'
+      + '<div class="rv-top"><span class="rv-title">《' + esc(r.script_name) + '》</span><span class="rv-badge ' + vCls + '">' + esc(r.verdict || '可打') + '</span></div>'
+      + (tagsHtml ? '<div class="wish-tags-row" style="margin-top:0">' + tagsHtml + '</div>' : '')
+      + '<div class="rv-body">' + esc(r.comment || '') + '</div>'
+      + '<div class="rv-foot"><span>' + esc(r.author_name || '玩家') + (dt ? (' · ' + esc(dt)) : '') + '</span>'
+      + (mine ? '<button type="button" class="btn-o" style="padding:2px 9px;font-size:11px" onclick="deleteScriptReview(' + rid + ')">删除</button>' : '')
+      + '</div></div>';
+  }).join('');
+}
+
+// 绑定新增事件
+bindTap(document.getElementById('quickAuthBtn'), () => submitQuickAuth());
+document.getElementById('quickAuthForm').onsubmit = (e) => { e.preventDefault(); submitQuickAuth(); };
+bindTap(document.getElementById('switchToEmailAuth'), () => setAuthMode('email'));
+bindTap(document.getElementById('switchToQuickAuth'), () => setAuthMode('quick'));
+bindTap(document.getElementById('actReviews'), () => openReviewModal(''));
+bindTap(document.getElementById('rvCloseBtn'), () => closeReviewModal());
+bindTap(document.getElementById('rvToggleAddBtn'), () => toggleRvAdd());
+bindTap(document.getElementById('rvCancelAddBtn'), () => toggleRvAdd(false));
+bindTap(document.getElementById('rvSubmitBtn'), () => submitScriptReview());
+document.getElementById('rvForm').onsubmit = (e) => { e.preventDefault(); submitScriptReview(); };
+bindTap(document.getElementById('rvSearchClear'), () => {
+  const inp = document.getElementById('rvSearchInput');
+  if (inp) { inp.value = ''; inp.focus(); }
+  onRvSearchInput();
+});
+document.getElementById('rvVerdictPicks').addEventListener('click', (e) => {
+  const btn = e.target.closest('.rv-v-btn');
+  if (!btn) return;
+  rvSelectedVerdict = btn.dataset.v || '力推';
+  document.querySelectorAll('#rvVerdictPicks .rv-v-btn').forEach(b => b.classList.toggle('on', b === btn));
+});
+document.getElementById('rvTagPicks').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tag-pick');
+  if (btn) btn.classList.toggle('on');
+});
+
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
-  initNyFx();
+  initFestivalTheme();
   syncPwaGuideVisibility();
   updateTabIndicator();
   setTimeout(updateTabIndicator, 120);
