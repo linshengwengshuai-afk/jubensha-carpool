@@ -3394,224 +3394,401 @@ body.dark .copy-mini-btn.on{
   color:#e5c98d;
 }
 
-/* ========== 方案一：经典冬日红绿圣诞主题（桌面端 + 手机端适中点缀） & 移动端底部导航栏 ========== */
+/* ========== 2027 跨年雅致鎏金主题（1:1 还原预览图 · 日间/暗夜双端精修） & 移动端底部导航栏 ========== */
 :root{
-  --xmas-red:#b9382c;
-  --xmas-green:#2b5c42;
-  --xmas-pine:#1f4833;
+  --ny-red:#b83b32;
+  --ny-gold:#cfa154;
+  --ny-gold-light:#ebd08e;
+  --ny-jade:#234f46;
 }
-#xmasSnowCanvas{
+#nySparkleCanvas{
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
   pointer-events:none;
   z-index:38;
+  opacity:.75;
+  transition:opacity .3s ease;
+}
+body.no-ny-fx #nySparkleCanvas{opacity:0;display:none}
+
+/* 顶部左右纤细鎏金回纹角饰（还原预览图轻盈线条感） */
+.ny-page-corner{
+  position:fixed;
+  width:46px;
+  height:46px;
+  pointer-events:none;
+  z-index:36;
   opacity:.82;
   transition:opacity .3s ease;
 }
-body.no-snow #xmasSnowCanvas{opacity:0;display:none}
-
-/* 顶部导航栏：经典松针红果轻挂饰（不遮挡按钮，桌面与手机同步） */
-.nav{
-  border-bottom:1px solid rgba(185,56,44,.16);
+.ny-page-corner.tl{top:calc(62px + env(safe-area-inset-top));left:14px}
+.ny-page-corner.tr{top:calc(62px + env(safe-area-inset-top));right:14px;transform:scaleX(-1)}
+.ny-page-corner.bl{bottom:14px;left:14px;transform:scaleY(-1)}
+.ny-page-corner.br{bottom:14px;right:14px;transform:scale(-1)}
+@media(max-width:699px){
+  .ny-page-corner{width:34px;height:34px;opacity:.75}
+  .ny-page-corner.tl{top:calc(48px + env(safe-area-inset-top));left:8px}
+  .ny-page-corner.tr{top:calc(48px + env(safe-area-inset-top));right:8px}
+  .ny-page-corner.bl,.ny-page-corner.br{display:none}
 }
-.xmas-garland{
+
+/* 顶部导航栏：纤细金红黛绿跨年顶线（还原预览图红金+右端黛绿细线） */
+.nav{
+  padding-top:env(safe-area-inset-top);
+  border-bottom:none;
+  box-shadow:none;
+}
+.ny-top-trim{
   position:absolute;
-  top:0;
+  bottom:0;
   left:0;
   right:0;
-  height:18px;
+  height:3px;
+  background:linear-gradient(90deg,#c94a38 0%,#d89c48 42%,#c94a38 82%,#234f46 82.1%,#234f46 100%);
   pointer-events:none;
-  overflow:hidden;
-  z-index:1;
-  opacity:.9;
-}
-.xmas-garland svg{
-  width:100%;
-  height:18px;
-  display:block;
+  z-index:5;
 }
 .nav-row{
   position:relative;
   z-index:2;
 }
-.snow-btn{
+.ny-btn{
   flex:none;
   width:34px;
   height:34px;
   border-radius:50%;
   border:1px solid var(--line);
-  background:rgba(255,255,255,.82);
-  color:var(--xmas-green);
+  background:rgba(255,255,255,.84);
+  color:var(--ny-gold);
   display:inline-flex;
   align-items:center;
   justify-content:center;
   cursor:pointer;
   transition:transform .18s var(--ease-spring),border-color .2s ease,background .2s ease,color .2s ease;
 }
-.snow-btn.is-off{
+.ny-btn.is-off{
   color:var(--sub);
-  opacity:.72;
+  opacity:.68;
 }
 @media(hover:hover){
-  .snow-btn:hover{border-color:rgba(185,56,44,.45);color:var(--xmas-red);transform:translateY(-1px)}
+  .ny-btn:hover{border-color:var(--ny-gold);color:var(--ny-red);transform:translateY(-1px)}
 }
-.snow-btn:active{transform:scale(.92)}
-body.dark .snow-btn{
-  background:rgba(38,34,29,.9);
-  border-color:rgba(216,186,124,.28);
-  color:#8ec5a6;
-}
-body.dark .snow-btn.is-off{color:var(--sub)}
+.ny-btn:active{transform:scale(.92)}
 
-/* Pin Logo 圣诞小红帽点缀 */
+/* Hero Pin Logo：左上纤细金结流苏 + P右下小金云 + Pin右下 2027 云纹牌 */
+.hero{
+  position:relative;
+  overflow:visible;
+}
 .hero-brand{
   position:relative;
+  z-index:1;
   display:inline-flex;
   align-items:center;
   justify-content:center;
 }
-.xmas-hat{
+.ny-logo-knot{
   position:absolute;
   top:-14px;
-  left:-10px;
+  left:-14px;
   width:34px;
-  height:34px;
+  height:52px;
   pointer-events:none;
-  transform:rotate(-16deg);
-  filter:drop-shadow(0 3px 6px rgba(25,24,22,.16));
   z-index:3;
 }
-@media(min-width:640px){
-  .xmas-hat{top:-16px;left:-12px;width:40px;height:40px}
+.ny-logo-cloud{
+  position:absolute;
+  left:64px;
+  bottom:-5px;
+  width:36px;
+  height:20px;
+  pointer-events:none;
+  z-index:3;
+}
+.ny-year-tag{
+  position:absolute;
+  right:-18px;
+  bottom:-14px;
+  width:78px;
+  height:28px;
+  pointer-events:none;
+  z-index:3;
+}
+@media(max-width:699px){
+  .ny-logo-knot{top:-11px;left:-11px;width:28px;height:44px}
+  .ny-logo-cloud{left:50px;bottom:-4px;width:30px;height:17px}
+  .ny-year-tag{right:-14px;bottom:-12px;width:68px;height:24px}
 }
 
-/* 首页卡片边角冬青叶红果轻点缀（克制适中） */
-.xmas-holly{
+/* 4 张 Bento 卡片：极简留白 + 仅右上角纤细金/红中国结流苏（左列金结、右列红结） */
+.action,
+.mini-bento{
+  border:1px solid rgba(230,223,213,.92);
+  box-shadow:0 3px 14px rgba(25,24,22,.04),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.ny-tr-knot{
   position:absolute;
-  width:24px;
-  height:24px;
+  top:0;
+  right:0;
+  width:58px;
+  height:58px;
   pointer-events:none;
   z-index:2;
-  opacity:.86;
 }
-.xmas-holly.tr{top:6px;right:6px}
-.xmas-holly.bl{bottom:5px;left:6px;transform:rotate(180deg)}
-.action{
-  border-color:rgba(43,92,66,.16);
-}
-.tarot-link{
-  border-color:rgba(216,186,124,.55);
-}
-.tab-indicator{
-  background:linear-gradient(90deg,var(--xmas-red) 0%,var(--xmas-green) 100%);
-}
-body.dark .tab-indicator{
-  background:linear-gradient(90deg,#d96256 0%,#6eb88f 100%);
+.mini-bento .ny-tr-knot{
+  width:46px;
+  height:46px;
 }
 
-/* 移动端顶部品牌小标（仅手机端显示，让顶栏与底栏分工清晰） */
+/* 每日塔罗暗金横幅：干净的曜石黑金底 + 右侧散落四角星芒（无杂乱大图） */
+.tarot-link{
+  border:1.2px solid rgba(216,186,124,.58);
+  background:radial-gradient(220px 100px at 88% 50%,rgba(235,208,142,.14) 0%,transparent 72%),linear-gradient(135deg,#1d1914 0%,#100e0b 100%);
+  box-shadow:0 10px 26px rgba(18,16,14,.18),inset 0 1px 0 rgba(235,208,142,.18);
+}
+.tarot-ny-stars{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+.tarot-link > *:not(.tarot-ny-stars){
+  position:relative;
+  z-index:1;
+}
+
+/* 底部免责声明：两侧极细金线 + 小金结 */
+.square-legal{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.square-legal::before,
+.square-legal::after{
+  content:'';
+  width:42px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(207,161,84,.58));
+  display:inline-block;
+}
+.square-legal::after{
+  background:linear-gradient(90deg,rgba(207,161,84,.58),transparent);
+}
+
+.tab-indicator{
+  background:linear-gradient(90deg,var(--ny-gold) 0%,var(--ny-red) 100%);
+}
+
+/* 移动端顶部极简标识 */
 .nav-mobile-brand{
   display:none;
   align-items:center;
   gap:6px;
   font-family:var(--font-serif);
-  font-size:17px;
+  font-size:15.5px;
   font-weight:700;
-  letter-spacing:.6px;
+  letter-spacing:.5px;
   color:var(--text);
   margin-right:auto;
-  padding-left:6px;
+  padding-left:4px;
 }
-.nav-mobile-brand .mini-hat{
-  width:18px;
-  height:18px;
-  display:inline-block;
-  transform:translateY(-1px) rotate(-10deg);
+.nav-mobile-pill{
+  font-family:Georgia,serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:#b83b32;
+  background:#fdf7ea;
+  border:1px solid rgba(207,161,84,.72);
+  padding:1px 6px;
+  border-radius:999px;
 }
 
-/* 移动端底部导航栏（<= 699px 将 广场 / 我的 / 日历 沉底固定） */
+/* 独立挂载在 body 下的移动端底部导航栏（广场 / 我的 / 日历 / 用户中心） */
+.mobile-tabbar{
+  display:none;
+}
+
 @media(max-width:699px){
   body{
-    padding-bottom:calc(82px + env(safe-area-inset-bottom));
+    padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  }
+  .nav{
+    background:rgba(244,241,236,.9);
   }
   .nav-row{
-    height:52px;
+    height:42px;
     padding:0 12px;
     justify-content:flex-end;
+    gap:7px;
   }
   .nav-mobile-brand{
     display:inline-flex;
   }
-  .tabbar{
+  #mainTabbar,
+  #userTag{
+    display:none !important;
+  }
+  .ny-btn,.theme-btn{
+    width:30px;
+    height:30px;
+  }
+  .hero{
+    padding:16px 12px 12px !important;
+  }
+  .pin-mark{
+    height:68px !important;
+  }
+  .hero-sub{
+    margin-top:10px;
+  }
+  .offline-pill{
+    top:calc(45px + env(safe-area-inset-top));
+  }
+  .wrap{
+    padding-bottom:92px;
+  }
+  .mobile-tabbar{
     position:fixed;
     left:0;
     right:0;
     bottom:0;
-    z-index:60;
-    background:rgba(255,255,255,.92);
+    z-index:120;
+    display:flex;
+    align-items:stretch;
+    justify-content:space-around;
+    background:rgba(255,255,255,.95);
     backdrop-filter:blur(18px) saturate(160%);
     -webkit-backdrop-filter:blur(18px) saturate(160%);
-    border-top:1px solid rgba(185,56,44,.18);
-    box-shadow:0 -4px 20px rgba(25,24,22,.07);
-    padding:4px 12px calc(4px + env(safe-area-inset-bottom));
-    justify-content:space-around;
+    border-top:1px solid rgba(207,161,84,.28);
+    box-shadow:0 -4px 20px rgba(25,24,22,.06);
+    padding:4px 6px calc(4px + env(safe-area-inset-bottom));
   }
-  body.dark .tabbar{
-    background:rgba(22,20,17,.94);
-    border-top-color:rgba(216,186,124,.22);
-    box-shadow:0 -4px 20px rgba(0,0,0,.38);
+  .mobile-tabbar button{
+    position:relative;
+    flex:1;
+    min-width:0;
+    background:none;
+    border:none;
+    color:rgba(25,24,22,.48);
+    font-size:11px;
+    font-weight:500;
+    padding:6px 2px 5px;
+    min-height:48px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    cursor:pointer;
+    transition:color .2s ease,transform .15s var(--ease-spring);
   }
-  .tabbar button{
-    max-width:none;
-    min-height:50px;
-    padding:6px 0 7px;
+  .mobile-tabbar button .ico{
+    height:19px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
   }
-  .tab-indicator{
-    top:0;
-    bottom:auto;
+  .mobile-tabbar button .m-lbl{
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .mobile-tabbar button.on{
+    color:var(--text);
+    font-weight:650;
+  }
+  .mobile-tabbar button.on::before{
+    content:'';
+    position:absolute;
+    top:-4px;
+    left:50%;
+    transform:translateX(-50%);
+    width:44px;
     height:2.5px;
+    border-radius:999px;
+    background:var(--ny-gold);
   }
-  .offline-pill{
-    top:52px;
+  .mobile-tabbar button:active{
+    transform:scale(.92);
   }
-  .wrap{
-    padding-bottom:96px;
+  .mobile-tabbar .nav-dot{
+    top:5px;
+    right:calc(50% - 16px);
   }
 }
+
+/* ========== 暗夜模式专属雅致鎏金美化（与日间同样轻盈精致） ========== */
+body.dark{
+  background:
+    radial-gradient(900px 420px at 50% -80px,rgba(207,161,84,.12) 0%,rgba(184,59,50,.07) 36%,transparent 70%),
+    linear-gradient(180deg,#151311 0%,#0f0e0c 100%);
+}
+body.dark .nav{
+  background:rgba(21,19,17,.88);
+}
+body.dark .ny-top-trim{
+  background:linear-gradient(90deg,#c94a38 0%,#ebd08e 44%,#c94a38 82%,#2e6b5e 82.1%,#2e6b5e 100%);
+  box-shadow:0 1px 10px rgba(235,208,142,.22);
+}
+body.dark .ny-btn{
+  background:rgba(38,34,29,.9);
+  border-color:rgba(235,208,142,.3);
+  color:#ebd08e;
+}
+body.dark .ny-btn.is-off{color:var(--sub)}
+body.dark .ny-page-corner{opacity:.68}
+body.dark .ny-page-corner path{stroke:#ebd08e}
+body.dark .ny-logo-cloud path{fill:rgba(235,208,142,.14);stroke:#ebd08e}
+body.dark .ny-year-tag rect{fill:#241e18;stroke:#ebd08e}
+body.dark .ny-year-tag text{fill:#f3d896}
+body.dark .ny-tr-knot .k-gold{stroke:#ebd08e;fill:#ebd08e}
+body.dark .ny-tr-knot .k-red{stroke:#e06256;fill:#e06256}
+body.dark .action,
+body.dark .mini-bento{
+  background:linear-gradient(180deg,#1e1b17 0%,#161411 100%);
+  border-color:rgba(235,208,142,.22);
+  box-shadow:0 6px 20px rgba(0,0,0,.36),inset 0 1px 0 rgba(235,208,142,.08);
+}
+body.dark .tarot-link{
+  background:radial-gradient(240px 110px at 88% 50%,rgba(235,208,142,.22) 0%,transparent 72%),linear-gradient(135deg,#2a2118 0%,#15120e 100%);
+  border-color:rgba(235,208,142,.56);
+}
+body.dark .mobile-tabbar{
+  background:rgba(21,19,17,.95);
+  border-top-color:rgba(235,208,142,.2);
+  box-shadow:0 -4px 20px rgba(0,0,0,.42);
+}
+body.dark .mobile-tabbar button{color:rgba(243,237,227,.5)}
+body.dark .mobile-tabbar button.on{color:#f3ede3}
+body.dark .mobile-tabbar button.on::before{background:#ebd08e}
+body.dark .nav-mobile-pill{background:#2a2019;color:#f3d896;border-color:rgba(235,208,142,.5)}
 
 </style>
 </head>
 <body>
-<canvas id="xmasSnowCanvas" aria-hidden="true"></canvas>
+<canvas id="nySparkleCanvas" aria-hidden="true"></canvas>
+<svg class="ny-page-corner tl" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
+<svg class="ny-page-corner tr" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
+<svg class="ny-page-corner bl" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
+<svg class="ny-page-corner br" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 2h40M2 2v40M2 10h26M10 2v26M10 10h10v10H10V10ZM2 18h8M18 2v8" stroke="#cfa154" stroke-width="1.25" stroke-linecap="square" fill="none"/></svg>
 <nav class="nav">
-  <div class="xmas-garland" aria-hidden="true">
-    <svg viewBox="0 0 1200 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 0 Q150 15 300 4 T600 4 T900 4 T1200 0" fill="none" stroke="#2b5c42" stroke-width="2.6" stroke-opacity=".58"/>
-      <path d="M0 2 Q150 12 300 2 T600 2 T900 2 T1200 2" fill="none" stroke="#1f4833" stroke-width="1.4" stroke-dasharray="4 6" stroke-opacity=".5"/>
-      <circle cx="150" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
-      <circle cx="156" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
-      <circle cx="450" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
-      <circle cx="456" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
-      <circle cx="750" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
-      <circle cx="756" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
-      <circle cx="1050" cy="10" r="2.6" fill="#b9382c" fill-opacity=".85"/>
-      <circle cx="1056" cy="9" r="2" fill="#d9534f" fill-opacity=".78"/>
-    </svg>
-  </div>
+  <div class="ny-top-trim" aria-hidden="true"></div>
   <div class="nav-row">
-    <span class="nav-mobile-brand" aria-hidden="true">
-      <svg class="mini-hat" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 22C7 12 15 6 24 8c-2 4-2 9 1 14H6Z" fill="#b9382c"/><rect x="4" y="21" width="22" height="4.5" rx="2.2" fill="#fff" stroke="#e6dfd5" stroke-width=".8"/><circle cx="25.5" cy="9.5" r="3" fill="#fff" stroke="#e6dfd5" stroke-width=".8"/></svg>
-      Pin
-    </span>
+    <span class="nav-mobile-brand" aria-hidden="true">Pin <span class="nav-mobile-pill">2027</span></span>
     <div class="tabbar" id="mainTabbar">
       <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
       <button type="button" class="on" id="navSquare"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/></svg></span>广场</button>
       <button type="button" id="navMy"><span class="nav-dot" id="navMyDot" aria-hidden="true"></span><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.5c.8-3.2 3.4-5 7-5s6.2 1.8 7 5"/></svg></span>我的</button>
       <button type="button" id="navCal"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.5v3M16 3.5v3"/></svg></span>日历</button>
     </div>
-    <button type="button" class="snow-btn" id="snowToggleBtn" aria-label="开关冬日飘雪" title="开关冬日飘雪"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/><path d="m10 4 2 2 2-2M10 20l2-2 2 2M4 10l2 2-2 2M20 10l-2 2 2 2"/></svg></button>
+    <button type="button" class="ny-btn" id="nyToggleBtn" aria-label="开关跨年星光" title="开关跨年星光"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/><path d="M19 16l.7 2L21.7 18.7l-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg></button>
     <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="切换暗夜护眼模式" title="切换暗夜护眼模式"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
     <button type="button" class="user" id="userTag"><span class="user-txt" id="userTagTxt">登录</span></button>
   </div>
@@ -3621,7 +3798,25 @@ body.dark .tab-indicator{
 <div class="home-stage" id="homeStage">
   <div class="hero">
     <h2 class="hero-brand">
-      <svg class="xmas-hat" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 27C8.5 14 19 6 31 9c-2.5 5-2.5 11 1 18H7Z" fill="#b9382c"/><path d="M11 25C12.5 16 19.5 10.5 27.5 11.2" stroke="#d9584d" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55"/><rect x="4.5" y="25.5" width="28.5" height="6" rx="3" fill="#ffffff" stroke="#e2d9cd" stroke-width="1"/><circle cx="32.5" cy="11" r="3.8" fill="#ffffff" stroke="#e2d9cd" stroke-width="1"/></svg>
+      <svg class="ny-logo-knot" viewBox="0 0 36 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="18" y1="0" x2="18" y2="8" stroke="#cfa154" stroke-width="1.3"/>
+        <polygon points="18,8 27,17 18,26 9,17" stroke="#cfa154" stroke-width="1.35" fill="#fffaf0" fill-opacity=".6"/>
+        <polygon points="18,12 23,17 18,22 13,17" stroke="#cfa154" stroke-width="1.1"/>
+        <circle cx="9" cy="17" r="2.2" stroke="#cfa154" stroke-width="1.15" fill="none"/>
+        <circle cx="27" cy="17" r="2.2" stroke="#cfa154" stroke-width="1.15" fill="none"/>
+        <line x1="18" y1="26" x2="18" y2="33" stroke="#cfa154" stroke-width="1.3"/>
+        <circle cx="18" cy="34" r="2" fill="#cfa154"/>
+        <path d="M16 36l-1.5 16M18 36v17M20 36l1.5 16" stroke="#cfa154" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <svg class="ny-logo-cloud" viewBox="0 0 40 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 18h27c3.8 0 6.5-2.2 6.5-5 0-2.6-2.1-4.8-5-4.8-.6 0-1.1.1-1.6.2C30.8 5 27.6 3 23.8 3c-4.2 0-7.7 3.1-8.2 7.2-.6-.1-1.1-.2-1.8-.2-3.4 0-6.2 2.4-6.2 5.4 0 1 .3 1.9.9 2.6Z" fill="#f7e6c4" stroke="#cfa154" stroke-width="1.3" stroke-linejoin="round"/>
+      </svg>
+      <svg class="ny-year-tag" viewBox="0 0 84 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 22h16c2 0 3.5-1.2 3.5-2.8 0-1.5-1.2-2.7-2.8-2.7-.3 0-.6 0-.9.1-.6-1.9-2.4-3.1-4.5-3.1-2.5 0-4.5 1.9-4.7 4.4-.3 0-.6-.1-1-.1-2 0-3.6 1.4-3.6 3.1 0 .4.1.8.3 1.1Z" fill="#f5e3be" stroke="#cfa154" stroke-width="1.1"/>
+        <path d="M58 14h18c2.2 0 4-1.3 4-3 0-1.6-1.3-2.9-3.1-2.9-.4 0-.7 0-1 .1-.7-2-2.6-3.3-4.9-3.3-2.7 0-4.9 2-5.1 4.7-.4 0-.7-.1-1.1-.1-2.2 0-3.9 1.5-3.9 3.3 0 .4.1.8.3 1.2Z" fill="#c94338" stroke="#b83b32" stroke-width="1"/>
+        <rect x="18" y="8" width="44" height="17" rx="4" fill="#fffaf0" stroke="#cfa154" stroke-width="1.25"/>
+        <text x="40" y="20.2" text-anchor="middle" fill="#b83b32" font-family="Georgia,serif" font-weight="700" font-size="11.5" letter-spacing="0.8">2027</text>
+      </svg>
       <img class="pin-mark" id="pinLogoImg" src="data:image/png;base64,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" alt="Pin">
     </h2>
     <div class="hero-sub">深圳推理群的专属网站</div>
@@ -3634,7 +3829,15 @@ body.dark .tab-indicator{
   <div id="nextCarBanner" class="next-banner" role="button" tabindex="0"></div>
   <div class="actions">
     <button type="button" class="action" id="actList">
-      <svg class="xmas-holly tr" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 9c3.5-3.2 8.2-3 10.5-.5-2.6 2.8-6.4 4.2-10 3.2-.6-.2-.8-2.1-.5-2.7Z" fill="#2b5c42" fill-opacity=".82"/><path d="M16 12c3.5 1.8 5.2 6.2 3.8 9.2-3.4-1.2-5.8-4.2-5.6-7.8 0-.8 1.2-1.7 1.8-1.4Z" fill="#1f4833" fill-opacity=".78"/><circle cx="14.2" cy="11.2" r="2.1" fill="#b9382c"/><circle cx="11.5" cy="13.2" r="1.8" fill="#d1493d"/><circle cx="14.6" cy="14.2" r="1.6" fill="#b9382c"/></svg>
+      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
+        <line class="k-gold" x1="38" y1="2" x2="38" y2="12" stroke="#cfa154" stroke-width="1.1"/>
+        <polygon class="k-gold" points="38,12 45,19 38,26 31,19" stroke="#cfa154" stroke-width="1.2" fill="none"/>
+        <polygon class="k-gold" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#cfa154" stroke-width="1" fill="none"/>
+        <circle class="k-gold" cx="31" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
+        <circle class="k-gold" cx="45" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
+        <path class="k-gold" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#cfa154" stroke-width="1" stroke-linecap="round"/>
+      </svg>
       <div class="action-top">
         <div class="icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
@@ -3647,7 +3850,15 @@ body.dark .tab-indicator{
       </div>
     </button>
     <button type="button" class="action" id="actPub">
-      <svg class="xmas-holly tr" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 9c3.5-3.2 8.2-3 10.5-.5-2.6 2.8-6.4 4.2-10 3.2-.6-.2-.8-2.1-.5-2.7Z" fill="#2b5c42" fill-opacity=".82"/><path d="M16 12c3.5 1.8 5.2 6.2 3.8 9.2-3.4-1.2-5.8-4.2-5.6-7.8 0-.8 1.2-1.7 1.8-1.4Z" fill="#1f4833" fill-opacity=".78"/><circle cx="14.2" cy="11.2" r="2.1" fill="#b9382c"/><circle cx="11.5" cy="13.2" r="1.8" fill="#d1493d"/><circle cx="14.6" cy="14.2" r="1.6" fill="#b9382c"/></svg>
+      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
+        <line class="k-red" x1="38" y1="2" x2="38" y2="12" stroke="#b83b32" stroke-width="1.1"/>
+        <polygon class="k-red" points="38,12 45,19 38,26 31,19" stroke="#b83b32" stroke-width="1.2" fill="none"/>
+        <polygon class="k-red" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#b83b32" stroke-width="1" fill="none"/>
+        <circle class="k-red" cx="31" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
+        <circle class="k-red" cx="45" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
+        <path class="k-red" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#b83b32" stroke-width="1" stroke-linecap="round"/>
+      </svg>
       <div class="action-top">
         <div class="icon">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -3660,6 +3871,15 @@ body.dark .tab-indicator{
       </div>
     </button>
     <button type="button" class="mini-bento" id="actCopy">
+      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
+        <line class="k-gold" x1="38" y1="2" x2="38" y2="12" stroke="#cfa154" stroke-width="1.1"/>
+        <polygon class="k-gold" points="38,12 45,19 38,26 31,19" stroke="#cfa154" stroke-width="1.2" fill="none"/>
+        <polygon class="k-gold" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#cfa154" stroke-width="1" fill="none"/>
+        <circle class="k-gold" cx="31" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
+        <circle class="k-gold" cx="45" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
+        <path class="k-gold" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#cfa154" stroke-width="1" stroke-linecap="round"/>
+      </svg>
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       </span>
@@ -3669,6 +3889,15 @@ body.dark .tab-indicator{
       </span>
     </button>
     <button type="button" class="mini-bento wish-entry" id="actWish">
+      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
+        <line class="k-red" x1="38" y1="2" x2="38" y2="12" stroke="#b83b32" stroke-width="1.1"/>
+        <polygon class="k-red" points="38,12 45,19 38,26 31,19" stroke="#b83b32" stroke-width="1.2" fill="none"/>
+        <polygon class="k-red" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#b83b32" stroke-width="1" fill="none"/>
+        <circle class="k-red" cx="31" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
+        <circle class="k-red" cx="45" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
+        <path class="k-red" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#b83b32" stroke-width="1" stroke-linecap="round"/>
+      </svg>
       <span class="mini-bento-pill" id="homeWishBadge"></span>
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.8-7 10.2-7 10.2Z"/></svg>
@@ -3679,6 +3908,14 @@ body.dark .tab-indicator{
       </span>
     </button>
     <button type="button" class="tarot-link" id="actTarot">
+      <svg class="tarot-ny-stars" viewBox="0 0 400 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M96 14l1.2 3.2 3.2 1.2-3.2 1.2L96 22.8l-1.2-3.2-3.2-1.2 3.2-1.2L96 14Z" fill="#ebd08e" fill-opacity=".75"/>
+        <path d="M342 16l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2 2.2-5.8Z" fill="#ebd08e" fill-opacity=".85"/>
+        <path d="M312 46l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6 1.6-4.2Z" fill="#ebd08e" fill-opacity=".7"/>
+        <path d="M46 52l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2 1.2-3Z" fill="#ebd08e" fill-opacity=".6"/>
+        <circle cx="290" cy="24" r="1.4" fill="#ebd08e" fill-opacity=".65"/>
+        <circle cx="364" cy="54" r="1.5" fill="#ebd08e" fill-opacity=".55"/>
+      </svg>
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
       </span>
@@ -3751,7 +3988,12 @@ body.dark .tab-indicator{
       </div>
     </div>
     <div id="loggedInActions" style="display:none">
-      <button class="btn btn-block" style="margin-bottom:10px" type="button" onclick="openProfile()">用户中心</button>
+      <div id="loggedInAccountCard" style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:left">
+        <div style="font-size:11.5px;color:var(--sub)">当前已登录</div>
+        <div id="loggedInAccountName" style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--text);margin-top:2px"></div>
+        <div id="loggedInAccountWx" style="font-size:12px;color:var(--text-2);margin-top:3px"></div>
+      </div>
+      <button class="btn btn-block" style="margin-bottom:10px" type="button" onclick="openProfile()">用户中心（修改昵称/微信）</button>
       <button class="btn-o btn-block" id="openAdminConfigBtn" style="display:none;margin-bottom:10px" type="button" onclick="openAdminConfig()">站长公告与宣传语设置</button>
       <button class="btn-o btn-block" type="button" onclick="logout()">退出登录</button>
       <button class="btn-o btn-block" style="margin-top:10px" type="button" id="authClose">关闭</button>
@@ -4175,6 +4417,12 @@ body.dark .tab-indicator{
   </div>
 </div>
 
+<nav class="mobile-tabbar" id="mobileTabbar" aria-label="底部导航">
+  <button type="button" class="on" id="mNavSquare"><span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/></svg></span><span class="m-lbl">广场</span></button>
+  <button type="button" id="mNavMy"><span class="nav-dot" id="mNavMyDot" aria-hidden="true"></span><span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M3 11.5h18"/></svg></span><span class="m-lbl">我的</span></button>
+  <button type="button" id="mNavCal"><span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.5v3M16 3.5v3"/></svg></span><span class="m-lbl">日历</span></button>
+  <button type="button" id="mNavUser"><span class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 19.5c.8-3.2 3.4-5 7-5s6.2 1.8 7 5"/></svg></span><span class="m-lbl" id="mNavUserTxt">用户中心</span></button>
+</nav>
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
@@ -4610,13 +4858,22 @@ function upd(){
   const txt = document.getElementById('userTagTxt');
   const formWrap = document.getElementById('authFormWrap');
   const loggedIn = document.getElementById('loggedInActions');
+  const mUserTxt = document.getElementById('mNavUserTxt');
   if (user) {
-    if (txt) txt.innerText = user.user_metadata?.username || user.email?.split('@')[0] || '已登录';
+    const uname = user.user_metadata?.username || user.email?.split('@')[0] || '已登录';
+    const uwx = getMyWx();
+    if (txt) txt.innerText = uname;
+    if (mUserTxt) mUserTxt.innerText = '用户中心';
+    const accName = document.getElementById('loggedInAccountName');
+    const accWx = document.getElementById('loggedInAccountWx');
+    if (accName) accName.innerText = uname + (user.email ? ' · ' + user.email : '');
+    if (accWx) accWx.innerText = uwx ? ('微信号：' + uwx) : '微信号：未绑定（可在用户中心填写）';
     if (formWrap) formWrap.style.display = 'none';
     if (loggedIn) loggedIn.style.display = 'block';
-    document.getElementById('authTitle').innerText = '账户';
+    document.getElementById('authTitle').innerText = '用户中心';
   } else {
     if (txt) txt.innerText = '登录';
+    if (mUserTxt) mUserTxt.innerText = '用户中心';
     if (formWrap) formWrap.style.display = 'block';
     if (loggedIn) loggedIn.style.display = 'none';
     document.getElementById('authTitle').innerText = isReg ? '注册' : '登录';
@@ -5105,6 +5362,12 @@ function go(p){
     document.getElementById('navSquare').classList.toggle('on', p === 'square');
     document.getElementById('navMy').classList.toggle('on', p === 'my');
     document.getElementById('navCal').classList.toggle('on', p === 'cal');
+    const ms = document.getElementById('mNavSquare');
+    const mm = document.getElementById('mNavMy');
+    const mc = document.getElementById('mNavCal');
+    if (ms) ms.classList.toggle('on', p === 'square');
+    if (mm) mm.classList.toggle('on', p === 'my');
+    if (mc) mc.classList.toggle('on', p === 'cal');
     const calOn = p === 'cal';
     const browsing = p === 'square';
     document.getElementById('listSection').style.display = (p === 'my') ? 'block' : 'none';
@@ -5132,6 +5395,16 @@ function go(p){
       wrap.insertBefore(tabs, wrap.firstChild);
     }
     tabs.style.display = p === 'my' ? 'flex' : 'none';
+    let profBar = document.getElementById('myProfileBar');
+    if (!profBar) {
+      profBar = document.createElement('div');
+      profBar.id = 'myProfileBar';
+      profBar.style.cssText = 'display:none;justify-content:center;gap:8px;margin:0 auto 14px;flex-wrap:wrap;';
+      profBar.innerHTML = '<button type="button" class="btn-o" style="padding:6px 14px;font-size:12.5px" onclick="openProfile()">编辑昵称 / 微信号</button>'
+        + '<button type="button" class="btn-o" style="padding:6px 14px;font-size:12.5px" onclick="openAuth()">账号设置 / 退出</button>';
+      tabs.insertAdjacentElement('afterend', profBar);
+    }
+    profBar.style.display = (p === 'my' && user) ? 'flex' : 'none';
     tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === myTab));
 
     let done = document.getElementById('donePanel');
@@ -6444,8 +6717,10 @@ function carMemberSig(c){
 function setHostUnreadUi(hasUnread){
   const d1 = document.getElementById('navMyDot');
   const d2 = document.getElementById('createdTabDot');
+  const d3 = document.getElementById('mNavMyDot');
   if (d1) d1.classList.toggle('show', !!hasUnread);
   if (d2) d2.classList.toggle('show', !!hasUnread);
+  if (d3) d3.classList.toggle('show', !!hasUnread);
 }
 function markHostCarsSeen(){
   if (!user || !user.id) return;
@@ -7255,7 +7530,11 @@ bindTap(document.getElementById('tarotPosterClose'), () => closeTarotPoster());
 bindTap(document.getElementById('tarotPosterDl'), () => saveTarotPosterJpg());
 bindTap(document.getElementById('carDetailClose'), () => closeCarDetailModal());
 bindTap(document.getElementById('themeToggleBtn'), () => toggleTheme());
-bindTap(document.getElementById('snowToggleBtn'), () => toggleSnow());
+bindTap(document.getElementById('nyToggleBtn'), () => toggleNyFx());
+bindTap(document.getElementById('mNavSquare'), () => go('square'));
+bindTap(document.getElementById('mNavMy'), () => go('my'));
+bindTap(document.getElementById('mNavCal'), () => go('cal'));
+bindTap(document.getElementById('mNavUser'), () => openAuth());
 bindTap(document.getElementById('qrCloseBtn'), () => closeQr());
 bindTap(document.getElementById('navModalClose'), () => closeNavModal());
 bindTap(document.getElementById('jdCloseBtn'), () => closeJoinDoneModal());
@@ -7348,48 +7627,48 @@ window.addEventListener('offline', () => {
 });
 
 
-// ========== 经典冬日红绿：可开关轻柔飘雪（60fps 极轻 Canvas） ==========
-let snowEnabled = true;
-let snowRaf = null;
-let snowFlakes = [];
+// ========== 2027 跨年鎏金星屑：可开关轻柔飘落（60fps 极轻 Canvas，桌面+手机同步） ==========
+let nyFxEnabled = true;
+let nyRaf = null;
+let nyParticles = [];
 
-function initSnow(){
+function initNyFx(){
   let saved = '';
-  try { saved = localStorage.getItem('PIN_XMAS_SNOW') || ''; } catch (e) {}
+  try { saved = localStorage.getItem('PIN_NY_FX_2027') || ''; } catch (e) {}
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  snowEnabled = saved ? (saved === '1') : !reduceMotion;
-  applySnowState(false);
+  nyFxEnabled = saved ? (saved === '1') : !reduceMotion;
+  applyNyFxState(false);
 }
 
-function toggleSnow(){
-  snowEnabled = !snowEnabled;
-  try { localStorage.setItem('PIN_XMAS_SNOW', snowEnabled ? '1' : '0'); } catch (e) {}
-  applySnowState(true);
+function toggleNyFx(){
+  nyFxEnabled = !nyFxEnabled;
+  try { localStorage.setItem('PIN_NY_FX_2027', nyFxEnabled ? '1' : '0'); } catch (e) {}
+  applyNyFxState(true);
 }
 
-function applySnowState(toast){
-  document.body.classList.toggle('no-snow', !snowEnabled);
-  const btn = document.getElementById('snowToggleBtn');
+function applyNyFxState(toast){
+  document.body.classList.toggle('no-ny-fx', !nyFxEnabled);
+  const btn = document.getElementById('nyToggleBtn');
   if (btn) {
-    btn.classList.toggle('is-off', !snowEnabled);
-    btn.title = snowEnabled ? '关闭冬日飘雪' : '开启冬日飘雪';
+    btn.classList.toggle('is-off', !nyFxEnabled);
+    btn.title = nyFxEnabled ? '关闭跨年星光' : '开启跨年星光';
   }
-  if (snowEnabled) startSnowLoop();
-  else stopSnowLoop();
-  if (toast) showToast(snowEnabled ? '已开启冬日飘雪' : '已关闭冬日飘雪', 1300);
+  if (nyFxEnabled) startNyLoop();
+  else stopNyLoop();
+  if (toast) showToast(nyFxEnabled ? '已开启 2027 跨年星光' : '已关闭跨年星光', 1300);
 }
 
-function stopSnowLoop(){
-  if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
-  const cvs = document.getElementById('xmasSnowCanvas');
+function stopNyLoop(){
+  if (nyRaf) { cancelAnimationFrame(nyRaf); nyRaf = null; }
+  const cvs = document.getElementById('nySparkleCanvas');
   if (cvs) {
     const ctx = cvs.getContext('2d');
     if (ctx) ctx.clearRect(0, 0, cvs.width, cvs.height);
   }
 }
 
-function startSnowLoop(){
-  const cvs = document.getElementById('xmasSnowCanvas');
+function startNyLoop(){
+  const cvs = document.getElementById('nySparkleCanvas');
   if (!cvs) return;
   const ctx = cvs.getContext('2d');
   if (!ctx) return;
@@ -7402,46 +7681,71 @@ function startSnowLoop(){
     cvs._boundResize = true;
     window.addEventListener('resize', resize);
   }
-  const count = window.innerWidth < 700 ? 22 : 36;
-  if (snowFlakes.length !== count) {
-    snowFlakes = Array.from({ length: count }, () => ({
+  const count = window.innerWidth < 700 ? 24 : 42;
+  if (nyParticles.length !== count) {
+    nyParticles = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * cvs.width,
       y: Math.random() * cvs.height,
-      r: 1.4 + Math.random() * 2.2,
-      vy: 0.35 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.3,
+      s: 2 + Math.random() * 2.6,
+      vy: 0.25 + Math.random() * 0.42,
+      vx: (Math.random() - 0.5) * 0.24,
+      rot: Math.random() * Math.PI,
+      vrot: (Math.random() - 0.5) * 0.03,
       a: 0.35 + Math.random() * 0.45,
-      wobble: Math.random() * Math.PI * 2
+      wobble: Math.random() * Math.PI * 2,
+      isRed: idx % 5 === 0
     }));
   }
-  if (snowRaf) cancelAnimationFrame(snowRaf);
+  if (nyRaf) cancelAnimationFrame(nyRaf);
   const tick = () => {
-    if (!snowEnabled) return;
+    if (!nyFxEnabled) return;
     ctx.clearRect(0, 0, cvs.width, cvs.height);
     const isDark = document.body.classList.contains('dark');
-    ctx.fillStyle = isDark ? 'rgba(245,239,228,0.75)' : 'rgba(255,255,255,0.92)';
-    for (let i = 0; i < snowFlakes.length; i++) {
-      const f = snowFlakes[i];
-      f.wobble += 0.015;
-      f.y += f.vy;
-      f.x += f.vx + Math.sin(f.wobble) * 0.28;
-      if (f.y > cvs.height + 8) { f.y = -8; f.x = Math.random() * cvs.width; }
-      if (f.x > cvs.width + 8) f.x = -8;
-      if (f.x < -8) f.x = cvs.width + 8;
-      ctx.globalAlpha = f.a;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
+    for (let i = 0; i < nyParticles.length; i++) {
+      const p = nyParticles[i];
+      p.wobble += 0.016;
+      p.rot += p.vrot;
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(p.wobble) * 0.22;
+      if (p.y > cvs.height + 10) { p.y = -10; p.x = Math.random() * cvs.width; }
+      if (p.x > cvs.width + 10) p.x = -10;
+      if (p.x < -10) p.x = cvs.width + 10;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle = p.isRed
+        ? (isDark ? 'rgba(224,108,96,0.75)' : 'rgba(184,59,50,0.52)')
+        : (isDark ? 'rgba(231,200,131,0.82)' : 'rgba(201,154,73,0.68)');
+      if (i % 3 === 0) {
+        const r = p.s * 1.45;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(0, -p.s * 1.25);
+        ctx.lineTo(p.s * 0.75, 0);
+        ctx.lineTo(0, p.s * 1.25);
+        ctx.lineTo(-p.s * 0.75, 0);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
-    snowRaf = requestAnimationFrame(tick);
+    nyRaf = requestAnimationFrame(tick);
   };
-  snowRaf = requestAnimationFrame(tick);
+  nyRaf = requestAnimationFrame(tick);
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
-  initSnow();
+  initNyFx();
   syncPwaGuideVisibility();
   updateTabIndicator();
   setTimeout(updateTabIndicator, 120);
