@@ -4515,6 +4515,69 @@ body.theme-classic .site-notice{
   border-color:var(--line);
 }
 
+
+/* ========== v14 日历可编辑日程 + 精致盘长中国结 ========== */
+.ny-logo-knot{
+  width:40px;
+  height:66px;
+  top:-16px;
+  left:-20px;
+  transform-origin:50% 4px;
+  animation:nyKnotSway 4.2s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes nyKnotSway{
+  0%,100%{transform:rotate(-3.2deg)}
+  50%{transform:rotate(3.6deg)}
+}
+.ny-tr-knot{width:64px;height:70px}
+@media(max-width:699px){
+  .ny-logo-knot{width:32px;height:54px;top:-12px;left:-14px}
+  .ny-tr-knot{width:54px;height:60px}
+}
+body.dark .ny-logo-knot path,
+body.dark .ny-logo-knot circle{stroke:#e2c488}
+body.dark .ny-tr-knot .k-gold{stroke:#e2c488}
+body.dark .ny-tr-knot .k-red{stroke:#fb7185}
+
+.cal-day-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.cal-day-bar-title{
+  font-family:var(--font-serif);
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.cal-custom-badge{
+  display:inline-block;
+  font-family:var(--font-sans);
+  font-size:10px;
+  font-weight:600;
+  color:var(--gold-deep);
+  background:var(--gold-soft);
+  border:1px solid rgba(184,149,88,.36);
+  padding:1.5px 7px;
+  border-radius:999px;
+  margin-left:6px;
+  vertical-align:middle;
+}
+.cal-card-ops{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:9px;
+}
+.cal-card-ops button{
+  padding:4px 11px;
+  font-size:11.5px;
+}
+
 </style>
 </head>
 <body>
@@ -4541,15 +4604,18 @@ body.theme-classic .site-notice{
 <div class="home-stage" id="homeStage">
   <div class="hero">
     <h2 class="hero-brand">
-      <svg class="ny-logo-knot" viewBox="0 0 36 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line x1="18" y1="0" x2="18" y2="8" stroke="#cfa154" stroke-width="1.3"/>
-        <polygon points="18,8 27,17 18,26 9,17" stroke="#cfa154" stroke-width="1.35" fill="#fffaf0" fill-opacity=".6"/>
-        <polygon points="18,12 23,17 18,22 13,17" stroke="#cfa154" stroke-width="1.1"/>
-        <circle cx="9" cy="17" r="2.2" stroke="#cfa154" stroke-width="1.15" fill="none"/>
-        <circle cx="27" cy="17" r="2.2" stroke="#cfa154" stroke-width="1.15" fill="none"/>
-        <line x1="18" y1="26" x2="18" y2="33" stroke="#cfa154" stroke-width="1.3"/>
-        <circle cx="18" cy="34" r="2" fill="#cfa154"/>
-        <path d="M16 36l-1.5 16M18 36v17M20 36l1.5 16" stroke="#cfa154" stroke-width="1.2" stroke-linecap="round"/>
+      <svg class="ny-logo-knot" viewBox="0 0 44 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 1c-2.5 0-4.2 1.8-4.2 4 0 2 1.6 3.5 4.2 5.2 2.6-1.7 4.2-3.2 4.2-5.2 0-2.2-1.7-4-4.2-4Z" stroke="#cfa154" stroke-width="1.35" stroke-linejoin="round"/>
+        <circle cx="22" cy="11.5" r="2.2" fill="#fffaf0" stroke="#cfa154" stroke-width="1.2"/>
+        <path d="M11.5 20.5c-3.2-1.6-6.2.4-5.2 3.4.7 2.2 3.4 2.8 5.4 1.6M32.5 20.5c3.2-1.6 6.2.4 5.2 3.4-.7 2.2-3.4 2.8-5.4 1.6" stroke="#cfa154" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M11.5 29.5c-3.2 1.6-6.2-.4-5.2-3.4.7-2.2 3.4-2.8 5.4-1.6M32.5 29.5c3.2 1.6 6.2-.4 5.2-3.4-.7-2.2-3.4-2.8-5.4-1.6" stroke="#cfa154" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M22 14l11.5 11L22 36 10.5 25 22 14Z" fill="#fffaf0" fill-opacity=".75" stroke="#cfa154" stroke-width="1.45" stroke-linejoin="round"/>
+        <path d="M16.2 19.5l11.6 11M27.8 19.5l-11.6 11M18.8 17l8.4 8-8.4 8M25.2 17l-8.4 8 8.4 8" stroke="#cfa154" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="22" cy="25" r="1.8" fill="#b83b32"/>
+        <path d="M22 36v5" stroke="#cfa154" stroke-width="1.4"/>
+        <rect x="19" y="41" width="6" height="4.2" rx="1.8" fill="#cfa154"/>
+        <circle cx="22" cy="46.6" r="1.7" fill="#b83b32"/>
+        <path d="M19.8 48.2c-1 8-2.2 16-3.2 24M21.2 48.4c-.4 8.5-.9 17-1.2 25.4M22.8 48.4c.4 8.5.9 17 1.2 25.4M24.2 48.2c1 8 2.2 16 3.2 24" stroke="#cfa154" stroke-width="1.15" stroke-linecap="round" stroke-opacity=".9"/>
       </svg>
       <svg class="ny-logo-cloud" viewBox="0 0 40 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M5 18h27c3.8 0 6.5-2.2 6.5-5 0-2.6-2.1-4.8-5-4.8-.6 0-1.1.1-1.6.2C30.8 5 27.6 3 23.8 3c-4.2 0-7.7 3.1-8.2 7.2-.6-.1-1.1-.2-1.8-.2-3.4 0-6.2 2.4-6.2 5.4 0 1 .3 1.9.9 2.6Z" fill="#f7e6c4" stroke="#cfa154" stroke-width="1.3" stroke-linejoin="round"/>
@@ -4572,14 +4638,17 @@ body.theme-classic .site-notice{
   <div id="nextCarBanner" class="next-banner" role="button" tabindex="0"></div>
   <div class="actions">
     <button type="button" class="action" id="actList">
-      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
-        <line class="k-gold" x1="38" y1="2" x2="38" y2="12" stroke="#cfa154" stroke-width="1.1"/>
-        <polygon class="k-gold" points="38,12 45,19 38,26 31,19" stroke="#cfa154" stroke-width="1.2" fill="none"/>
-        <polygon class="k-gold" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#cfa154" stroke-width="1" fill="none"/>
-        <circle class="k-gold" cx="31" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
-        <circle class="k-gold" cx="45" cy="19" r="1.8" stroke="#cfa154" stroke-width="1" fill="none"/>
-        <path class="k-gold" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#cfa154" stroke-width="1" stroke-linecap="round"/>
+      <svg class="ny-tr-knot" viewBox="0 0 68 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="k-gold" d="M6 10h52M16 14h34M58 10v44M54 18v26" stroke="#cfa154" stroke-width="1" stroke-opacity=".55" fill="none"/>
+        <path class="k-gold" d="M40 3c-2.2 0-3.6 1.5-3.6 3.4 0 1.7 1.4 3 3.6 4.4 2.2-1.4 3.6-2.7 3.6-4.4 0-1.9-1.4-3.4-3.6-3.4Z" stroke="#cfa154" stroke-width="1.2"/>
+        <path class="k-gold" d="M30.5 19.5c-2.8-1.4-5.2.3-4.4 2.9.6 1.9 2.9 2.4 4.6 1.3M49.5 19.5c2.8-1.4 5.2.3 4.4 2.9-.6 1.9-2.9 2.4-4.6 1.3" stroke="#cfa154" stroke-width="1.15" stroke-linecap="round"/>
+        <path class="k-gold" d="M30.5 27.5c-2.8 1.4-5.2-.3-4.4-2.9.6-1.9 2.9-2.4 4.6-1.3M49.5 27.5c2.8 1.4 5.2-.3 4.4-2.9-.6-1.9-2.9-2.4-4.6-1.3" stroke="#cfa154" stroke-width="1.15" stroke-linecap="round"/>
+        <path class="k-gold" d="M40 13.5l10 10-10 10-10-10 10-10Z" fill="#fffaf0" fill-opacity=".65" stroke="#cfa154" stroke-width="1.3" stroke-linejoin="round"/>
+        <path class="k-gold" d="M35 18.5l10 10M45 18.5l-10 10M37.4 16.2l7.2 7.3-7.2 7.3M42.6 16.2l-7.2 7.3 7.2 7.3" stroke="#cfa154" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="k-gold" cx="40" cy="23.5" r="1.5" fill="#cfa154"/>
+        <path class="k-gold" d="M40 33.5v4.5" stroke="#cfa154" stroke-width="1.25"/>
+        <rect class="k-gold" x="37.4" y="38" width="5.2" height="3.6" rx="1.6" fill="#cfa154"/>
+        <path class="k-gold" d="M38.2 42.2c-.8 7.5-1.8 14.5-2.6 21M39.4 42.4c-.3 8-.6 15.2-.8 22.4M40.6 42.4c.3 8 .6 15.2.8 22.4M41.8 42.2c.8 7.5 1.8 14.5 2.6 21" stroke="#cfa154" stroke-width="1.05" stroke-linecap="round" stroke-opacity=".88"/>
       </svg>
       <div class="action-top">
         <div class="icon">
@@ -4592,14 +4661,17 @@ body.theme-classic .site-notice{
       </div>
     </button>
     <button type="button" class="action" id="actPub">
-      <svg class="ny-tr-knot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path class="k-gold" d="M8 10h42M16 14h26M50 10v38M46 18v22" stroke="#cfa154" stroke-width="1" stroke-opacity=".7" fill="none"/>
-        <line class="k-red" x1="38" y1="2" x2="38" y2="12" stroke="#b83b32" stroke-width="1.1"/>
-        <polygon class="k-red" points="38,12 45,19 38,26 31,19" stroke="#b83b32" stroke-width="1.2" fill="none"/>
-        <polygon class="k-red" points="38,15.5 41.5,19 38,22.5 34.5,19" stroke="#b83b32" stroke-width="1" fill="none"/>
-        <circle class="k-red" cx="31" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
-        <circle class="k-red" cx="45" cy="19" r="1.8" stroke="#b83b32" stroke-width="1" fill="none"/>
-        <path class="k-red" d="M36.5 27v11M38 27v13M39.5 27v11" stroke="#b83b32" stroke-width="1" stroke-linecap="round"/>
+      <svg class="ny-tr-knot" viewBox="0 0 68 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="k-gold" d="M6 10h52M16 14h34M58 10v44M54 18v26" stroke="#cfa154" stroke-width="1" stroke-opacity=".55" fill="none"/>
+        <path class="k-red" d="M40 3c-2.2 0-3.6 1.5-3.6 3.4 0 1.7 1.4 3 3.6 4.4 2.2-1.4 3.6-2.7 3.6-4.4 0-1.9-1.4-3.4-3.6-3.4Z" stroke="#b83b32" stroke-width="1.2"/>
+        <path class="k-red" d="M30.5 19.5c-2.8-1.4-5.2.3-4.4 2.9.6 1.9 2.9 2.4 4.6 1.3M49.5 19.5c2.8-1.4 5.2.3 4.4 2.9-.6 1.9-2.9 2.4-4.6 1.3" stroke="#b83b32" stroke-width="1.15" stroke-linecap="round"/>
+        <path class="k-red" d="M30.5 27.5c-2.8 1.4-5.2-.3-4.4-2.9.6-1.9 2.9-2.4 4.6-1.3M49.5 27.5c2.8 1.4 5.2-.3 4.4-2.9-.6-1.9-2.9-2.4-4.6-1.3" stroke="#b83b32" stroke-width="1.15" stroke-linecap="round"/>
+        <path class="k-red" d="M40 13.5l10 10-10 10-10-10 10-10Z" fill="#fffaf0" fill-opacity=".65" stroke="#b83b32" stroke-width="1.3" stroke-linejoin="round"/>
+        <path class="k-red" d="M35 18.5l10 10M45 18.5l-10 10M37.4 16.2l7.2 7.3-7.2 7.3M42.6 16.2l-7.2 7.3 7.2 7.3" stroke="#b83b32" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="k-gold" cx="40" cy="23.5" r="1.6" fill="#cfa154"/>
+        <path class="k-red" d="M40 33.5v4.5" stroke="#b83b32" stroke-width="1.25"/>
+        <rect class="k-gold" x="37.4" y="38" width="5.2" height="3.6" rx="1.6" fill="#cfa154"/>
+        <path class="k-red" d="M38.2 42.2c-.8 7.5-1.8 14.5-2.6 21M39.4 42.4c-.3 8-.6 15.2-.8 22.4M40.6 42.4c.3 8 .6 15.2.8 22.4M41.8 42.2c.8 7.5 1.8 14.5 2.6 21" stroke="#b83b32" stroke-width="1.05" stroke-linecap="round" stroke-opacity=".88"/>
       </svg>
       <div class="action-top">
         <div class="icon">
@@ -5168,6 +5240,27 @@ body.theme-classic .site-notice{
       </div>
       <div class="wish-scroll" id="rvList"></div>
     </div>
+  </div>
+</div>
+
+<!-- 日历个人日程编辑弹窗 -->
+<div id="calEditModal" class="modal sheet" style="display:none">
+  <div class="modal-box" style="max-width:410px">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="list-back">
+      <h3 id="calEditTitle" style="margin:0">添加日历日程</h3>
+      <button type="button" class="btn-o" id="calEditClose">关闭</button>
+    </div>
+    <form id="calEditForm">
+      <div class="field"><label>日期</label><input id="calEvDate" type="date" required></div>
+      <div class="field"><label>剧本名 / 事项</label><input id="calEvTitle" maxlength="60" required placeholder="例如：狗岛结束之后约饭"></div>
+      <div class="row">
+        <div class="field"><label>时间（选填）</label><input id="calEvTime" type="time"></div>
+        <div class="field"><label>地点 / 门店（选填）</label><input id="calEvLoc" maxlength="40" placeholder="例如：炸蛋推理社"></div>
+      </div>
+      <div class="field"><label>备注（选填）</label><input id="calEvNote" maxlength="100" placeholder="例如：车头蛋蛋带奶茶"></div>
+      <button class="btn btn-block" type="button" id="calEditSave">保存日程</button>
+    </form>
   </div>
 </div>
 
@@ -6861,6 +6954,84 @@ function pickCalDay(day) {
   calDay = day;
   renderCal();
 }
+function calEventsKey(){
+  return 'PIN_CAL_EVENTS_V1_' + (user && user.id ? user.id : 'guest');
+}
+function loadCalEvents(){
+  try {
+    const raw = localStorage.getItem(calEventsKey());
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveCalEvents(arr){
+  try { localStorage.setItem(calEventsKey(), JSON.stringify(arr)); } catch (e) {}
+}
+
+let editingCalEvId = null;
+function openCalEdit(dayKey, evId){
+  const m = document.getElementById('calEditModal');
+  if (!m) return;
+  editingCalEvId = evId ? String(evId) : null;
+  const form = document.getElementById('calEditForm');
+  if (form) form.reset();
+  const targetDay = dayKey || calDay || hkToday();
+  document.getElementById('calEvDate').value = targetDay;
+  if (editingCalEvId) {
+    const ev = loadCalEvents().find(x => String(x.id) === editingCalEvId);
+    if (ev) {
+      document.getElementById('calEditTitle').innerText = '编辑日程';
+      document.getElementById('calEvDate').value = ev.date || targetDay;
+      document.getElementById('calEvTitle').value = ev.title || '';
+      document.getElementById('calEvTime').value = ev.time || '';
+      document.getElementById('calEvLoc').value = ev.loc || '';
+      document.getElementById('calEvNote').value = ev.note || '';
+    }
+  } else {
+    document.getElementById('calEditTitle').innerText = '添加日历日程';
+  }
+  m.style.display = 'flex';
+  setTimeout(() => { const el = document.getElementById('calEvTitle'); if (el) el.focus(); }, 60);
+}
+function closeCalEdit(){
+  const m = document.getElementById('calEditModal');
+  if (m) m.style.display = 'none';
+  editingCalEvId = null;
+}
+function saveCalEdit(){
+  const date = (document.getElementById('calEvDate').value || '').trim();
+  const title = (document.getElementById('calEvTitle').value || '').trim();
+  const time = (document.getElementById('calEvTime').value || '').trim();
+  const loc = (document.getElementById('calEvLoc').value || '').trim();
+  const note = (document.getElementById('calEvNote').value || '').trim();
+  if (!date) return customAlert('请选择日期');
+  if (!title) return customAlert('请填写剧本名或事项');
+  const arr = loadCalEvents();
+  if (editingCalEvId) {
+    const idx = arr.findIndex(x => String(x.id) === editingCalEvId);
+    if (idx >= 0) {
+      arr[idx] = Object.assign({}, arr[idx], { date, title, time, loc, note });
+    }
+  } else {
+    arr.push({ id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), date, title, time, loc, note });
+  }
+  saveCalEvents(arr);
+  calDay = date;
+  const dm = date.match(/^(\d{4})-(\d{2})-/);
+  if (dm) { calYear = +dm[1]; calMonth = +dm[2]; }
+  closeCalEdit();
+  renderCal();
+  showToast(editingCalEvId ? '日程已更新' : '已添加到日历', 1500);
+}
+function deleteCalEv(evId){
+  customConfirm('确定删除这条日程？', () => {
+    const arr = loadCalEvents().filter(x => String(x.id) !== String(evId));
+    saveCalEvents(arr);
+    renderCal();
+    showToast('已删除日程', 1400);
+  });
+}
+
 function renderCal() {
   const today = hkToday();
   if (!calYear) {
@@ -6875,10 +7046,15 @@ function renderCal() {
     if (!user || (!isMyCreated(c) && !isMyJoined(c))) return;
     const key = carDateKey(c);
     if (!key.startsWith(prefix)) return;
-    (byDay[key] = byDay[key] || []).push(c);
+    (byDay[key] = byDay[key] || []).push({ kind: 'car', clock: carClock(c), data: c });
+  });
+  loadCalEvents().forEach((ev) => {
+    const key = String(ev.date || '');
+    if (!key.startsWith(prefix)) return;
+    (byDay[key] = byDay[key] || []).push({ kind: 'custom', clock: ev.time || '', data: ev });
   });
 
-  // 仅当今天确实有本时才自动选中今天；否则保持未选中，绝不让空日期亮起来
+  // 仅当今天确实有本或日程时才自动选中今天；否则保持未选中
   if (!calHasAutoInit) {
     calHasAutoInit = true;
     calDay = (byDay[today] && byDay[today].length) ? today : '';
@@ -6896,7 +7072,7 @@ function renderCal() {
     const cls = 'cal-cell' + (n ? ' has' : '') + (key === calDay ? ' on' : '') + (isToday ? ' today' : '');
     let inner = '<span class="n">' + d + '</span>';
     if (n) {
-      inner += (isToday ? '<span class="t-corner">今</span>' : '') + '<span class="d">' + n + '本</span>';
+      inner += (isToday ? '<span class="t-corner">今</span>' : '') + '<span class="d">' + n + '场</span>';
     } else if (isToday) {
       inner += '<span class="t-mark">今</span>';
     }
@@ -6906,25 +7082,46 @@ function renderCal() {
   const list = document.getElementById('calDayList');
   if (!calDay) {
     const hasAnyMonth = Object.keys(byDay).length > 0;
-    list.innerHTML = '<div class="empty" style="padding:36px 16px">'
-      + (hasAnyMonth ? '点击金色日期查看当天车次' : (user ? '本月暂无已上车或发起的局' : '请先登录后查看你的打本日历'))
+    list.innerHTML = '<div class="empty" style="padding:30px 16px">'
+      + (hasAnyMonth ? '点击任意日期查看或添加日程' : '点击任意日期即可手动添加打本日程')
+      + '<div style="margin-top:12px"><button type="button" class="btn" onclick="openCalEdit(\'' + today + '\')">+ 添加今日日程</button></div>'
       + '</div>';
     return;
   }
-  const picked = byDay[calDay] || [];
+  const wd = dateWeekday(calDay);
+  const headerBar = '<div class="cal-day-bar">'
+    + '<span class="cal-day-bar-title">' + esc(calDay.slice(5)) + (wd ? ('（' + wd + '）') : '') + '</span>'
+    + '<button type="button" class="btn" style="padding:6px 14px;font-size:12px" onclick="openCalEdit(\'' + calDay + '\')">+ 添加日程</button>'
+    + '</div>';
+  const picked = (byDay[calDay] || []).slice();
   if (!picked.length) {
-    list.innerHTML = '<div class="empty" style="padding:36px 16px">' + calDay.slice(5) + ' 暂无拼车</div>';
+    list.innerHTML = headerBar + '<div class="empty" style="padding:28px 16px">' + calDay.slice(5) + ' 暂无安排，点右上角可添加日程</div>';
     return;
   }
-  picked.sort((a, b) => carClock(a).localeCompare(carClock(b)));
-  list.innerHTML = picked.map((c) => {
+  picked.sort((a, b) => (a.clock || '99:99').localeCompare(b.clock || '99:99'));
+  list.innerHTML = headerBar + picked.map((item) => {
+    if (item.kind === 'custom') {
+      const ev = item.data;
+      return '<div class="shop-card"><b>' + esc(ev.title) + '</b><span class="cal-custom-badge">自定义</span><div class="shop-meta">'
+        + esc(ev.time || '时间待定')
+        + (ev.loc ? (' · ' + esc(ev.loc) + ' ' + mapNavChipHtml(ev.loc)) : '')
+        + (ev.note ? ('<br>' + esc(ev.note)) : '')
+        + '</div><div class="cal-card-ops">'
+        + '<button type="button" class="btn-o" onclick="openCalEdit(\'' + esc(ev.date) + '\',\'' + esc(ev.id) + '\')">编辑</button>'
+        + '<button type="button" class="btn-o" onclick="deleteCalEv(\'' + esc(ev.id) + '\')">删除</button>'
+        + '</div></div>';
+    }
+    const c = item.data;
     const need = Math.max(0, (c.total_count || 0) - (c.current_count || 0));
+    const mine = isMyCreated(c);
     return '<div class="shop-card"><b>' + esc(c.script_name) + '</b><div class="shop-meta">'
       + esc(carClock(c) || '时间待定') + ' · ' + esc(c.location || '') + (c.location ? ' ' + mapNavChipHtml(c.location) : '')
       + '<br>' + (c.current_count || 0) + '/' + (c.total_count || 0) + ' 人'
       + (need ? ' · 还差 ' + need : ' · 已满')
       + (c.host ? ' · ' + esc(c.host) : '')
-      + '</div></div>';
+      + '</div>'
+      + (mine ? '<div class="cal-card-ops"><button type="button" class="btn-o" onclick="openEdit(' + Number(c.id) + ')">编辑车次</button></div>' : '')
+      + '</div>';
   }).join('');
 }
 
@@ -7587,6 +7784,21 @@ let wishSort = 'hot';
 let wishLoading = false;
 const WISH_AV_COLORS = ['#f2e4ce', '#e6ece3', '#ece2e6', '#e3e9f0', '#f3e7d8', '#e8e5dc'];
 
+function parseTags(raw){
+  if (Array.isArray(raw)) return raw.map(t => String(t || '').trim()).filter(Boolean);
+  if (typeof raw === 'string') {
+    const s = raw.trim();
+    if (!s || s === '{}' || s === '[]') return [];
+    if (s.startsWith('[')) {
+      try {
+        const arr = JSON.parse(s);
+        if (Array.isArray(arr)) return arr.map(t => String(t || '').trim()).filter(Boolean);
+      } catch (e) {}
+    }
+    return s.replace(/^\{|\}$/g, '').split(/[,，、\s]+/).map(t => t.replace(/^"|"$/g, '').trim()).filter(Boolean);
+  }
+  return [];
+}
 function normScriptKey(s){
   return String(s || '').toLowerCase().replace(/[《》<>【】\[\]()（）\s·•・.,，。!！?？:：\-_]/g, '');
 }
@@ -7778,7 +7990,7 @@ function launchCarFromWish(id){
   openPub();
   document.getElementById('fName').value = w.script_name || '';
   clearTags();
-  const tags = Array.isArray(w.tags) ? w.tags.map(String) : [];
+  const tags = parseTags(w.tags);
   document.querySelectorAll('#tagPicks .tag-pick').forEach(el => {
     if (tags.indexOf(el.dataset.tag) >= 0) el.classList.add('on');
   });
@@ -7797,10 +8009,11 @@ function renderWishlists(){
   const q = ((document.getElementById('wishSearchInput') && document.getElementById('wishSearchInput').value) || '').toLowerCase().trim();
   let list = wishlists.filter(w => {
     if (wishSort === 'mine' && !w.voted_by_me && !(user && String(w.creator_id) === String(user.id))) return false;
+    const wTags = parseTags(w.tags);
     const votersStr = Array.isArray(w.voters) ? w.voters.join(' ') : '';
-    const hay = ((w.script_name || '') + ' ' + (w.preferred_window || '') + ' ' + (w.creator_name || '') + ' ' + votersStr).toLowerCase();
+    const hay = ((w.script_name || '') + ' ' + (w.preferred_window || '') + ' ' + (w.creator_name || '') + ' ' + votersStr + ' ' + wTags.join(' ')).toLowerCase();
     const okQ = !q || hay.includes(q);
-    const okT = wishFilterTag === '全部' || (Array.isArray(w.tags) && w.tags.some(t => String(t).includes(wishFilterTag)));
+    const okT = wishFilterTag === '全部' || wTags.some(t => t.includes(wishFilterTag));
     return okQ && okT;
   });
   if (wishSort === 'new') {
@@ -7833,7 +8046,7 @@ function renderWishlists(){
     const need = Math.max(0, 4 - cnt);
     const voted = !!w.voted_by_me;
     const mine = !!(user && w.creator_id && String(w.creator_id) === String(user.id));
-    const tagsHtml = (Array.isArray(w.tags) ? w.tags : []).map(t => '<span class="card-tag">' + esc(t) + '</span>').join('');
+    const tagsHtml = parseTags(w.tags).map(t => '<span class="card-tag">' + esc(t) + '</span>').join('');
     const winHtml = w.preferred_window ? '<span class="wish-win-chip">' + SVG_ICO.clock.replace('width="14" height="14"', 'width="11" height="11"') + esc(w.preferred_window) + '</span>' : '';
     const voters = Array.isArray(w.voters) ? w.voters : [];
     const avHtml = voters.slice(0, 5).map((nm, ai) => {
@@ -8244,7 +8457,8 @@ document.querySelectorAll('.action').forEach((card) => {
   ['copyModal', closeCopyModal],
   ['wishModal', closeWishModal],
   ['reviewModal', closeReviewModal],
-  ['adminConfigModal', closeAdminConfig]
+  ['adminConfigModal', closeAdminConfig],
+  ['calEditModal', closeCalEdit]
 ].forEach(([mid, fn]) => {
   const m = document.getElementById(mid);
   if (m) m.addEventListener('click', (e) => { if (e.target === m) fn(); });
@@ -8266,6 +8480,7 @@ document.addEventListener('keydown', (e) => {
   ['reviewModal', closeReviewModal],
     ['chatModal', closeChat],
     ['adminConfigModal', closeAdminConfig],
+  ['calEditModal', closeCalEdit],
     ['profileModal', closeProfile],
     ['authModal', closeAuth],
     ['legalModal', closeDisclaimer],
@@ -8391,6 +8606,9 @@ bindTap(document.getElementById('tarotScene'), () => {
 });
 bindTap(document.getElementById('calPrev'), () => shiftCal(-1));
 bindTap(document.getElementById('calNext'), () => shiftCal(1));
+bindTap(document.getElementById('calEditClose'), () => closeCalEdit());
+bindTap(document.getElementById('calEditSave'), () => saveCalEdit());
+document.getElementById('calEditForm').onsubmit = (e) => { e.preventDefault(); saveCalEdit(); };
 bindTap(document.getElementById('authBtn'), () => submitAuth());
 bindTap(document.getElementById('profileSave'), () => saveProfile());
 bindTap(document.getElementById('pubBtn'), () => publishCar());
